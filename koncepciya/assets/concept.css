@@ -1,0 +1,58 @@
+/* Итоговая концепция (27.11.2026) — общие правила для главной, спектакля и труппы.
+   Бордо театра #950A11, логотип цвета заголовков, однородный зелёный фон, разделение блоков тоном, без рваных краёв. */
+body:not(.pal-sage){--bordo:#950A11;--bordo-2:#ad1a22}
+.hdr .logo img{filter:sepia(.35) saturate(1.4) brightness(.94)}
+.rip,.edge,.tear{display:none!important}
+
+/* ---------- первый экран: сценическое фото во всю ширину, затемнение под текст слева ---------- */
+.kh{position:relative;display:flex;align-items:flex-end;min-height:min(88vh,800px);overflow:hidden;background:var(--bg)}
+.kh-ph{position:absolute;inset:0;z-index:0}
+.kh-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,60% 35%);opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 7s ease-out}
+.kh-ph img.on{opacity:1;transform:none}
+.kh::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(12,19,15,.9) 24%,rgba(12,19,15,.4) 52%,rgba(12,19,15,0) 78%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,.5) 20%,transparent 42%)}
+.kh .wrap{position:relative;z-index:2;width:100%;padding-top:clamp(48px,7vw,110px);padding-bottom:clamp(40px,5vw,72px)}
+.kh .h-xl{margin:14px 0 12px;max-width:11ch;font-size:clamp(52px,7.2vw,120px)}
+.kh .when{font-family:var(--fh);font-weight:600;font-size:clamp(20px,1.7vw,26px);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:6px 0 28px}
+.kh .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.kh-nav{display:flex;align-items:center;gap:18px;margin-top:clamp(36px,4vw,56px)}
+.kh-nav button.ar{width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;color:var(--ink)}
+.kh-nav button.ar:hover{border-color:var(--bronze);color:var(--bronze-2)}
+.kh-dots{display:flex;gap:8px}
+.kh-dots button{width:34px;height:3px;background:var(--line-2);border-radius:2px;padding:0}
+.kh-dots button[aria-current="true"]{background:var(--ink)}
+.kh-in{animation:khIn .6s ease both}
+@keyframes khIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.kh{min-height:80vh}.kh::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,.88) 42%,rgba(12,19,15,.15) 78%)}}
+@media (prefers-reduced-motion:reduce){.kh-ph img{transition:opacity .3s}.kh-in{animation:none}}
+
+/* ---------- афиша: два режима и площадки ---------- */
+.afs-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.afs-sw{display:inline-flex;border:1px solid var(--line-2);border-radius:40px;padding:4px}
+.afs-sw button{font-family:var(--fh);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;padding:10px 22px;border-radius:40px;color:var(--ink-soft);transition:.15s}
+.afs-sw button:hover{color:var(--ink)}
+.afs-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.afs-msel{position:relative}
+.afs-mbtn{display:inline-flex;align-items:center;gap:12px;font-family:var(--fh);font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line-2);border-radius:40px;padding:10px 18px 10px 20px;transition:border-color .15s}
+.afs-mbtn::after{content:"";width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.afs-mbtn:hover,.afs-mbtn[aria-expanded="true"]{border-color:var(--ink-mute)}
+.afs-mbtn[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.afs-mlist{position:absolute;z-index:20;top:calc(100% + 8px);left:0;min-width:100%;list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.afs-mlist button{display:block;width:100%;text-align:left;white-space:nowrap;font-family:var(--fh);font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 16px;border-radius:9px}
+.afs-mlist button:hover,.afs-mlist button:focus-visible{background:var(--panel-2);color:var(--ink);outline:none}
+.afs-mlist [aria-selected="true"] button{color:var(--bronze-2)}
+.afs-sw+.afs-msel{margin-left:auto}
+[data-switch] .afs-row:first-child .afs-chip{font-size:15px;padding:7px 14px}
+@media (max-width:560px){.afs-sw{width:100%}.afs-sw button{flex:1;font-size:16px;padding:10px 8px}.afs-msel{width:100%}.afs-mbtn{width:100%;justify-content:space-between}.afs-mlist{right:0}}
+
+/* ---------- подарок: сертификат и абонемент сразу после афиши ---------- */
+.gift{padding:clamp(40px,5vw,72px) 0}
+.gift .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.gift a{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,3vw,40px);background:var(--panel);border-radius:var(--r);transition:background .2s}
+.gift a:hover{background:var(--panel-2)}
+.gift .h-m{margin-top:10px;max-width:14ch}
+.gift p{color:var(--ink-soft);max-width:40ch;margin-top:10px}
+.gift .btn{align-self:flex-start}
+@media (max-width:760px){.gift .wrap{grid-template-columns:1fr}}
+
+/* ---------- разделение блоков: смена тона фона ---------- */
+.tone{background:var(--bg-2)}
