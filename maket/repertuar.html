@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репертуар — Театральный ковчег в Дубраве</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/collage.css?v=2">
+<link rel="stylesheet" href="assets/main.css?v=27">
+<link rel="stylesheet" href="assets/color.css?v=2">
+<link rel="stylesheet" href="assets/concept.css?v=8">
+<link rel="stylesheet" href="assets/inner.css?v=8">
+</head>
+<body data-page="repertuar">
+<div id="site-header"></div>
+<main id="main">
+  <section class="in-hero">
+    <div class="wrap">
+      <span class="eyebrow">Все спектакли театра</span>
+      <h1 class="h-xl">Репертуар</h1>
+      <p class="lead">Всё, что идёт в «Театральном ковчеге». У каждого спектакля — ближайшие даты; площадка указана на странице спектакля.</p>
+    </div>
+  </section>
+  <nav class="in-sub" aria-label="Репертуар"><div class="wrap"><a href="repertuar.html" aria-current="page" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">Спектакли</a><a href="filarmoniya.html">Филармония</a></div></nav>
+  <section class="in-sec" style="padding-top:0">
+    <div class="wrap">
+      <p class="in-note" id="rp-n" style="margin:24px 0 18px"></p>
+      <div class="in-cards" id="rp"></div>
+      <p class="in-note" style="margin-top:28px">Спектакли прошлых лет — в <a href="arhiv.html" style="color:var(--bronze-2)">архиве</a>. Концерты — на странице <a href="filarmoniya.html" style="color:var(--bronze-2)">Филармонии</a>.</p>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/data.js?v=5"></script>
+<script src="assets/rep-data.js?v=5"></script>
+<script src="assets/app.js?v=11"></script>
+<script src="assets/collage.js?v=4" data-root=""></script>
+<script>
+(function () {
+  var H = window.KVH, S = window.KV.shows, I = window.KV_INFO || {};
+  /* репертуар: все спектакли одним списком, без деления по площадкам (решение 30.11) — просто листаем.
+     Концерты живут на странице «Филармония», фестивальные события — на страницах фестивалей */
+  var next = {}; H.upcoming.forEach(function (e) { (next[e.show] = next[e.show] || []).push(e); });
+  /* список — из файла театра «Взрослый и семейный репертуар 2026-2027» + спектакли афиши, которых в файле нет */
+  var R = window.KV.rep || {};
+  var keys = Object.keys(S).filter(function (k) { return R[k] || ((S[k].type === "drama" || S[k].type === "kids") && next[k]); })
+    .sort(function (a, b) { return S[a].title.localeCompare(S[b].title, "ru"); });
+  var n = keys.length, x = n % 10, y = n % 100; document.getElementById("rp-n").textContent = n + (x === 1 && y !== 11 ? " спектакль" : x >= 2 && x <= 4 && (y < 10 || y >= 20) ? " спектакля" : " спектаклей");
+  document.getElementById("rp").innerHTML = keys.map(function (k) {
+    var s = S[k], r = R[k], ev = (next[k] || []).slice(0, 3), d;
+    var dates = ev.length ? ev.map(function (e) { d = H.pd(e.date); return "<span>" + d.getDate() + " " + H.MG[d.getMonth()].slice(0, 3) + "</span>"; }).join("") + ((next[k] || []).length > 3 ? "<em>и ещё " + ((next[k] || []).length - 3) + "</em>" : "")
+      : "<em>Ближайших показов пока нет</em>";
+    var img = s.photo ? "<img src=\"photos/" + s.photo + "\" alt=\"\" loading=\"lazy\">" : "";
+    return "<a class=\"in-card\" href=\"" + H.showUrl(k) + "\"><div class=\"ph\">" + img + (s.type === "kids" || (r && parseInt(r.age, 10) <= 7) ? "<span class=\"tag\">Детям</span>" : "") + "</div>" +
+      "<div class=\"bd\"><h3>" + H.esc(s.title) + "</h3><div class=\"meta\">" + H.esc((r && r.g) || s.genre) + ((r && r.age) || s.age ? " · " + ((r && r.age) || s.age) : "") + "</div>" +
+      "<p>" + H.esc((r && r.a) || s.author) + (s.dir ? ", реж. " + H.esc(s.dir) : "") + "</p><div class=\"dates\">" + dates + "</div></div></a>";
+  }).join("");
+})();
+</script>
+<script src="assets/showbar.js?v=4"></script>
+<script src="review-notes.js" defer></script>
+</body>
+</html>

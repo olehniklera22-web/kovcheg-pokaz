@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Филармония — Театральный ковчег в Дубраве</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/collage.css?v=2">
+<link rel="stylesheet" href="assets/main.css?v=27">
+<link rel="stylesheet" href="assets/color.css?v=2">
+<link rel="stylesheet" href="assets/concept.css?v=8">
+<link rel="stylesheet" href="assets/inner.css?v=8">
+<link rel="stylesheet" href="assets/troupe.css?v=5">
+</head>
+<body data-page="repertuar">
+<div id="site-header"></div>
+<main id="main">
+  <section class="in-hero has-ph">
+    <div class="in-ph"><img src="photos/pages/fil-trio.jpg" alt="" id="fil-hero" style="--pos:60% 40%"></div>
+    <div class="wrap">
+      <nav class="in-crumbs" aria-label="Навигация"><a href="repertuar.html">Репертуар</a><span aria-hidden="true">/</span><span>Филармония</span></nav>
+      <h1 class="h-xl">Филармония</h1>
+      <p class="lead">Музыка в «Театральном ковчеге»: джазовая филармония под руководством Александра Миронова — в Музыкальной гостиной, и авторская программа Дмитрия Четвергова «Четверговые посиделки» — на Малой сцене.</p>
+    </div>
+  </section>
+  <nav class="in-sub" aria-label="Репертуар"><div class="wrap"><a href="repertuar.html">Спектакли</a><a href="filarmoniya.html" aria-current="page" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">Филармония</a><a href="#programma">Программа</a><a href="#chetvergov">Четверговые посиделки</a><a href="#dzhaz">Джазовая филармония</a></div></nav>
+
+  <section class="in-sec" id="programma">
+    <div class="wrap">
+      <div class="in-h"><div><span class="eyebrow">Ближайшие концерты</span><h2 class="h-l">Программа</h2></div></div>
+      <div class="in-rows" id="fl"></div>
+      <div class="in-acc" id="fl-past" hidden style="margin-top:36px;border-top:0"><details><summary>Прошедшие концерты</summary><div class="bd" id="fl-pl"></div></details></div>
+    </div>
+  </section>
+
+  <section class="in-sec tone" id="chetvergov">
+    <div class="wrap in-split">
+      <div>
+        <span class="eyebrow">Постоянная программа · Малая сцена · 12+</span>
+        <h2 class="h-l" style="margin-top:10px">Четверговые посиделки</h2>
+        <p class="soft" style="margin-top:8px">Концерт-мастер-класс заслуженного артиста России Дмитрия Четвергова · 1 час 30 минут без антракта</p>
+        <div class="in-prose" style="margin-top:18px">
+          <p>Дмитрий Четвергов исполняет авторские произведения и поёт вместе со зрителями.</p>
+          <p>Цикл встреч, где зрители вместе с маэстро говорят о работе человека, выходящего на сцену, о методике обучения игре на инструменте, о голосе, сочинении музыки, аранжировке и исполнительском мастерстве в разных жанрах.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px" id="ch-dates"></div>
+        <div class="in-acc" style="margin-top:28px"><details class="st" style="background:transparent"><summary style="padding:16px 0"><span class="st-t"><b>Дмитрий Четвергов</b><small>Гитарист, композитор, аранжировщик, саунд-продюсер, заслуженный артист России</small></span></summary><div class="st-bio" id="ch-bio" style="padding-left:0"></div></details></div>
+      </div>
+      <figure><img src="photos/pages/fil-chetvergov.jpg" alt="Дмитрий Четвергов" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="in-sec" id="dzhaz">
+    <div class="wrap">
+      <div class="in-h"><div><span class="eyebrow">Музыкальная гостиная · художественный руководитель — Александр Миронов</span><h2 class="h-l">Джазовая филармония</h2></div></div>
+      <p class="in-prose" style="margin-bottom:24px">Каждый концерт — своя программа: джазовые стандарты, авторские сюиты, импровизация. Нажмите на имя, чтобы прочитать о музыканте.</p>
+      <div class="st-grid" id="jz"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/data.js?v=5"></script>
+<script src="assets/rep-data.js?v=5"></script>
+<script src="assets/app.js?v=11"></script>
+<script src="assets/collage.js?v=4" data-root=""></script>
+<script src="assets/fil-data.js?v=1"></script>
+<script>
+(function () {
+  var H = window.KVH, KV = window.KV, S = KV.shows;
+  /* разовые концерты — строками, без своих страниц (решение театра 01.12). Сцена: Четвергов — малая сцена, джаз — Музыкальная гостиная (03.12) */
+  var all = KV.events.filter(function (e) { return S[e.show].type === "concert"; });
+  var soon = all.filter(function (e) { return H.pd(e.date) >= H.TODAY; }), past = all.filter(function (e) { return H.pd(e.date) < H.TODAY; }).reverse();
+  var seen = {};
+  function row(e) {
+    var s = S[e.show], d = H.pd(e.date), id = seen[e.show] ? "" : " id=\"" + e.show + "\""; seen[e.show] = 1;
+    return "<article class=\"in-row\"" + id + "><div class=\"dt\"><b>" + d.getDate() + "</b><span>" + H.MG[d.getMonth()] + "</span><small>" + H.WD[d.getDay()] + ", " + e.time + "</small></div>" +
+      "<div><h3>" + H.esc(s.title) + "</h3><p>" + H.esc(s.desc || "") + "</p><div class=\"who\">" + H.esc(s.author) + (s.age ? " · " + s.age : "") + " · " + KV.scenes[e.scene] + "</div></div>" +
+      "<div class=\"buy\"><span>от 300 ₽</span><button class=\"btn btn-buy btn-sm\" type=\"button\" data-buy=\"" + e.id + "\">Купить билет</button></div></article>";
+  }
+  document.getElementById("fl").innerHTML = soon.length ? soon.map(row).join("") : "<p class=\"soft\" style=\"padding:24px 0\">Новые концерты скоро появятся в афише.</p>";
+  if (past.length) { document.getElementById("fl-past").hidden = false; document.getElementById("fl-pl").innerHTML = past.map(function (e) { var d = H.pd(e.date); return "<p>" + d.getDate() + " " + H.MG[d.getMonth()] + " " + d.getFullYear() + " — " + H.esc(S[e.show].title) + "</p>"; }).join(""); }
+  /* Четверговые посиделки — постоянная программа: ближайшие даты из афиши */
+  var C = window.KV_CHETV, cd = soon.filter(function (e) { return e.show === "chetv"; });
+  document.getElementById("ch-dates").innerHTML = cd.length ? cd.map(function (e) { var d = H.pd(e.date); return "<button class=\"btn btn-buy btn-sm\" type=\"button\" data-buy=\"" + e.id + "\">" + d.getDate() + " " + H.MG[d.getMonth()].slice(0, 3) + ", " + e.time + "</button>"; }).join("") : "<span class=\"soft\">Ближайшие даты скоро в афише</span>";
+  document.getElementById("ch-bio").innerHTML = C.bio.map(function (p) { return "<p>" + H.esc(p) + "</p>"; }).join("") + "<h4>Почётные звания и награды</h4>" + C.aw.map(function (p) { return "<p>" + H.esc(p) + "</p>"; }).join("");
+  var PH = { "Александр Миронов": "fil-mironov.jpg", "Диана Владимирова": "fil-vladimirova.jpg", "Дмитрий Власенко": "fil-vlasenko.jpg" };
+  document.getElementById("jz").innerHTML = window.KV_JAZZ.map(function (a) {
+    var ph = PH[a.n] ? "<img src=\"photos/pages/" + PH[a.n] + "\" alt=\"\" loading=\"lazy\">" : "<span>" + a.n.split(" ").map(function (w) { return w[0]; }).join("") + "</span>";
+    return "<details class=\"st\"><summary><span class=\"st-ph\">" + ph + "</span><span class=\"st-t\"><b>" + H.esc(a.n) + "</b><small>" + H.esc(a.role) + "</small></span></summary><div class=\"st-bio\">" + a.bio.map(function (p) { return "<p>" + H.esc(p) + "</p>"; }).join("") + "</div></details>";
+  }).join("");
+})();
+</script>
+<script src="assets/showbar.js?v=4"></script>
+<script src="review-notes.js" defer></script>
+</body>
+</html>

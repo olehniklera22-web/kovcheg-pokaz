@@ -1,0 +1,179 @@
+/* Внутренние страницы макета 04.12.2026: Афиша, Репертуар, Филармония, Театр и подстраницы, Фестивали, Зрителям, Контакты.
+   Подключается после concept.css. Префикс in- — чтобы при переносе на Тильду не пересекаться с её классами. */
+
+/* ---------- шапка страницы: фото во всю ширину или просто заголовок ---------- */
+.in-hero{position:relative;overflow:hidden;background:var(--bg);padding:clamp(48px,7vw,104px) 0 clamp(36px,4.5vw,60px)}
+.in-hero.has-ph{min-height:min(62vh,560px);display:flex;align-items:flex-end}
+.in-hero .in-ph{position:absolute;inset:0}
+.in-hero .in-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,60% 40%)}
+.in-hero.has-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,rgba(12,19,15,.9) 30%,rgba(12,19,15,.45) 62%,rgba(12,19,15,.1) 85%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,.4) 22%,transparent 45%)}
+.in-hero .wrap{position:relative;z-index:2;width:100%}
+.in-hero .h-xl{margin:12px 0 0;font-size:clamp(48px,7vw,112px);max-width:14ch}
+.in-hero .lead{margin-top:18px;max-width:56ch}
+.in-crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-family:var(--fh);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.in-crumbs a{color:var(--bronze-2)}
+.in-crumbs a:hover{color:var(--ink)}
+.in-crumbs span[aria-hidden]{opacity:.5}
+@media (max-width:760px){.in-hero.has-ph::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,.88) 45%,rgba(12,19,15,.2) 85%)}.in-hero.has-ph{min-height:68vh}}
+
+/* ---------- секции ---------- */
+.in-sec{padding:clamp(40px,5vw,80px) 0}
+.in-sec+.in-sec{padding-top:0}
+.in-sec.tone+.in-sec,.in-sec+.in-sec.tone{padding-top:clamp(40px,5vw,80px)}
+.in-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(22px,2.6vw,36px)}
+.in-h .h-l{margin-top:10px}
+.in-h .h-m{margin-top:8px}
+.in-note{font-size:14px;color:var(--ink-mute);margin-top:10px}
+.in-wait{display:inline-block;font-size:13px;color:#17130e;background:var(--bronze);padding:3px 10px;border-radius:3px;margin-top:12px}
+
+/* текст */
+.in-prose{max-width:68ch;color:var(--ink-soft);font-size:18px;line-height:1.65}
+.in-prose p+p{margin-top:1em}
+.in-prose h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2vw,28px);color:var(--ink);margin:1.6em 0 .5em;letter-spacing:.02em}
+.in-prose a{color:var(--bronze-2);text-decoration:underline;text-underline-offset:3px}
+.in-prose ul{margin:.6em 0 0 1.1em}
+.in-prose li+li{margin-top:.35em}
+.in-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.in-split figure img{width:100%;border-radius:var(--r)}
+.in-split figcaption{font-size:14px;color:var(--ink-mute);margin-top:8px}
+@media (max-width:860px){.in-split{grid-template-columns:1fr}}
+
+/* ---------- плитки-переходы (главные страницы разделов) ---------- */
+.in-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)}
+.in-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:22px;background:var(--panel);border-radius:var(--r);overflow:hidden;transition:background .2s}
+.in-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.in-tile.has-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,13,10,.92) 0%,rgba(8,13,10,.55) 45%,rgba(8,13,10,.1) 100%)}
+.in-tile>div{position:relative;z-index:2}
+.in-tile h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:clamp(24px,2.2vw,32px);line-height:1;letter-spacing:.01em}
+.in-tile p{color:var(--ink-soft);font-size:15px;margin-top:8px;max-width:36ch}
+.in-tile:hover{background:var(--panel-2)}
+.in-tile:hover img{transform:scale(1.04)}
+.in-tile .tag{position:absolute;z-index:2;top:16px;left:16px}
+
+/* ---------- метки ---------- */
+.tag{display:inline-block;font-family:var(--fh);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:3px;background:var(--bronze);color:#17130e}
+.tag.mute{background:transparent;color:var(--ink-soft);border:1px solid var(--line-2)}
+.tag.bordo{background:var(--bordo);color:#f6ecdb}
+
+/* ---------- строки-списки (концерты, гастроли, награды) ---------- */
+.in-rows{border-top:1px solid var(--line-2)}
+.in-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line-2);scroll-margin-top:96px}
+.in-row:target{background:linear-gradient(90deg,rgba(184,147,90,.1),transparent 70%)}
+.in-row .dt b{display:block;font-family:var(--fh);font-weight:700;font-size:44px;line-height:1}
+.in-row .dt span{display:block;font-family:var(--fh);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.in-row .dt small{color:var(--ink-mute);font-size:14px}
+.in-row h3{font-family:var(--fh);font-weight:700;font-size:clamp(24px,2.2vw,32px);text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.in-row p{color:var(--ink-soft);max-width:64ch;margin-top:10px}
+.in-row .who{color:var(--ink-mute);font-size:14px;margin-top:10px}
+.in-row .buy{display:flex;flex-direction:column;align-items:flex-end;gap:10px;white-space:nowrap}
+.in-row .buy span{color:var(--ink-soft)}
+@media (max-width:700px){.in-row{grid-template-columns:1fr;gap:12px}.in-row .dt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.in-row .dt b{font-size:34px}.in-row .dt span{margin:0}.in-row .buy{flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* ---------- таблица (гастроли, награды, сотрудники) ---------- */
+.in-tbl{width:100%;border-collapse:collapse;font-size:16px}
+.in-tbl th{text-align:left;font-family:var(--fh);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);padding:0 16px 12px 0;border-bottom:1px solid var(--line-2)}
+.in-tbl td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+.in-tbl td:first-child{color:var(--ink)}
+.in-tbl a{color:var(--bronze-2)}
+.in-tbl a:hover{color:var(--ink)}
+.in-tbl .yr{font-family:var(--fh);font-weight:700;font-size:20px;color:var(--ink);white-space:nowrap}
+@media (max-width:700px){.in-tbl thead{display:none}.in-tbl tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.in-tbl td{display:block;border:0;padding:2px 0}}
+
+/* фильтры над таблицей — в стиле фильтров афиши */
+.in-flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+
+/* ---------- документы ---------- */
+.in-docs{list-style:none;border-top:1px solid var(--line-2)}
+.in-docs li{border-bottom:1px solid var(--line)}
+.in-docs a{display:flex;align-items:center;gap:16px;padding:16px 0;color:var(--ink)}
+.in-docs a:hover{color:var(--bronze-2)}
+.in-docs i{flex:none;font-style:normal;font-family:var(--fh);font-weight:700;font-size:12px;letter-spacing:.1em;padding:4px 7px;border:1px solid var(--line-2);border-radius:3px;color:var(--ink-mute)}
+.in-docs small{margin-left:auto;color:var(--ink-mute);font-size:13px;white-space:nowrap}
+.in-docgrp+.in-docgrp{margin-top:clamp(32px,4vw,52px)}
+.in-docgrp h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:22px;letter-spacing:.04em;margin-bottom:12px}
+
+/* ---------- карточки (архив, проекты, спектакли репертуара) ---------- */
+.in-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,1.8vw,26px)}
+.in-card{display:flex;flex-direction:column;background:var(--panel);border-radius:var(--r);overflow:hidden;transition:background .2s}
+.in-card:hover{background:var(--panel-2)}
+.in-card .ph{position:relative;aspect-ratio:4/3;background:#050605;overflow:hidden}
+.in-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.in-card:hover .ph img{transform:scale(1.04)}
+.in-card .ph .tag{position:absolute;top:12px;left:12px}
+.in-card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.in-card h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:24px;line-height:1.05;letter-spacing:.01em}
+.in-card .meta{font-size:14px;color:var(--ink-mute)}
+.in-card p{font-size:15px;color:var(--ink-soft)}
+.in-card .dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.in-card .dates span{font-family:var(--fh);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:3px;padding:4px 8px}
+.in-card .dates em{font-style:normal;font-size:14px;color:var(--ink-mute)}
+
+/* ---------- навигация по разделам страницы (Зрителям) ---------- */
+.in-sub{position:sticky;top:0;z-index:30;background:rgba(12,19,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.in-sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+.in-sub .wrap::-webkit-scrollbar{display:none}
+.in-sub a{flex:none;font-family:var(--fh);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line-2);border-radius:40px;color:var(--ink-soft)}
+.in-sub a:hover{color:var(--ink);border-color:var(--ink-mute)}
+[id].in-sec{scroll-margin-top:84px}
+
+/* ---------- карточки «как добраться», «куда писать» ---------- */
+.in-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(14px,1.6vw,22px)}
+.in-box{padding:22px;background:var(--panel);border-radius:var(--r)}
+.in-box h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:22px;letter-spacing:.03em;margin-bottom:8px}
+.in-box p{color:var(--ink-soft);font-size:16px}
+.in-box a{color:var(--bronze-2);overflow-wrap:anywhere}
+.in-box a:hover{color:var(--ink)}
+.in-map{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);aspect-ratio:16/9;min-height:320px}
+.in-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- форма заявки ---------- */
+.in-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;max-width:760px}
+.in-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-soft)}
+.in-form .full{grid-column:1/-1}
+.in-form input,.in-form select,.in-form textarea{width:100%;padding:12px 14px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);color:var(--ink);font-size:16px}
+.in-form textarea{min-height:96px;resize:vertical}
+.in-form input:focus,.in-form select:focus,.in-form textarea:focus{outline:none;border-color:var(--bronze)}
+.in-form .chk{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px}
+.in-form .chk input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--bordo)}
+.in-form .chk a{color:var(--bronze-2);text-decoration:underline}
+.in-form .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.in-form .ok{color:var(--bronze-2)}
+@media (max-width:640px){.in-form{grid-template-columns:1fr}}
+
+/* переключатель языка (только страница «У Троицы») */
+.in-lang{display:inline-flex;border:1px solid var(--line-2);border-radius:40px;padding:3px}
+.in-lang a{font-family:var(--fh);font-weight:700;font-size:14px;letter-spacing:.1em;padding:6px 14px;border-radius:40px;color:var(--ink-soft)}
+.in-lang a[aria-current]{background:var(--ink);color:var(--bg)}
+
+/* блок раскрытия (архив по годам, описание) */
+.in-acc{border-top:1px solid var(--line-2)}
+.in-acc details{border-bottom:1px solid var(--line-2)}
+.in-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2vw,28px);letter-spacing:.02em}
+.in-acc summary::-webkit-details-marker{display:none}
+.in-acc summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;flex:none}
+.in-acc details[open] summary::after{transform:rotate(225deg)}
+.in-acc .bd{padding:0 0 26px;color:var(--ink-soft);max-width:72ch}
+.in-acc .bd p+p{margin-top:.8em}
+
+/* архив спектаклей */
+.ar-noph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-family:var(--fh);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1;color:rgba(236,226,206,.28);background:linear-gradient(135deg,var(--panel-2),#0a100c)}
+.ar-h3{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:.04em;margin-bottom:10px}
+#ar-one .pg-list{list-style:none;color:var(--ink-soft);font-size:15px;display:flex;flex-direction:column;gap:6px}
+/* карта на телефоне: без пропорции 16:9, иначе min-height растягивает её шире экрана */
+@media (max-width:640px){.in-map{aspect-ratio:auto;min-height:0;height:340px}}
+
+/* страница артиста: список ролей прошлых лет и наград */
+.ar-past{list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--ink-soft);font-size:15px;line-height:1.45}
+.ar-past a{color:var(--bronze-2)}
+#about-w .in-prose h3:first-child{margin-top:0}
+.ar-hero .pic img.is-photo{object-fit:cover;object-position:50% 25%;filter:none!important;width:100%;height:100%}
+.ar-hero .pic img.is-photo{height:clamp(380px,52vw,620px);max-height:none;border-radius:var(--r)}
+@media (max-width:760px){.ar-hero .pic img.is-photo{height:420px}}
+
+/* карта на «Контактах» ниже (правка 04.12): не во весь экран, а полосой */
+.in-map{aspect-ratio:auto;min-height:0;height:clamp(300px,30vw,420px)}
+@media (max-width:640px){.in-map{height:320px}}
+
+/* тизер спектакля: плеер VK Видео 16:9 */
+.sp-video{position:relative;max-width:960px;aspect-ratio:16/9;background:#050605;border-radius:var(--r);overflow:hidden}
+.sp-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
