@@ -31,7 +31,9 @@ html.a11y body,html.a11y .hdr,html.a11y .ftr,html.a11y .tone,html.a11y .in-sub,h
 html.a11y *{color:inherit;text-shadow:none!important;box-shadow:none!important}
 html.a11y body{color:var(--ink)}
 html.a11y a{color:var(--ink)}
-html.a11y .eyebrow,html.a11y .in-crumbs a,html.a11y .tag{color:var(--ink)!important;background:transparent!important;border:1px solid var(--ink)}
+html.a11y .eyebrow{color:var(--ink)!important;background:transparent!important;border:0!important;padding:0!important}
+html.a11y:not(.ls1):not(.ls2) .eyebrow{letter-spacing:.04em!important}
+html.a11y .in-crumbs a,html.a11y .tag{color:var(--ink)!important;background:transparent!important;border:1px solid var(--ink)}
 html.a11y .btn-buy,html.a11y .afs-btn,html.a11y .afs-row .afs-cert,html.a11y .afs-chip[aria-pressed="true"],html.a11y .in-sub a[aria-current]{background:var(--bordo)!important;color:var(--btn-ink)!important;border:2px solid var(--bordo)!important}
 html.a11y .btn-line,html.a11y .afs-chip,html.a11y .afs-mbtn,html.a11y .in-sub a,html.a11y .kh-nav button.ar,html.a11y .afs-dt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
 html.a11y .in-card,html.a11y .in-tile,html.a11y .in-box,html.a11y .afs-ev,html.a11y .st,html.a11y .pc,html.a11y .gift a,html.a11y .afs-card,html.a11y .in-form input,html.a11y .in-form select,html.a11y .in-form textarea{background:var(--bg)!important;border:2px solid var(--ink)!important;color:var(--ink)!important}
@@ -116,7 +118,8 @@ html.a11y .in-sub .wrap,html.a11y .afs-row,html.a11y .in-flt{flex-wrap:wrap!impo
 html.a11y .hdr{position:relative;backdrop-filter:none!important}
 /* перенос длинных слов, телефонов и кнопок по всей странице (шапка, подвал, кнопки) */
 html.a11y.fz1 body *,html.a11y.fz2 body *{overflow-wrap:anywhere;white-space:normal!important;min-width:0}
-html.a11y.fz1 .btn,html.a11y.fz2 .btn{max-width:100%;text-align:center;height:auto}
+html.a11y .btn{max-width:100%;text-align:center;height:auto;white-space:normal}
+html.a11y main figure{max-width:100%;min-width:0}html.a11y main figure img{max-width:100%}
 html.a11y.fz1 .ftr-top,html.a11y.fz2 .ftr-top{grid-template-columns:1fr!important}
 html.a11y .ftr-bot,html.a11y .ftr-gov{flex-wrap:wrap}
 html.a11y .ftr .tel{font-size:inherit}
@@ -191,3 +194,21 @@ html.a11y.a11y.fz2 body .in-box .in-num,html.a11y.a11y.fz2 body .in-box .in-num 
 /* Подвал: заголовки колонок стали h2, размер — как у мелких заголовков */
 html.a11y body .ftr h2{font-size:20px!important} html.a11y.fz1 body .ftr h2{font-size:28px!important} html.a11y.fz2 body .ftr h2{font-size:34px!important}
 abbr[title]{text-decoration:none;cursor:help}
+
+/* Панель на телефоне: свёрнута в одну строку «Настройки · Обычная версия», список открывается по кнопке */
+.a11y-opts{display:contents}
+.a11y-tgl{display:none!important}
+@media (max-width:767px){
+  .a11y-tgl{display:flex!important}
+  .a11y-opts{display:none}
+  .a11y-panel.more .a11y-opts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%}
+  .a11y-panel .a11y-off2{display:none}
+  .a11y-more::after{content:" ▾"} .a11y-panel.more .a11y-more::after{content:" ▴"}
+}
+@media (max-width:860px){html.a11y .in-split{grid-template-columns:minmax(0,1fr)!important}html.a11y .in-split>*{min-width:0}}
+html.a11y .tag{max-width:100%;white-space:normal;flex-wrap:wrap;height:auto}
+html.a11y:not(.ls1):not(.ls2) .tag{letter-spacing:.04em!important}
+/* Метки и плашки: текст всегда контрастен фону схемы (проверка контраста 04.12) */
+html.a11y :is(.afs-ti em,.afs-ph em,.in-wait,.fest .when em){background:var(--bordo)!important;color:var(--btn-ink)!important;border:0!important}
+html.a11y :is(.in-card .ph,.st-ph){background:var(--panel)!important;color:var(--ink)!important;border:2px solid var(--ink)}
+html.a11y .in-card .ph .tag{background:var(--bg)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}

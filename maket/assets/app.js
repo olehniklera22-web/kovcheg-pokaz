@@ -98,14 +98,16 @@
     /* версия для слабовидящих — по приказу Минкомсвязи № 483 и ГОСТ Р 52872-2019 (правка 04.12):
        текст до 200 %, шрифт, интервалы, 5 цветовых схем с текстовыми подписями, изображения, сброс настроек */
     '<div class="a11y-panel" id="a11y" role="region" aria-label="Настройки версии для слабовидящих"><div class="wrap">' +
+      '<div class="grp a11y-tgl"><button type="button" class="a11y-more" aria-expanded="false" aria-controls="a11y-opts">Настройки</button><button type="button" data-off="1">Обычная версия сайта</button></div>' +
+      '<div class="a11y-opts" id="a11y-opts">' +
       '<div class="grp" role="group" aria-label="Размер шрифта"><span>Размер шрифта</span><button data-fz="0" aria-label="Обычный размер шрифта">А <small>100%</small></button><button data-fz="1" aria-label="Крупный шрифт, 150 процентов">А <small>150%</small></button><button data-fz="2" aria-label="Очень крупный шрифт, 200 процентов">А <small>200%</small></button></div>' +
       '<div class="grp" role="group" aria-label="Цветовая схема"><span>Цвета</span><button data-cl="wb" class="cs cs-wb">Белым по чёрному</button><button data-cl="bw" class="cs cs-bw">Чёрным по белому</button><button data-cl="bl" class="cs cs-bl">Синим по голубому</button><button data-cl="br" class="cs cs-br">Коричневым по бежевому</button><button data-cl="gr" class="cs cs-gr">Зелёным по коричневому</button></div>' +
       '<div class="grp" role="group" aria-label="Изображения"><span>Изображения</span><button data-img="1">Включить</button><button data-img="0">Выключить</button><button data-img="2">Чёрно-белые</button></div>' +
       '<div class="grp" role="group" aria-label="Шрифт"><span>Шрифт</span><button data-ff="0">Без засечек</button><button data-ff="1" style="font-family:Georgia,serif">С засечками</button></div>' +
       '<div class="grp" role="group" aria-label="Интервал между буквами"><span>Между буквами</span><button data-ls="0">Обычный</button><button data-ls="1">Средний</button><button data-ls="2">Большой</button></div>' +
       '<div class="grp" role="group" aria-label="Интервал между строками"><span>Между строками</span><button data-lh="0">Обычный</button><button data-lh="1">Полуторный</button><button data-lh="2">Двойной</button></div>' +
-      '<div class="grp"><button data-reset="1">Сбросить настройки</button><button data-off="1">Обычная версия сайта</button></div>' +
-    '</div></div>' +
+      '<div class="grp"><button data-reset="1">Сбросить настройки</button><button data-off="1" class="a11y-off2">Обычная версия сайта</button></div>' +
+    '</div></div></div>' +
     '<header class="hdr"><div class="wrap">' +
       '<a class="logo" href="main-1.html"><img src="assets/logo.svg" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
@@ -153,7 +155,7 @@
   });
 
   /* ---------- a11y: версия для слабовидящих ---------- */
-  var A0 = { on: false, fz: 1, cl: 'wb', img: 1, ff: 0, ls: 0, lh: 0 };
+  var A0 = { on: false, fz: 0, cl: 'wb', img: 1, ff: 0, ls: 0, lh: 0 };
   var A = store('kv-a11y2') || JSON.parse(JSON.stringify(A0));
   var panel = document.getElementById('a11y'), abtn = document.querySelector('.a11y-btn');
   var CLS = ['a11y', 'fz1', 'fz2', 'cs-wb', 'cs-bw', 'cs-bl', 'cs-br', 'cs-gr', 'img0', 'img2', 'ff1', 'ls1', 'ls2', 'lh1', 'lh2', 'hc', 'light', 'noimg'];
@@ -184,6 +186,7 @@
   document.addEventListener('click', function (ev) { var a = ev.target.closest('.a11y-link'); if (a) { ev.preventDefault(); toggleA(); window.scrollTo(0, 0); } });
   if (panel) panel.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
+    if (b.classList.contains('a11y-more')) { var o = panel.classList.toggle('more'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Скрыть настройки' : 'Настройки'; return; }
     ['fz', 'img', 'ff', 'ls', 'lh'].forEach(function (k) { if (b.dataset[k] !== undefined) A[k] = +b.dataset[k]; });
     if (b.dataset.cl) A.cl = b.dataset.cl;
     if (b.dataset.reset) { A = JSON.parse(JSON.stringify(A0)); A.on = true; }
