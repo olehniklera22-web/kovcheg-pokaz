@@ -70,3 +70,13 @@ body:not(.pal-sage){--bordo:#690F1D;--bordo-2:#7e1626}
 
 /* афиша на телефоне: листок с датой чуть шире, чтобы «воскресенье» не упиралось в рваные края (правка 04.12) */
 @media (max-width:620px){.afs-ev{grid-template-columns:74px minmax(0,1fr)}.afs-d{width:74px}.afs-d small{font-size:10.5px;letter-spacing:-.01em}}
+
+/* правки Владимира 04.12:
+   1) во встроенных браузерах (Telegram) высота окна меняется при прокрутке — первый экран считаем от «малой» высоты окна (svh), она не прыгает;
+   2) версия для слабовидящих: наш бордо перебивал контрастные цвета режима — кнопки становились красными с чёрным текстом */
+.kh{min-height:min(88svh,800px)}
+@media (max-width:760px){.kh{min-height:80svh}}
+html.hc body:not(.pal-sage){--bordo:#ffd66b;--bordo-2:#ffe9a8}
+html.hc .btn-buy,html.hc .afs-btn,html.hc .afs-row .afs-cert{color:#000;background:#ffd66b;border-color:#ffd66b}
+html.light body:not(.pal-sage){--bordo:#000;--bordo-2:#333}
+html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff;background:#000;border-color:#000}
