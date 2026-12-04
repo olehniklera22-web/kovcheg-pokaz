@@ -13,7 +13,7 @@
     SL.push({ k: (e.prem ? 'Премьера' : s.type === 'kids' ? 'Для всей семьи' : 'Ближайший показ') + ' · ' + window.KV.scenes[e.scene], t: s.title,
       w: d.getDate() + ' ' + H.MG[d.getMonth()] + ', ' + H.WS[d.getDay()] + ', ' + e.time + (s.age ? ' · ' + s.age : ''), ph: e.show + '/' + HD[e.show][0], pos: HD[e.show][1], buy: e.id, id: e.show });
   });
-  ph.innerHTML = SL.map(function (s, i) { return '<img src="photos/hd/' + s.ph + '.jpg" alt="" style="--pos:' + s.pos + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
+  ph.innerHTML = SL.map(function (s, i) { return '<img src="photos/hd/' + s.ph + '.jpg" alt="Сцена из спектакля «' + s.t + '»""" style="--pos:' + s.pos + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
   document.getElementById('kh-dots').innerHTML = SL.map(function (s, i) { return '<button type="button" data-g="' + i + '" aria-label="' + s.t + '"></button>'; }).join('');
   function show(i) {
     cur = (i + SL.length) % SL.length; var s = SL[cur];
@@ -22,9 +22,14 @@
       '<a class="link-arrow" href="' + H.showUrl(s.id) + '">О спектакле</a></div></div>';
     ph.querySelectorAll('img').forEach(function (im, j) { im.classList.toggle('on', j === cur); });
     document.querySelectorAll('#kh-dots button').forEach(function (b, j) { b.setAttribute('aria-current', j === cur); });
-    clearTimeout(timer); timer = setTimeout(function () { show(cur + 1); }, 9000);
+    clearTimeout(timer); if (!paused && !(window.KV_A11Y && window.KV_A11Y())) timer = setTimeout(function () { show(cur + 1); }, 9000);
   }
-  var hero = document.querySelector('.kh');
+  var hero = document.querySelector('.kh'), paused = false;
+  /* ГОСТ Р 52872-2019: автоматически меняющийся контент можно остановить. Пауза — кнопкой; в версии для слабовидящих витрина не листается сама */
+  var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'ar kh-pause'; pb.setAttribute('aria-label', 'Остановить автоматическую смену'); pb.textContent = '❚❚';
+  hero.querySelector('.kh-nav').appendChild(pb);
+  pb.addEventListener('click', function () { paused = !paused; pb.textContent = paused ? '▶' : '❚❚'; pb.setAttribute('aria-label', paused ? 'Включить автоматическую смену' : 'Остановить автоматическую смену'); show(cur); });
+  hero.addEventListener('focusin', function () { clearTimeout(timer); });
   hero.addEventListener('click', function (e) { var b = e.target.closest('[data-s]'), g = e.target.closest('[data-g]'); if (b) show(cur + +b.dataset.s); if (g) show(+g.dataset.g); });
   hero.addEventListener('mouseenter', function () { clearTimeout(timer); });
   show(0);

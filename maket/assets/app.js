@@ -95,17 +95,22 @@
   var hdr = document.getElementById('site-header');
   if (hdr) hdr.outerHTML =
     '<a class="sr" href="#main">Перейти к содержанию</a>' +
-    '<div class="a11y-panel" id="a11y"><div class="wrap">' +
-      '<div class="grp" role="group" aria-label="Размер текста"><span>Шрифт</span><button data-fz="0">A</button><button data-fz="1">A+</button><button data-fz="2">A++</button></div>' +
-      '<div class="grp" role="group" aria-label="Цвета"><span>Цвета</span><button data-cl="hc">Чёрный фон</button><button data-cl="light">Белый фон</button></div>' +
-      '<div class="grp" role="group" aria-label="Изображения"><span>Картинки</span><button data-img="1">Показывать</button><button data-img="0">Скрыть</button></div>' +
-      '<button data-off="1">Обычная версия</button>' +
+    /* версия для слабовидящих — по приказу Минкомсвязи № 483 и ГОСТ Р 52872-2019 (правка 04.12):
+       текст до 200 %, шрифт, интервалы, 5 цветовых схем с текстовыми подписями, изображения, сброс настроек */
+    '<div class="a11y-panel" id="a11y" role="region" aria-label="Настройки версии для слабовидящих"><div class="wrap">' +
+      '<div class="grp" role="group" aria-label="Размер шрифта"><span>Размер шрифта</span><button data-fz="0" aria-label="Обычный размер шрифта">А <small>100%</small></button><button data-fz="1" aria-label="Крупный шрифт, 150 процентов">А <small>150%</small></button><button data-fz="2" aria-label="Очень крупный шрифт, 200 процентов">А <small>200%</small></button></div>' +
+      '<div class="grp" role="group" aria-label="Цветовая схема"><span>Цвета</span><button data-cl="wb" class="cs cs-wb">Белым по чёрному</button><button data-cl="bw" class="cs cs-bw">Чёрным по белому</button><button data-cl="bl" class="cs cs-bl">Синим по голубому</button><button data-cl="br" class="cs cs-br">Коричневым по бежевому</button><button data-cl="gr" class="cs cs-gr">Зелёным по коричневому</button></div>' +
+      '<div class="grp" role="group" aria-label="Изображения"><span>Изображения</span><button data-img="1">Включить</button><button data-img="0">Выключить</button><button data-img="2">Чёрно-белые</button></div>' +
+      '<div class="grp" role="group" aria-label="Шрифт"><span>Шрифт</span><button data-ff="0">Без засечек</button><button data-ff="1" style="font-family:Georgia,serif">С засечками</button></div>' +
+      '<div class="grp" role="group" aria-label="Интервал между буквами"><span>Между буквами</span><button data-ls="0">Обычный</button><button data-ls="1">Средний</button><button data-ls="2">Большой</button></div>' +
+      '<div class="grp" role="group" aria-label="Интервал между строками"><span>Между строками</span><button data-lh="0">Обычный</button><button data-lh="1">Полуторный</button><button data-lh="2">Двойной</button></div>' +
+      '<div class="grp"><button data-reset="1">Сбросить настройки</button><button data-off="1">Обычная версия сайта</button></div>' +
     '</div></div>' +
     '<header class="hdr"><div class="wrap">' +
       '<a class="logo" href="main-1.html"><img src="assets/logo.svg" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
         NAV.map(function (n) { return '<a href="' + n[2] + '"' + (page === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
-        '<div class="nav-x"><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср–пт 12:00–19:00, сб–вс 13:00–19:00</span>' +
+        '<div class="nav-x"><a class="a11y-link" href="#a11y">Версия для слабовидящих</a><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср–пт 12:00–19:00, сб–вс 13:00–19:00</span>' +
           '<div class="soc"><a href="https://t.me/teatralnykovcheg">Telegram</a><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a><a href="' + MAX + '">MAX</a></div></div>' +
       '</nav>' +
       '<div class="hdr-r">' +
@@ -131,7 +136,7 @@
       '</div>' +
       /* Минкульт: документы — в два клика с любой страницы */
       '<div class="ftr-gov">' +
-        '<a class="gov" href="dokumenty.html"><i></i>Документы</a><a class="gov" href="dokumenty.html#svedeniya"><i></i>Сведения об организации</a><a class="gov" href="#"><i></i>Независимая оценка качества</a><a class="gov" href="#"><i></i>Решаем вместе — Госуслуги</a><a class="gov" href="#"><i></i>PRO.Культура.РФ</a>' +
+        '<a class="gov a11y-link" href="#a11y">Версия для слабовидящих</a><a class="gov" href="dokumenty.html"><i></i>Документы</a><a class="gov" href="dokumenty.html#svedeniya"><i></i>Сведения об организации</a><a class="gov" href="#"><i></i>Независимая оценка качества</a><a class="gov" href="#"><i></i>Решаем вместе — Госуслуги</a><a class="gov" href="#"><i></i>PRO.Культура.РФ</a>' +
       '</div>' +
       '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» имени протоиерея Александра Меня · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
     '</div></footer>' +
@@ -147,34 +152,45 @@
     var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o);
   });
 
-  /* ---------- a11y ---------- */
-  var A = store('kv-a11y') || { on: false, fz: 0, cl: '', img: 1 };
+  /* ---------- a11y: версия для слабовидящих ---------- */
+  var A0 = { on: false, fz: 1, cl: 'wb', img: 1, ff: 0, ls: 0, lh: 0 };
+  var A = store('kv-a11y2') || JSON.parse(JSON.stringify(A0));
   var panel = document.getElementById('a11y'), abtn = document.querySelector('.a11y-btn');
+  var CLS = ['a11y', 'fz1', 'fz2', 'cs-wb', 'cs-bw', 'cs-bl', 'cs-br', 'cs-gr', 'img0', 'img2', 'ff1', 'ls1', 'ls2', 'lh1', 'lh2', 'hc', 'light', 'noimg'];
   function applyA() {
-    root.classList.toggle('a11y', A.on);
-    root.classList.toggle('fz1', A.on && A.fz === 1);
-    root.classList.toggle('fz2', A.on && A.fz === 2);
-    root.classList.toggle('hc', A.on && A.cl === 'hc');
-    root.classList.toggle('light', A.on && A.cl === 'light');
-    root.classList.toggle('noimg', A.on && !A.img);
+    CLS.forEach(function (c) { root.classList.remove(c); });
+    if (A.on) {
+      root.classList.add('a11y', 'cs-' + A.cl);
+      if (A.fz) root.classList.add('fz' + A.fz);
+      if (A.img === 0) root.classList.add('img0');
+      if (A.img === 2) root.classList.add('img2');
+      if (A.ff) root.classList.add('ff1');
+      if (A.ls) root.classList.add('ls' + A.ls);
+      if (A.lh) root.classList.add('lh' + A.lh);
+    }
     if (panel) {
       panel.classList.toggle('open', A.on);
-      panel.querySelectorAll('[data-fz]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.fz === A.fz); });
-      panel.querySelectorAll('[data-cl]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cl === A.cl); });
-      panel.querySelectorAll('[data-img]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.img === +A.img); });
+      ['fz', 'cl', 'img', 'ff', 'ls', 'lh'].forEach(function (k) {
+        panel.querySelectorAll('[data-' + k + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset[k]) === String(A[k])); });
+      });
     }
-    if (abtn) { abtn.setAttribute('aria-expanded', A.on); var l = A.on ? 'Обычная версия' : 'Версия для слабовидящих'; abtn.setAttribute('aria-label', l); abtn.title = l; }
-    store('kv-a11y', A);
+    if (abtn) { abtn.setAttribute('aria-expanded', A.on); var l = A.on ? 'Обычная версия сайта' : 'Версия для слабовидящих'; abtn.setAttribute('aria-label', l); abtn.title = l; }
+    document.querySelectorAll('.a11y-link').forEach(function (a) { a.textContent = A.on ? 'Обычная версия сайта' : 'Версия для слабовидящих'; });
+    store('kv-a11y2', A);
+    document.dispatchEvent(new CustomEvent('kv-a11y', { detail: A }));
   }
-  if (abtn) abtn.addEventListener('click', function () { A.on = !A.on; if (A.on && !A.cl) A.cl = 'hc'; if (A.on && !A.fz) A.fz = 1; applyA(); });
+  function toggleA() { A.on = !A.on; applyA(); if (A.on && panel) panel.scrollIntoView({ block: 'start' }); }
+  if (abtn) abtn.addEventListener('click', toggleA);
+  document.addEventListener('click', function (ev) { var a = ev.target.closest('.a11y-link'); if (a) { ev.preventDefault(); toggleA(); window.scrollTo(0, 0); } });
   if (panel) panel.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.fz) A.fz = +b.dataset.fz;
+    ['fz', 'img', 'ff', 'ls', 'lh'].forEach(function (k) { if (b.dataset[k] !== undefined) A[k] = +b.dataset[k]; });
     if (b.dataset.cl) A.cl = b.dataset.cl;
-    if (b.dataset.img) A.img = +b.dataset.img;
+    if (b.dataset.reset) { A = JSON.parse(JSON.stringify(A0)); A.on = true; }
     if (b.dataset.off) A.on = false;
     applyA();
   });
+  window.KV_A11Y = function () { return A.on; };
   applyA();
 
   /* ---------- buy dialog ---------- */

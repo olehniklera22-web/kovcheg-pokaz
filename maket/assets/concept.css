@@ -80,3 +80,4 @@ html.hc body:not(.pal-sage){--bordo:#ffd66b;--bordo-2:#ffe9a8}
 html.hc .btn-buy,html.hc .afs-btn,html.hc .afs-row .afs-cert{color:#000;background:#ffd66b;border-color:#ffd66b}
 html.light body:not(.pal-sage){--bordo:#000;--bordo-2:#333}
 html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff;background:#000;border-color:#000}
+.kh-nav .kh-pause{font-size:13px;letter-spacing:-1px}

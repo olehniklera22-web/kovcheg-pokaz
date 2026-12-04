@@ -1,0 +1,154 @@
+/* Версия для слабовидящих (правка 04.12.2026).
+   Основание: приказ Минкомсвязи России от 30.11.2015 № 483 (текст до 200 %, шрифт, интервал между буквами, цветовая схема,
+   описания нетекстовой информации) и ГОСТ Р 52872-2019 (контраст, управление автообновляемым контентом, клавиатура).
+   Подключается последним на всех страницах. Классы на <html>: a11y, fz1|fz2, cs-wb|bw|bl|br|gr, img0|img2, ff1, ls1|ls2, lh1|lh2 */
+
+/* ---------- панель настроек ---------- */
+.a11y-panel{display:none;background:var(--bg);border-bottom:2px solid var(--ink)}
+.a11y-panel.open{display:block}
+.a11y-panel .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-top:14px;padding-bottom:14px}
+.a11y-panel .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.a11y-panel .grp>span{margin-right:4px;font-weight:600;color:var(--ink)}
+.a11y-panel button{font-family:Arial,sans-serif;font-size:16px;line-height:1.2;color:var(--ink);background:transparent;border:2px solid var(--ink);padding:7px 12px;border-radius:4px;min-height:44px;min-width:44px;letter-spacing:0}
+.a11y-panel button small{font-size:12px}
+.a11y-panel button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px;font-weight:700}
+.a11y-panel .cs-wb{background:#000;color:#fff;border-color:#fff}
+.a11y-panel .cs-bw{background:#fff;color:#000;border-color:#000}
+.a11y-panel .cs-bl{background:#9dd1ff;color:#063462;border-color:#063462}
+.a11y-panel .cs-br{background:#f7f3d6;color:#4d4b43;border-color:#4d4b43}
+.a11y-panel .cs-gr{background:#3b2716;color:#a9e44d;border-color:#a9e44d}
+.nav-x .a11y-link{display:block;margin-bottom:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- цветовые схемы: фон, текст, акцент (кнопки) ---------- */
+html.cs-wb,html.cs-wb body{--bg:#000;--bg-2:#000;--panel:#000;--panel-2:#111;--ink:#fff;--ink-soft:#fff;--ink-mute:#fff;--line:#fff;--line-2:#fff;--bronze:#ffd66b;--bronze-2:#ffd66b;--bordo:#ffd66b;--bordo-2:#ffe9a8;--btn-ink:#000}
+html.cs-bw,html.cs-bw body{--bg:#fff;--bg-2:#fff;--panel:#fff;--panel-2:#f2f2f2;--ink:#000;--ink-soft:#000;--ink-mute:#000;--line:#000;--line-2:#000;--bronze:#000;--bronze-2:#000;--bordo:#000;--bordo-2:#333;--btn-ink:#fff}
+html.cs-bl,html.cs-bl body{--bg:#9dd1ff;--bg-2:#9dd1ff;--panel:#9dd1ff;--panel-2:#b9ddff;--ink:#063462;--ink-soft:#063462;--ink-mute:#063462;--line:#063462;--line-2:#063462;--bronze:#063462;--bronze-2:#063462;--bordo:#063462;--bordo-2:#0a4a8a;--btn-ink:#9dd1ff}
+html.cs-br,html.cs-br body{--bg:#f7f3d6;--bg-2:#f7f3d6;--panel:#f7f3d6;--panel-2:#efe9c3;--ink:#4d4b43;--ink-soft:#4d4b43;--ink-mute:#4d4b43;--line:#4d4b43;--line-2:#4d4b43;--bronze:#4d4b43;--bronze-2:#4d4b43;--bordo:#4d4b43;--bordo-2:#2e2d28;--btn-ink:#f7f3d6}
+html.cs-gr,html.cs-gr body{--bg:#3b2716;--bg-2:#3b2716;--panel:#3b2716;--panel-2:#4a321d;--ink:#a9e44d;--ink-soft:#a9e44d;--ink-mute:#a9e44d;--line:#a9e44d;--line-2:#a9e44d;--bronze:#a9e44d;--bronze-2:#a9e44d;--bordo:#a9e44d;--bordo-2:#c3f07a;--btn-ink:#3b2716}
+
+/* всё, у чего в обычной версии свой цвет, — в цвета схемы */
+html.a11y body,html.a11y .hdr,html.a11y .ftr,html.a11y .tone,html.a11y .in-sub,html.a11y .afs-sec,html.a11y .sec,html.a11y .gift,html.a11y .fest,html.a11y .bg2,html.a11y .nav,html.a11y main{background:var(--bg)!important;color:var(--ink)}
+html.a11y *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+html.a11y body{color:var(--ink)}
+html.a11y a{color:var(--ink)}
+html.a11y a:not(.btn):not(.logo):not(.in-card):not(.in-tile):not(.pc):not(.gov){text-decoration:underline;text-underline-offset:3px}
+html.a11y .eyebrow,html.a11y .in-crumbs a,html.a11y .tag{color:var(--ink)!important;background:transparent!important;border:1px solid var(--ink)}
+html.a11y .btn-buy,html.a11y .afs-btn,html.a11y .afs-row .afs-cert,html.a11y .afs-chip[aria-pressed="true"],html.a11y .in-sub a[aria-current]{background:var(--bordo)!important;color:var(--btn-ink)!important;border:2px solid var(--bordo)!important}
+html.a11y .btn-line,html.a11y .afs-chip,html.a11y .afs-mbtn,html.a11y .in-sub a,html.a11y .kh-nav button.ar,html.a11y .afs-dt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
+html.a11y .in-card,html.a11y .in-tile,html.a11y .in-box,html.a11y .afs-ev,html.a11y .st,html.a11y .pc,html.a11y .gift a,html.a11y .afs-card,html.a11y .in-form input,html.a11y .in-form select,html.a11y .in-form textarea{background:var(--bg)!important;border:2px solid var(--ink)!important;color:var(--ink)!important}
+html.a11y .in-tbl td,html.a11y .in-tbl th,html.a11y .in-rows,html.a11y .in-row,html.a11y .in-docs li,html.a11y .in-acc details{border-color:var(--ink)!important}
+html.a11y .logo img{filter:none!important}
+html.cs-bw .logo img,html.cs-bl .logo img,html.cs-br .logo img{filter:invert(1) grayscale(1) contrast(1.5)!important}
+
+/* ---------- без декора: шум, анимации, градиенты, рваные края, наклоны ---------- */
+html.a11y body::after{display:none!important}
+html.a11y *,html.a11y *::before,html.a11y *::after{animation:none!important;transition:none!important}
+html.a11y .kh::before,html.a11y .in-hero.has-ph::before,html.a11y .in-tile.has-ph::before{display:none!important}
+html.a11y .afs-d{transform:none!important;--r:0deg}
+html.a11y .afs-d .pp{clip-path:none!important;background:var(--bg)!important;color:var(--ink)!important;border:2px solid var(--ink)}
+html.a11y .afs-d small{color:var(--ink)!important}
+/* фото первого экрана уходят: текст на фоне схемы, а не поверх снимка */
+html.a11y .kh-ph,html.a11y .in-hero .in-ph{display:none!important}
+html.a11y .kh,html.a11y .in-hero.has-ph{min-height:0!important;padding-top:24px}
+html.a11y .in-tile.has-ph img{position:static;height:180px;margin-bottom:12px}
+html.a11y .in-tile{justify-content:flex-start;min-height:0!important}
+html.a11y .mbar{display:none!important}
+
+/* ---------- изображения: выключить / чёрно-белые ---------- */
+html.img0 main img,html.img0 .ftr img,html.img0 iframe{display:none!important}
+html.img0 .ph,html.img0 .in-card .ph,html.img0 .st-ph{min-height:0!important;height:auto!important;aspect-ratio:auto!important;background:none!important}
+html.img0 .sp-video,html.img0 .in-map{height:auto!important;aspect-ratio:auto!important;min-height:0!important}
+html.img0 .sp-video::after{content:"Видео скрыто вместе с изображениями";display:block;padding:16px}
+html.img2 img,html.img2 iframe{filter:grayscale(1)!important}
+
+/* ---------- шрифт: без засечек / с засечками, без узкого начертания ---------- */
+html.a11y body,html.a11y body *{font-family:Arial,"Helvetica Neue",sans-serif!important;font-stretch:normal}
+html.a11y.ff1 body,html.a11y.ff1 body *{font-family:Georgia,"Times New Roman",serif!important}
+html.a11y .h-xl,html.a11y .h-l,html.a11y .h-m,html.a11y h1,html.a11y h2,html.a11y h3{letter-spacing:0;line-height:1.15;text-transform:none}
+
+/* ---------- размер текста: 100 % / 150 % / 200 % от 17 px ---------- */
+html.a11y body{font-size:17px}
+html.a11y.fz1 body{font-size:26px}
+html.a11y.fz2 body{font-size:34px}
+html.a11y.fz1 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:26px!important}
+html.a11y.fz2 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:34px!important}
+html.a11y.fz1 body :is(h1,.h-xl){font-size:52px!important} html.a11y.fz2 body :is(h1,.h-xl){font-size:60px!important}
+html.a11y.fz1 body :is(h2,.h-l){font-size:42px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:50px!important}
+html.a11y.fz1 body :is(h3,h4,.h-m){font-size:32px!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:40px!important}
+html.a11y .a11y-panel :is(button,span,small){font-size:16px!important}
+html.a11y .a11y-panel .grp>span{font-size:17px!important}
+@media (max-width:620px){
+  html.a11y.fz2 body :is(h1,.h-xl){font-size:44px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:38px!important}
+  html.a11y.fz1 body :is(h1,.h-xl){font-size:40px!important}
+}
+/* при крупном шрифте раскладка — в одну колонку, всё переносится, без горизонтальной прокрутки */
+html.a11y.fz1 main *,html.a11y.fz2 main *{overflow-wrap:anywhere;word-break:normal;white-space:normal!important;min-width:0}
+html.a11y.fz1 .afs-ev,html.a11y.fz2 .afs-ev,html.a11y.fz1 .in-row,html.a11y.fz2 .in-row{display:flex!important;flex-direction:column;align-items:flex-start;gap:10px}
+html.a11y.fz1 .afs-d,html.a11y.fz2 .afs-d{width:auto!important;height:auto!important}
+html.a11y.fz1 .afs-d .pp,html.a11y.fz2 .afs-d .pp{flex-direction:row;gap:8px;padding:6px 10px}
+html.a11y.fz1 .afs-th,html.a11y.fz2 .afs-th{display:none}
+html.a11y.fz1 .in-split,html.a11y.fz2 .in-split,html.a11y.fz1 .gift .wrap,html.a11y.fz2 .gift .wrap{grid-template-columns:1fr!important}
+html.a11y.fz1 .in-cards,html.a11y.fz2 .in-cards,html.a11y.fz1 .in-tiles,html.a11y.fz2 .in-tiles,html.a11y.fz1 .in-boxes,html.a11y.fz2 .in-boxes,html.a11y.fz1 .st-grid,html.a11y.fz2 .st-grid{grid-template-columns:1fr!important}
+html.a11y.fz2 .hdr .wrap{flex-wrap:wrap;gap:8px}
+html.a11y.fz1 .in-tbl,html.a11y.fz2 .in-tbl{display:block}
+html.a11y.fz1 .in-tbl thead,html.a11y.fz2 .in-tbl thead{display:none}
+html.a11y.fz1 .in-tbl tr,html.a11y.fz2 .in-tbl tr{display:block;padding:12px 0;border-bottom:2px solid var(--ink)}
+html.a11y.fz1 .in-tbl td,html.a11y.fz2 .in-tbl td{display:block;border:0!important;padding:2px 0}
+
+/* ---------- интервалы ---------- */
+html.a11y.ls1 body *{letter-spacing:.06em!important}
+html.a11y.ls2 body *{letter-spacing:.12em!important}
+html.a11y body{line-height:1.5}
+html.a11y.lh1 body :is(p,li,td,dd,span,a,div,small){line-height:1.8!important}
+html.a11y.lh2 body :is(p,li,td,dd,span,a,div,small){line-height:2.1!important}
+
+/* ---------- фокус с клавиатуры — заметный во всех схемах ---------- */
+html.a11y :focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+
+/* ---------- шапка при крупном шрифте: переносится, кнопки не вылезают за экран ---------- */
+html.a11y .hdr .wrap{flex-wrap:wrap;height:auto!important;min-height:0!important;row-gap:10px;padding-top:8px;padding-bottom:8px}
+html.a11y .hdr-r{flex-wrap:wrap;gap:8px}
+html.a11y.fz1 .hdr :is(a,button,span),html.a11y.fz2 .hdr :is(a,button,span){font-size:22px!important;letter-spacing:.02em!important}
+html.a11y .hdr .btn-buy{padding:10px 14px}
+@media (min-width:1061px){html.a11y .nav{flex-wrap:wrap;row-gap:6px;column-gap:18px}html.a11y.fz1 .hdr .wrap,html.a11y.fz2 .hdr .wrap{display:flex}html.a11y.fz1 .nav,html.a11y.fz2 .nav{order:3;width:100%;justify-content:flex-start}}
+@media (max-width:520px){html.a11y .hdr .logo img{height:44px}html.a11y .hdr .btn-buy{padding:8px 10px}html.a11y.fz1 .hdr .btn-buy,html.a11y.fz2 .hdr .btn-buy{font-size:18px!important}}
+/* полосы прокрутки вбок внутри блока (разделы страницы, фильтры) — переносим в несколько строк */
+html.a11y .in-sub .wrap,html.a11y .afs-row,html.a11y .in-flt{flex-wrap:wrap!important;overflow:visible!important}
+html.a11y .hdr{position:relative;backdrop-filter:none!important}
+/* перенос длинных слов, телефонов и кнопок по всей странице (шапка, подвал, кнопки) */
+html.a11y.fz1 body *,html.a11y.fz2 body *{overflow-wrap:anywhere;white-space:normal!important;min-width:0}
+html.a11y.fz1 .btn,html.a11y.fz2 .btn{max-width:100%;text-align:center;height:auto}
+html.a11y.fz1 .ftr-top,html.a11y.fz2 .ftr-top{grid-template-columns:1fr!important}
+html.a11y .ftr-bot,html.a11y .ftr-gov{flex-wrap:wrap}
+html.a11y .ftr .tel{font-size:inherit}
+html.a11y .in-sub a{flex:0 1 auto;max-width:100%}html.a11y .in-sub{position:relative}
+/* панель настроек — постоянного размера при любом шрифте, чтобы не занимала весь экран */
+html.a11y body .a11y-panel :is(button,span,small,div){font-size:17px!important;letter-spacing:0!important;line-height:1.25!important;font-family:Arial,sans-serif!important}
+html.a11y body .a11y-panel button[data-ff="1"]{font-family:Georgia,serif!important}
+html.a11y body .a11y-panel button small{font-size:12px!important}
+.a11y-panel .cs.cs-wb{background:#000!important;color:#fff!important;border-color:#fff!important}
+.a11y-panel .cs.cs-bw{background:#fff!important;color:#000!important;border-color:#000!important}
+.a11y-panel .cs.cs-bl{background:#9dd1ff!important;color:#063462!important;border-color:#063462!important}
+.a11y-panel .cs.cs-br{background:#f7f3d6!important;color:#4d4b43!important;border-color:#4d4b43!important}
+.a11y-panel .cs.cs-gr{background:#3b2716!important;color:#a9e44d!important;border-color:#a9e44d!important}
+.a11y-panel button[aria-pressed="true"]:not(.cs){background:var(--ink)!important;color:var(--bg)!important}
+.a11y-panel .cs[aria-pressed="true"]::before{content:"✓ "}
+
+/* схемы сильнее страничных переопределений цвета (страница спектакля задаёт свой бордо) */
+html.cs-wb body[data-page],html.cs-wb body:not(.pal-sage){--bg:#000;--bg-2:#000;--panel:#000;--panel-2:#111;--ink:#fff;--ink-soft:#fff;--ink-mute:#fff;--line:#fff;--line-2:#fff;--bronze:#ffd66b;--bronze-2:#ffd66b;--bordo:#ffd66b;--bordo-2:#ffe9a8;--btn-ink:#000}
+html.cs-bw body[data-page],html.cs-bw body:not(.pal-sage){--bg:#fff;--bg-2:#fff;--panel:#fff;--panel-2:#f2f2f2;--ink:#000;--ink-soft:#000;--ink-mute:#000;--line:#000;--line-2:#000;--bronze:#000;--bronze-2:#000;--bordo:#000;--bordo-2:#333;--btn-ink:#fff}
+html.cs-bl body[data-page],html.cs-bl body:not(.pal-sage){--bg:#9dd1ff;--bg-2:#9dd1ff;--panel:#9dd1ff;--panel-2:#b9ddff;--ink:#063462;--ink-soft:#063462;--ink-mute:#063462;--line:#063462;--line-2:#063462;--bronze:#063462;--bronze-2:#063462;--bordo:#063462;--bordo-2:#0a4a8a;--btn-ink:#9dd1ff}
+html.cs-br body[data-page],html.cs-br body:not(.pal-sage){--bg:#f7f3d6;--bg-2:#f7f3d6;--panel:#f7f3d6;--panel-2:#efe9c3;--ink:#4d4b43;--ink-soft:#4d4b43;--ink-mute:#4d4b43;--line:#4d4b43;--line-2:#4d4b43;--bronze:#4d4b43;--bronze-2:#4d4b43;--bordo:#4d4b43;--bordo-2:#2e2d28;--btn-ink:#f7f3d6}
+html.cs-gr body[data-page],html.cs-gr body:not(.pal-sage){--bg:#3b2716;--bg-2:#3b2716;--panel:#3b2716;--panel-2:#4a321d;--ink:#a9e44d;--ink-soft:#a9e44d;--ink-mute:#a9e44d;--line:#a9e44d;--line-2:#a9e44d;--bronze:#a9e44d;--bronze-2:#a9e44d;--bordo:#a9e44d;--bordo-2:#c3f07a;--btn-ink:#3b2716}
+
+/* страница спектакля и блоки главной со своими цветами — в цвета схемы; фото первого экрана убираем */
+html.a11y .sv-img,html.a11y .hf .film,html.a11y .sv::before,html.a11y .sv::after{display:none!important}
+html.a11y .sv,html.a11y .hf{min-height:0!important;background:var(--bg)!important}
+html.a11y :is(.sp-pass,.sp-pass-w,.prog,.sheet,.sp-bar,.sp-facts-sec,.news a,.gold,.aud a,.ny .card,.fest,.about,.sp-awards li,.ar-hero,.ar-roles a){background:var(--bg)!important;color:var(--ink)!important;border-color:var(--ink)!important;clip-path:none!important}
+html.a11y :is(.sp-pass li,.sp-pass b,.sp-pass small,.sp-pass .k,.pg-list,.pg-list *){color:var(--ink)!important}
+html.a11y .sp-pass li{border-color:var(--ink)!important}
+/* слова не рвём по буквам: переносим целиком, длинные — по слогам; узкие сетки — в одну колонку */
+html.a11y.fz1 body *,html.a11y.fz2 body *{overflow-wrap:break-word!important;hyphens:auto}
+html.a11y.fz1 .sp-pass,html.a11y.fz2 .sp-pass,html.a11y.fz1 .pg-cols,html.a11y.fz2 .pg-cols,html.a11y.fz1 .ar-roles,html.a11y.fz2 .ar-roles,html.a11y.fz1 .afs-dates,html.a11y.fz2 .afs-dates,html.a11y.fz1 .sp-more,html.a11y.fz2 .sp-more,html.a11y.fz1 .sp-gal,html.a11y.fz2 .sp-gal,html.a11y.fz1 .tr-grid,html.a11y.fz2 .tr-grid,html.a11y.fz1 .ftr-top,html.a11y.fz2 .ftr-top{grid-template-columns:1fr!important;display:grid}
+html.a11y.fz1 .sp-pass li,html.a11y.fz2 .sp-pass li{border-left:0!important;border-top:1px solid var(--ink)!important;padding:10px 0}
+html.a11y.fz1 .in-tbl tbody,html.a11y.fz2 .in-tbl tbody{display:block;width:100%}html.a11y.fz1 .in-tbl td,html.a11y.fz2 .in-tbl td{width:auto!important;max-width:100%}html.a11y :is(.in-tbl,.in-box) a{overflow-wrap:anywhere!important}
