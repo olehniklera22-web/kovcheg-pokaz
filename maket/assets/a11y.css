@@ -9,8 +9,8 @@
 .a11y-panel .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-top:14px;padding-bottom:14px}
 .a11y-panel .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .a11y-panel .grp>span{margin-right:4px;font-weight:600;color:var(--ink)}
-.a11y-panel button{font-family:Arial,sans-serif;font-size:16px;line-height:1.2;color:var(--ink);background:transparent;border:2px solid var(--ink);padding:7px 12px;border-radius:4px;min-height:44px;min-width:44px;letter-spacing:0}
-.a11y-panel button small{font-size:12px}
+.a11y-panel button{font-family:Arial,sans-serif;font-size:1rem;line-height:1.2;color:var(--ink);background:transparent;border:2px solid var(--ink);padding:7px 12px;border-radius:4px;min-height:44px;min-width:44px;letter-spacing:0}
+.a11y-panel button small{font-size:0.75rem}
 .a11y-panel button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px;font-weight:700}
 .a11y-panel .cs-wb{background:#000;color:#fff;border-color:#fff}
 .a11y-panel .cs-bw{background:#fff;color:#000;border-color:#000}
@@ -68,19 +68,19 @@ html.a11y.ff1 body,html.a11y.ff1 body *{font-family:Georgia,"Times New Roman",se
 html.a11y .h-xl,html.a11y .h-l,html.a11y .h-m,html.a11y h1,html.a11y h2,html.a11y h3{letter-spacing:0;line-height:1.15;text-transform:none}
 
 /* ---------- размер текста: 100 % / 150 % / 200 % от 17 px ---------- */
-html.a11y body{font-size:17px}
-html.a11y.fz1 body{font-size:26px}
-html.a11y.fz2 body{font-size:34px}
-html.a11y.fz1 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:26px!important}
-html.a11y.fz2 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:34px!important}
-html.a11y.fz1 body :is(h1,.h-xl){font-size:52px!important} html.a11y.fz2 body :is(h1,.h-xl){font-size:60px!important}
-html.a11y.fz1 body :is(h2,.h-l){font-size:42px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:50px!important}
-html.a11y.fz1 body :is(h3,h4,.h-m){font-size:32px!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:40px!important}
-html.a11y .a11y-panel :is(button,span,small){font-size:16px!important}
-html.a11y .a11y-panel .grp>span{font-size:17px!important}
+html.a11y body{font-size:1.0625rem}
+html.a11y.fz1 body{font-size:1.625rem}
+html.a11y.fz2 body{font-size:2.125rem}
+html.a11y.fz1 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:1.625rem!important}
+html.a11y.fz2 body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,b,i,div){font-size:2.125rem!important}
+html.a11y.fz1 body :is(h1,.h-xl){font-size:3.25rem!important} html.a11y.fz2 body :is(h1,.h-xl){font-size:3.75rem!important}
+html.a11y.fz1 body :is(h2,.h-l){font-size:2.625rem!important} html.a11y.fz2 body :is(h2,.h-l){font-size:3.125rem!important}
+html.a11y.fz1 body :is(h3,h4,.h-m){font-size:2rem!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:2.5rem!important}
+html.a11y .a11y-panel :is(button,span,small){font-size:1rem!important}
+html.a11y .a11y-panel .grp>span{font-size:1.0625rem!important}
 @media (max-width:620px){
-  html.a11y.fz2 body :is(h1,.h-xl){font-size:44px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:38px!important}
-  html.a11y.fz1 body :is(h1,.h-xl){font-size:40px!important}
+  html.a11y.fz2 body :is(h1,.h-xl){font-size:2.75rem!important} html.a11y.fz2 body :is(h2,.h-l){font-size:2.375rem!important}
+  html.a11y.fz1 body :is(h1,.h-xl){font-size:2.5rem!important}
 }
 /* при крупном шрифте раскладка — в одну колонку, всё переносится, без горизонтальной прокрутки */
 html.a11y.fz1 main *,html.a11y.fz2 main *{overflow-wrap:anywhere;word-break:normal;white-space:normal!important;min-width:0}
@@ -94,7 +94,7 @@ html.a11y.fz2 .hdr .wrap{flex-wrap:wrap;gap:8px}
 html.a11y.fz1 .in-tbl,html.a11y.fz2 .in-tbl{display:block}
 html.a11y.fz1 .in-tbl thead,html.a11y.fz2 .in-tbl thead{display:none}
 html.a11y.fz1 .in-tbl tr,html.a11y.fz2 .in-tbl tr{display:block;padding:12px 0;border-bottom:2px solid var(--ink)}
-html.a11y.fz1 .in-tbl td,html.a11y.fz2 .in-tbl td{display:block;border:0!important;padding:2px 0}
+html.a11y.fz1 .in-tbl :is(td,tbody th),html.a11y.fz2 .in-tbl :is(td,tbody th){display:block;border:0!important;padding:2px 0}
 
 /* ---------- интервалы ---------- */
 html.a11y.ls1 body *{letter-spacing:.06em!important}
@@ -109,10 +109,10 @@ html.a11y :focus-visible{outline:3px solid var(--ink)!important;outline-offset:3
 /* ---------- шапка при крупном шрифте: переносится, кнопки не вылезают за экран ---------- */
 html.a11y .hdr .wrap{flex-wrap:wrap;height:auto!important;min-height:0!important;row-gap:10px;padding-top:8px;padding-bottom:8px}
 html.a11y .hdr-r{flex-wrap:wrap;gap:8px}
-html.a11y.fz1 .hdr :is(a,button,span),html.a11y.fz2 .hdr :is(a,button,span){font-size:22px!important;letter-spacing:.02em!important}
+html.a11y.fz1 .hdr :is(a,button,span),html.a11y.fz2 .hdr :is(a,button,span){font-size:1.375rem!important;letter-spacing:.02em!important}
 html.a11y .hdr .btn-buy{padding:10px 14px}
 @media (min-width:1061px){html.a11y .nav{flex-wrap:wrap;row-gap:6px;column-gap:18px}html.a11y.fz1 .hdr .wrap,html.a11y.fz2 .hdr .wrap{display:flex}html.a11y.fz1 .nav,html.a11y.fz2 .nav{order:3;width:100%;justify-content:flex-start}}
-@media (max-width:520px){html.a11y .hdr .logo img{height:44px}html.a11y .hdr .btn-buy{padding:8px 10px}html.a11y.fz1 .hdr .btn-buy,html.a11y.fz2 .hdr .btn-buy{font-size:18px!important}}
+@media (max-width:520px){html.a11y .hdr .logo img{height:44px}html.a11y .hdr .btn-buy{padding:8px 10px}html.a11y.fz1 .hdr .btn-buy,html.a11y.fz2 .hdr .btn-buy{font-size:1.125rem!important}}
 /* полосы прокрутки вбок внутри блока (разделы страницы, фильтры) — переносим в несколько строк */
 html.a11y .in-sub .wrap,html.a11y .afs-row,html.a11y .in-flt{flex-wrap:wrap!important;overflow:visible!important}
 html.a11y .hdr{position:relative;backdrop-filter:none!important}
@@ -125,9 +125,9 @@ html.a11y .ftr-bot,html.a11y .ftr-gov{flex-wrap:wrap}
 html.a11y .ftr .tel{font-size:inherit}
 html.a11y .in-sub a{flex:0 1 auto;max-width:100%}html.a11y .in-sub{position:relative}
 /* панель настроек — постоянного размера при любом шрифте, чтобы не занимала весь экран */
-html.a11y body .a11y-panel :is(button,span,small,div){font-size:17px!important;letter-spacing:0!important;line-height:1.25!important;font-family:Arial,sans-serif!important}
+html.a11y body .a11y-panel :is(button,span,small,div){font-size:1.0625rem!important;letter-spacing:0!important;line-height:1.25!important;font-family:Arial,sans-serif!important}
 html.a11y body .a11y-panel button[data-ff="1"]{font-family:Georgia,serif!important}
-html.a11y body .a11y-panel button small{font-size:12px!important}
+html.a11y body .a11y-panel button small{font-size:0.75rem!important}
 .a11y-panel .cs.cs-wb{background:#000!important;color:#fff!important;border-color:#fff!important}
 .a11y-panel .cs.cs-bw{background:#fff!important;color:#000!important;border-color:#000!important}
 .a11y-panel .cs.cs-bl{background:#9dd1ff!important;color:#063462!important;border-color:#063462!important}
@@ -164,35 +164,35 @@ html.a11y :is(.in-card,.in-tile,.pc,.gift a,.news a,.aud a,.ny .card,.gold,.afs-
 
 /* шкала размеров (исправление 04.12): 100 % < 150 % < 200 % и для текста, и для заголовков.
    Раньше при 100 % заголовки оставались огромными, как в обычной версии, а при 150/200 % — фиксированными и меньше */
-html.a11y body :is(h1,.h-xl){font-size:40px!important}
-html.a11y body :is(h2,.h-l){font-size:32px!important}
-html.a11y body :is(h3,h4,.h-m){font-size:24px!important}
-html.a11y body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:28px!important}
-html.a11y.fz1 body :is(h1,.h-xl){font-size:56px!important}
-html.a11y.fz1 body :is(h2,.h-l){font-size:46px!important}
-html.a11y.fz1 body :is(h3,h4,.h-m){font-size:34px!important}
-html.a11y.fz1 body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:36px!important}
-html.a11y.fz2 body :is(h1,.h-xl){font-size:68px!important}
-html.a11y.fz2 body :is(h2,.h-l){font-size:58px!important}
-html.a11y.fz2 body :is(h3,h4,.h-m){font-size:44px!important}
-html.a11y.fz2 body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:44px!important}
+html.a11y body :is(h1,.h-xl){font-size:2.5rem!important}
+html.a11y body :is(h2,.h-l){font-size:2rem!important}
+html.a11y body :is(h3,h4,.h-m){font-size:1.5rem!important}
+html.a11y body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:1.75rem!important}
+html.a11y.fz1 body :is(h1,.h-xl){font-size:3.5rem!important}
+html.a11y.fz1 body :is(h2,.h-l){font-size:2.875rem!important}
+html.a11y.fz1 body :is(h3,h4,.h-m){font-size:2.125rem!important}
+html.a11y.fz1 body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:2.25rem!important}
+html.a11y.fz2 body :is(h1,.h-xl){font-size:4.25rem!important}
+html.a11y.fz2 body :is(h2,.h-l){font-size:3.625rem!important}
+html.a11y.fz2 body :is(h3,h4,.h-m){font-size:2.75rem!important}
+html.a11y.fz2 body :is(.afs-d b,.in-row .dt b,.in-box h3,.in-box .in-num){font-size:2.75rem!important}
 @media (max-width:620px){
-  html.a11y body :is(h1,.h-xl){font-size:32px!important} html.a11y body :is(h2,.h-l){font-size:28px!important} html.a11y body :is(h3,h4,.h-m){font-size:22px!important}
-  html.a11y.fz1 body :is(h1,.h-xl){font-size:42px!important} html.a11y.fz1 body :is(h2,.h-l){font-size:36px!important} html.a11y.fz1 body :is(h3,h4,.h-m){font-size:30px!important}
-  html.a11y.fz2 body :is(h1,.h-xl){font-size:50px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:44px!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:38px!important}
+  html.a11y body :is(h1,.h-xl){font-size:2rem!important} html.a11y body :is(h2,.h-l){font-size:1.75rem!important} html.a11y body :is(h3,h4,.h-m){font-size:1.375rem!important}
+  html.a11y.fz1 body :is(h1,.h-xl){font-size:2.625rem!important} html.a11y.fz1 body :is(h2,.h-l){font-size:2.25rem!important} html.a11y.fz1 body :is(h3,h4,.h-m){font-size:1.875rem!important}
+  html.a11y.fz2 body :is(h1,.h-xl){font-size:3.125rem!important} html.a11y.fz2 body :is(h2,.h-l){font-size:2.75rem!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:2.375rem!important}
 }
 /* текст при 100 % — ровно 17 px везде (в обычной версии часть подписей 13–15 px) */
-html.a11y:not(.fz1):not(.fz2) body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,div){font-size:17px!important}
-html.a11y body .a11y-panel :is(button,span,div){font-size:17px!important}
-html.a11y body .a11y-panel button small{font-size:12px!important}
+html.a11y:not(.fz1):not(.fz2) body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,div){font-size:1.0625rem!important}
+html.a11y body .a11y-panel :is(button,span,div){font-size:1.0625rem!important}
+html.a11y body .a11y-panel button small{font-size:0.75rem!important}
 @media (max-width:620px){html.a11y .sp-pass{grid-template-columns:1fr!important;display:grid}html.a11y .sp-pass li{border-left:0!important;border-top:1px solid var(--ink)!important;padding:10px 0}}html.a11y body *{overflow-wrap:break-word}
 
 /* Цифры фестивалей (не заголовки, а числа) — крупно в любом размере */
-html.a11y.a11y.a11y body .in-box .in-num,html.a11y.a11y.a11y body .in-box .in-num span{font-size:28px!important;color:var(--ink)!important}
-html.a11y.a11y.fz1 body .in-box .in-num,html.a11y.a11y.fz1 body .in-box .in-num span{font-size:36px!important}
-html.a11y.a11y.fz2 body .in-box .in-num,html.a11y.a11y.fz2 body .in-box .in-num span{font-size:44px!important}
+html.a11y.a11y.a11y body .in-box .in-num,html.a11y.a11y.a11y body .in-box .in-num span{font-size:1.75rem!important;color:var(--ink)!important}
+html.a11y.a11y.fz1 body .in-box .in-num,html.a11y.a11y.fz1 body .in-box .in-num span{font-size:2.25rem!important}
+html.a11y.a11y.fz2 body .in-box .in-num,html.a11y.a11y.fz2 body .in-box .in-num span{font-size:2.75rem!important}
 /* Подвал: заголовки колонок стали h2, размер — как у мелких заголовков */
-html.a11y body .ftr h2{font-size:20px!important} html.a11y.fz1 body .ftr h2{font-size:28px!important} html.a11y.fz2 body .ftr h2{font-size:34px!important}
+html.a11y body .ftr h2{font-size:1.25rem!important} html.a11y.fz1 body .ftr h2{font-size:1.75rem!important} html.a11y.fz2 body .ftr h2{font-size:2.125rem!important}
 abbr[title]{text-decoration:none;cursor:help}
 
 /* Панель на телефоне: свёрнута в одну строку «Настройки · Обычная версия», список открывается по кнопке */
@@ -220,3 +220,7 @@ html.a11y .hdr .nav a[aria-current="page"]{outline:2px solid var(--ink);outline-
   html.a11y .hdr .nav{position:static;display:none;order:5;width:100%;max-height:none;overflow:visible;transform:none;padding:4px 0 16px;border-top:2px solid var(--ink)}
   html.a11y .hdr .nav.open{display:flex}
 }
+
+html.a11y .in-form .err,html.a11y .in-errs,html.a11y .in-errs a,html.a11y .in-form .hint{color:var(--ink)!important}
+html.a11y .in-errs,html.a11y .in-form [aria-invalid="true"]{border:3px solid var(--ink)!important}
+html.a11y .in-form .err::before{content:"Ошибка: "}

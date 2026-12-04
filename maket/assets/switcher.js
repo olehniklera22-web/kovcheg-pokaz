@@ -6,7 +6,7 @@
     '.kvsw a,.kvsw button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;color:#ddd;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;white-space:nowrap}' +
     '.kvsw a:hover,.kvsw button:hover{background:rgba(255,255,255,.08);color:#fff}' +
     '.kvsw a.on{background:#f1e9da;color:#141210}' +
-    '.kvsw .lb{padding:0 10px 0 12px;color:#999;font-size:11px;letter-spacing:.12em;text-transform:uppercase}' +
+    '.kvsw .lb{padding:0 10px 0 12px;color:#999;font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase}' +
     '.kvsw .x{padding:9px 11px;color:#888}' +
     '@media (max-width:560px){.kvsw .lb,.kvsw .long{display:none}.kvsw a{padding:9px 12px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

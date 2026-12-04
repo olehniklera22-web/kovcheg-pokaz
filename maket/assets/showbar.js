@@ -13,7 +13,7 @@
     ['Контакты', [['kontakty.html', 'Контакты']]]
   ];
   var css = '.mb-l{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:9999;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;padding:20px 22px;border-radius:16px;background:rgba(18,18,16,.97);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 60px rgba(0,0,0,.55);font:400 14px/1.35 system-ui,sans-serif;color:#ddd;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 22px}' +
-    '.mb-l[hidden]{display:none}.mb-l b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:8px;font-weight:500}.mb-l a{display:block;padding:4px 0;color:#ddd;text-decoration:none}.mb-l a:hover{color:#fff;text-decoration:underline}.mb-l a.on{color:#d4b27c}' +
+    '.mb-l[hidden]{display:none}.mb-l b{display:block;font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:8px;font-weight:500}.mb-l a{display:block;padding:4px 0;color:#ddd;text-decoration:none}.mb-l a:hover{color:#fff;text-decoration:underline}.mb-l a.on{color:#d4b27c}' +
     '.mbar button{padding:9px 14px;border-radius:999px;color:#141210;background:#f1e9da;font:500 13px/1.2 system-ui,sans-serif;border:0;cursor:pointer;white-space:nowrap}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var list = document.createElement('div');

@@ -27,6 +27,7 @@
   function route() {
     var id = location.hash.slice(1), a = A.filter(function (x) { return x.id === id; })[0];
     list.hidden = !!a; one.hidden = !a;
+    document.title = (a ? a.t + ' — Архив спектаклей' : 'Архив спектаклей') + ' — Театральный ковчег в Дубраве';
     if (a) { drawOne(a); window.scrollTo(0, document.getElementById('ar-top').offsetTop - 80); } else drawList();
   }
   flt.addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { cur = b.dataset.f; drawList(); } });

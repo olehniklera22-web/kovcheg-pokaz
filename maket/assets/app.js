@@ -132,8 +132,8 @@
           '<p>Сергиев Посад, мкр. Семхоз, Парковая ул., 16</p>' +
           '<div class="btns"><a class="btn btn-sm btn-line" href="kontakty.html#doroga">Как добраться</a><a class="btn btn-sm btn-line" href="zritelyam.html#kassa">Покупка и возврат билетов</a></div>' +
         '</div>' +
-        '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения</a></li></ul></div>' +
-        '<div><h2>Театр</h2><ul><li><a href="istoriya.html">История</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
+        '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения театра</a></li></ul></div>' +
+        '<div><h2>Театр</h2><ul><li><a href="istoriya.html">История театра</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
         '<div><h2>Связь</h2><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="https://t.me/teatralnykovcheg">Telegram</a></li><li><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a></li><li><a href="' + MAX + '">MAX</a></li><li><a href="mailto:nashkovchegsp@yandex.ru">nashkovchegsp@yandex.ru</a></li></ul></div>' +
       '</div>' +
       /* Минкульт: документы — в два клика с любой страницы */
@@ -145,7 +145,7 @@
     '<dialog id="buy" aria-labelledby="buy-t"><div class="dlg"><button class="x" type="button" aria-label="Закрыть">×</button>' +
       '<span class="eyebrow" id="buy-k">Покупка билета</span><h2 class="h-m" id="buy-t"></h2><p class="soft" id="buy-m"></p>' +
       '<div class="box">Здесь откроется виджет QuickTickets: схема зала, выбор мест и оплата — не уходя с сайта театра.</div>' +
-      '<p class="small">Можно оплатить Пушкинской картой, если у спектакля есть метка. <a href="#">Правила возврата</a> — здесь же, рядом с покупкой.</p>' +
+      '<p class="small">Можно оплатить Пушкинской картой, если у спектакля есть метка. <a href="#">Правила возврата билетов</a> — здесь же, рядом с покупкой.</p>' +
     '</div></dialog><div class="toast" role="status" aria-live="polite"></div>';
 
   /* ---------- menu ---------- */
@@ -256,6 +256,37 @@
       f.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(f, n);
     });
   }
-  var abT; function abRun() { clearTimeout(abT); abT = setTimeout(function () { abrObs.disconnect(); abbrify(document.body); abrObs.observe(document.body, { childList: true, subtree: true }); }, 250); }
+  /* п. 6: текст на другом языке — в <span lang>; п. 4: число с разрядами — видимое скрыто от диктора, для диктора слитно */
+  var FR = /Septembre Musical Montreux-Vevey/;
+  var LAT_RE = /[A-Za-z][A-Za-z'’&\-]*(?:[ .][A-Za-z][A-Za-z'’&\-]*)*/g, NUM_RE = /(^|[^\d+\-–])(\d{1,3}(?:[  ]\d{3})+)(?![\d\-–])/g;
+  function langify(root) {
+    if (document.documentElement.lang !== 'ru') return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentNode; if (!p || p.closest('[lang]:not(html),[aria-hidden="true"],.sr,svg,script,style,a[href^="mailto"],a[href^="tel"],.a11y-panel,abbr,title,option,textarea,[class*="rn-"]')) return NodeFilter.FILTER_REJECT;
+      var v = n.nodeValue; if (/@|https?:|\.ru\b|\.рф\b/i.test(v)) return NodeFilter.FILTER_REJECT;
+      LAT_RE.lastIndex = 0; NUM_RE.lastIndex = 0; return (LAT_RE.test(v) || NUM_RE.test(v)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(function (n) {
+      var s = n.nodeValue, parts = [], m;
+      LAT_RE.lastIndex = 0;
+      while ((m = LAT_RE.exec(s))) { if (m[0].length < 2 || /^[IVXLCDM]+$/.test(m[0])) continue; parts.push({ a: m.index, b: m.index + m[0].length, t: 'l', v: m[0] }); }
+      NUM_RE.lastIndex = 0;
+      while ((m = NUM_RE.exec(s))) { var at = m.index + m[1].length; parts.push({ a: at, b: at + m[2].length, t: 'n', v: m[2] }); }
+      if (!parts.length) return;
+      parts.sort(function (x, y) { return x.a - y.a; });
+      var f = document.createDocumentFragment(), last = 0;
+      parts.forEach(function (p) {
+        if (p.a < last) return;
+        f.appendChild(document.createTextNode(s.slice(last, p.a)));
+        if (p.t === 'l') { var sp = document.createElement('span'); sp.lang = FR.test(p.v) ? 'fr' : 'en'; sp.textContent = p.v; f.appendChild(sp); }
+        else { var vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true'); vis.textContent = p.v; var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = p.v.replace(/\D/g, ''); f.appendChild(vis); f.appendChild(sr); }
+        last = p.b;
+      });
+      f.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(f, n);
+    });
+    /* п. 3: у ссылок на другие сайты — атрибут rel */
+    root.querySelectorAll('a[href^="http"]').forEach(function (a) { if (a.host !== location.host && !a.rel) a.rel = 'external noopener'; });
+  }
+  var abT; function abRun() { clearTimeout(abT); abT = setTimeout(function () { abrObs.disconnect(); abbrify(document.body); langify(document.body); abrObs.observe(document.body, { childList: true, subtree: true }); }, 250); }
   var abrObs = new MutationObserver(abRun); abRun();
 })();

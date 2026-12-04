@@ -38,11 +38,11 @@
 .lc-ph .lc-edge .fib{fill:var(--lc-fiber,#fbf8f1)}
 .lc-card:hover .lc-ph img{filter:grayscale(0);transform:scale(1.03)}
 .lc-card b{font:var(--lc-name,700 18px/1.15 system-ui)}
-.lc-card small{font-size:13px;color:var(--lc-soft,#aaa);line-height:1.3}
+.lc-card small{font-size:0.8125rem;color:var(--lc-soft,#aaa);line-height:1.3}
 .lc-more{display:flex;justify-content:center;margin-top:26px}
 .lc-more button{font:600 15px/1.2 var(--lc-ui,system-ui);padding:13px 24px;border-radius:var(--lc-r,999px);border:1px solid var(--lc-line,rgba(255,255,255,.2));background:none;color:var(--lc-ink,#eee);cursor:pointer}
 .lc-more button:hover{border-color:var(--lc-accent,#c9a25e);color:var(--lc-accent,#c9a25e)}
 @media (max-width:600px){.lc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-bar{margin-top:20px}}
 @media (prefers-reduced-motion:reduce){.lc-fig,.lc-fig img,.lc-ph img{transition:none}}
 
-.lc-bar-c{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--ink-soft);font-size:15px;margin-top:20px}
+.lc-bar-c{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--ink-soft);font-size:0.9375rem;margin-top:20px}
