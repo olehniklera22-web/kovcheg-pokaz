@@ -212,3 +212,11 @@ html.a11y:not(.ls1):not(.ls2) .tag{letter-spacing:.04em!important}
 html.a11y :is(.afs-ti em,.afs-ph em,.in-wait,.fest .when em){background:var(--bordo)!important;color:var(--btn-ink)!important;border:0!important}
 html.a11y :is(.in-card .ph,.st-ph){background:var(--panel)!important;color:var(--ink)!important;border:2px solid var(--ink)}
 html.a11y .in-card .ph .tag{background:var(--bg)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
+/* Текущий пункт меню: рамка вместо линии снизу (линия читалась как подчёркивание ссылки) */
+html.a11y .hdr .nav a::after{display:none!important}
+html.a11y .hdr .nav a[aria-current="page"]{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px;font-weight:800}
+/* Меню на телефоне и планшете: раскрывается под шапкой, а не поверх неё (шапка в этом режиме выше обычной) */
+@media (max-width:1060px){
+  html.a11y .hdr .nav{position:static;display:none;order:5;width:100%;max-height:none;overflow:visible;transform:none;padding:4px 0 16px;border-top:2px solid var(--ink)}
+  html.a11y .hdr .nav.open{display:flex}
+}
