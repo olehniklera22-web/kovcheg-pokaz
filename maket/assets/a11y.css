@@ -158,3 +158,28 @@ html.a11y a,html.a11y a *{text-decoration:none!important}
 html.a11y :is(.in-card,.in-tile,.pc,.gift a,.news a,.aud a,.ny .card,.gold,.afs-card,.ar-roles a){border:2px solid var(--ink)!important;border-radius:6px}
 
 /* обычная версия тоже не подчёркивает ссылки — правило из style.css (html.a11y a) перебито выше */
+
+/* шкала размеров (исправление 04.12): 100 % < 150 % < 200 % и для текста, и для заголовков.
+   Раньше при 100 % заголовки оставались огромными, как в обычной версии, а при 150/200 % — фиксированными и меньше */
+html.a11y body :is(h1,.h-xl){font-size:40px!important}
+html.a11y body :is(h2,.h-l){font-size:32px!important}
+html.a11y body :is(h3,h4,.h-m){font-size:24px!important}
+html.a11y body :is(.afs-d b,.in-row .dt b,.in-box h3){font-size:28px!important}
+html.a11y.fz1 body :is(h1,.h-xl){font-size:56px!important}
+html.a11y.fz1 body :is(h2,.h-l){font-size:46px!important}
+html.a11y.fz1 body :is(h3,h4,.h-m){font-size:34px!important}
+html.a11y.fz1 body :is(.afs-d b,.in-row .dt b,.in-box h3){font-size:36px!important}
+html.a11y.fz2 body :is(h1,.h-xl){font-size:68px!important}
+html.a11y.fz2 body :is(h2,.h-l){font-size:58px!important}
+html.a11y.fz2 body :is(h3,h4,.h-m){font-size:44px!important}
+html.a11y.fz2 body :is(.afs-d b,.in-row .dt b,.in-box h3){font-size:44px!important}
+@media (max-width:620px){
+  html.a11y body :is(h1,.h-xl){font-size:32px!important} html.a11y body :is(h2,.h-l){font-size:28px!important} html.a11y body :is(h3,h4,.h-m){font-size:22px!important}
+  html.a11y.fz1 body :is(h1,.h-xl){font-size:42px!important} html.a11y.fz1 body :is(h2,.h-l){font-size:36px!important} html.a11y.fz1 body :is(h3,h4,.h-m){font-size:30px!important}
+  html.a11y.fz2 body :is(h1,.h-xl){font-size:50px!important} html.a11y.fz2 body :is(h2,.h-l){font-size:44px!important} html.a11y.fz2 body :is(h3,h4,.h-m){font-size:38px!important}
+}
+/* текст при 100 % — ровно 17 px везде (в обычной версии часть подписей 13–15 px) */
+html.a11y:not(.fz1):not(.fz2) body :is(p,li,small,em,span,a,button,td,th,dd,dt,label,input,select,textarea,time,figcaption,summary,div){font-size:17px!important}
+html.a11y body .a11y-panel :is(button,span,div){font-size:17px!important}
+html.a11y body .a11y-panel button small{font-size:12px!important}
+@media (max-width:620px){html.a11y .sp-pass{grid-template-columns:1fr!important;display:grid}html.a11y .sp-pass li{border-left:0!important;border-top:1px solid var(--ink)!important;padding:10px 0}}html.a11y body *{overflow-wrap:break-word}
