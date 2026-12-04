@@ -287,7 +287,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .help .tel:hover{color:var(--bronze-2)}
 .help p{color:var(--ink-soft);margin-top:12px}
 .help .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.ftr h4{font-family:var(--fh);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--ink-mute);margin-bottom:14px}
+.ftr :is(h2,h4){font-family:var(--fh);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--ink-mute);margin-bottom:14px}
 .ftr ul{list-style:none;display:flex;flex-direction:column;gap:9px}
 .ftr ul a{color:var(--ink-soft)}
 .ftr ul a:hover{color:var(--ink)}

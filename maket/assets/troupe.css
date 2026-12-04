@@ -98,7 +98,7 @@ body:not(.pal-sage) .tv2,.pal-sage .tv1{display:none}
 details.st summary .st-t b::after{content:" +";color:var(--bronze-2)}
 details.st[open] summary .st-t b::after{content:" −"}
 .st-bio{padding:4px 16px 16px;font-size:15px;color:var(--ink-soft);line-height:1.5}
-.st-bio h4{font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--ink);margin:12px 0 4px}
+.st-bio :is(h3,h4){font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--ink);margin:12px 0 4px}
 .st-bio p+p{margin-top:4px}
 details.st .link-arrow{display:inline-block;margin:0 16px 16px}
 

@@ -130,15 +130,15 @@
           '<p>Сергиев Посад, мкр. Семхоз, Парковая ул., 16</p>' +
           '<div class="btns"><a class="btn btn-sm btn-line" href="kontakty.html#doroga">Как добраться</a><a class="btn btn-sm btn-line" href="zritelyam.html#kassa">Покупка и возврат билетов</a></div>' +
         '</div>' +
-        '<div><h4>Зрителям</h4><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения</a></li></ul></div>' +
-        '<div><h4>Театр</h4><ul><li><a href="istoriya.html">История</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
-        '<div><h4>Связь</h4><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="https://t.me/teatralnykovcheg">Telegram</a></li><li><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a></li><li><a href="' + MAX + '">MAX</a></li><li><a href="mailto:nashkovchegsp@yandex.ru">nashkovchegsp@yandex.ru</a></li></ul></div>' +
+        '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения</a></li></ul></div>' +
+        '<div><h2>Театр</h2><ul><li><a href="istoriya.html">История</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
+        '<div><h2>Связь</h2><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="https://t.me/teatralnykovcheg">Telegram</a></li><li><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a></li><li><a href="' + MAX + '">MAX</a></li><li><a href="mailto:nashkovchegsp@yandex.ru">nashkovchegsp@yandex.ru</a></li></ul></div>' +
       '</div>' +
       /* Минкульт: документы — в два клика с любой страницы */
       '<div class="ftr-gov">' +
         '<a class="gov a11y-link" href="#a11y">Версия для слабовидящих</a><a class="gov" href="dokumenty.html"><i></i>Документы</a><a class="gov" href="dokumenty.html#svedeniya"><i></i>Сведения об организации</a><a class="gov" href="#"><i></i>Независимая оценка качества</a><a class="gov" href="#"><i></i>Решаем вместе — Госуслуги</a><a class="gov" href="#"><i></i>PRO.Культура.РФ</a>' +
       '</div>' +
-      '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» имени протоиерея Александра Меня · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
+      '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» имени протоиерея Александра Меня · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="karta-sayta.html">Карта сайта</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
     '</div></footer>' +
     '<dialog id="buy" aria-labelledby="buy-t"><div class="dlg"><button class="x" type="button" aria-label="Закрыть">×</button>' +
       '<span class="eyebrow" id="buy-k">Покупка билета</span><h2 class="h-m" id="buy-t"></h2><p class="soft" id="buy-m"></p>' +
@@ -230,4 +230,29 @@
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+  /* ---------- доступность по гайду «Со-единения» ---------- */
+  /* английская страница: шапка и подвал остаются русскими — помечаем язык, чтобы экранный диктор читал правильно */
+  if (document.documentElement.lang === 'en') { if (hdr) hdr.setAttribute('lang', 'ru'); if (ftr) ftr.setAttribute('lang', 'ru'); }
+  /* сокращения: расшифровка в <abbr title> — и в разметке, и в текстах из данных театра */
+  var ABBR = { 'СТД РФ': 'Союз театральных деятелей Российской Федерации', 'МБУК': 'Муниципальное бюджетное учреждение культуры',
+    'МТФ': 'Международный театральный фестиваль', 'ГИТИС': 'Российский институт театрального искусства', 'ВГИК': 'Всероссийский государственный институт кинематографии',
+    'РАМТ': 'Российский академический молодёжный театр', 'ЯГТИ': 'Ярославский государственный театральный институт', 'РСФСР': 'Российская Советская Федеративная Социалистическая Республика',
+    'ИНН': 'Идентификационный номер налогоплательщика', 'ОГРН': 'Основной государственный регистрационный номер', 'СПГО': 'Сергиево-Посадский городской округ' };
+  var AB_RE = new RegExp('(^|[^А-ЯЁа-яё])(' + Object.keys(ABBR).join('|') + ')(?![А-ЯЁа-яё])', 'g');
+  function abbrify(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentNode; if (!p || p.closest('abbr,script,style,a.logo,.a11y-panel,button,title,option,textarea')) return NodeFilter.FILTER_REJECT;
+      AB_RE.lastIndex = 0; return AB_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(function (n) {
+      var f = document.createDocumentFragment(), s = n.nodeValue, last = 0, m; AB_RE.lastIndex = 0;
+      while ((m = AB_RE.exec(s))) {
+        var at = m.index + m[1].length; f.appendChild(document.createTextNode(s.slice(last, at)));
+        var ab = document.createElement('abbr'); ab.title = ABBR[m[2]]; ab.textContent = m[2]; f.appendChild(ab); last = at + m[2].length;
+      }
+      f.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(f, n);
+    });
+  }
+  var abT; function abRun() { clearTimeout(abT); abT = setTimeout(function () { abrObs.disconnect(); abbrify(document.body); abrObs.observe(document.body, { childList: true, subtree: true }); }, 250); }
+  var abrObs = new MutationObserver(abRun); abRun();
 })();

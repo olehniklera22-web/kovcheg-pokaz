@@ -24,20 +24,20 @@
       flt.innerHTML = P.map(function (p) { return '<button type="button" class="afs-chip" data-p="' + p[0] + '" aria-pressed="' + (p[0] === cur) + '">' + p[1] + '</button>'; }).join('');
       var list = rows.filter(function (r) { return inP(r[0], cur); }).sort(function (a, b) { return b[0] - a[0]; });
       var last = null;
-      tb.innerHTML = '<thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      tb.innerHTML = (host.dataset.cap ? '<caption class="sr">' + host.dataset.cap + '</caption>' : '') + '<thead><tr>' + head.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
         list.map(function (r) { var y = r[0] !== last ? r[0] : ''; last = r[0]; return '<tr><td class="yr">' + y + '</td>' + cells(r).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
     }
     flt.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) { cur = b.dataset.p; draw(); } });
     draw();
   }
 
-  var t = document.getElementById('tours');
+  var t = document.getElementById('tours'); if (t) t.dataset.cap = 'Гастроли театра по годам';
   if (t) {
     var n = {}; window.KV_TOURS.forEach(function (r) { n[r[1]] = 1; });
     document.getElementById('tours-n').textContent = window.KV_TOURS.length + ' гастрольных показов · ' + Object.keys(n).length + ' городов';
     table(t, window.KV_TOURS, ['Год', 'Город', 'Спектакль'], function (r) { return [H.esc(r[1]), show(r[2])]; });
   }
-  var a = document.getElementById('awards');
+  var a = document.getElementById('awards'); if (a) a.dataset.cap = 'Фестивальные награды театра по годам';
   if (a) {
     document.getElementById('awards-n').textContent = window.KV_AWARDS.length + ' фестивальных наград и участий с 2006 года';
     table(a, window.KV_AWARDS, ['Год', 'Спектакль', 'Фестиваль', 'Награда'], function (r) { return [show(r[1]), H.esc(r[2]), H.esc(r[3])]; });
