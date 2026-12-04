@@ -17,7 +17,7 @@
 .a11y-panel .cs-bl{background:#9dd1ff;color:#063462;border-color:#063462}
 .a11y-panel .cs-br{background:#f7f3d6;color:#4d4b43;border-color:#4d4b43}
 .a11y-panel .cs-gr{background:#3b2716;color:#a9e44d;border-color:#a9e44d}
-.nav-x .a11y-link{display:block;margin-bottom:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nav-x .a11y-link{display:block;margin-bottom:10px;font-weight:600}
 
 /* ---------- цветовые схемы: фон, текст, акцент (кнопки) ---------- */
 html.cs-wb,html.cs-wb body{--bg:#000;--bg-2:#000;--panel:#000;--panel-2:#111;--ink:#fff;--ink-soft:#fff;--ink-mute:#fff;--line:#fff;--line-2:#fff;--bronze:#ffd66b;--bronze-2:#ffd66b;--bordo:#ffd66b;--bordo-2:#ffe9a8;--btn-ink:#000}
@@ -31,7 +31,6 @@ html.a11y body,html.a11y .hdr,html.a11y .ftr,html.a11y .tone,html.a11y .in-sub,h
 html.a11y *{color:inherit;text-shadow:none!important;box-shadow:none!important}
 html.a11y body{color:var(--ink)}
 html.a11y a{color:var(--ink)}
-html.a11y a:not(.btn):not(.logo):not(.in-card):not(.in-tile):not(.pc):not(.gov){text-decoration:underline;text-underline-offset:3px}
 html.a11y .eyebrow,html.a11y .in-crumbs a,html.a11y .tag{color:var(--ink)!important;background:transparent!important;border:1px solid var(--ink)}
 html.a11y .btn-buy,html.a11y .afs-btn,html.a11y .afs-row .afs-cert,html.a11y .afs-chip[aria-pressed="true"],html.a11y .in-sub a[aria-current]{background:var(--bordo)!important;color:var(--btn-ink)!important;border:2px solid var(--bordo)!important}
 html.a11y .btn-line,html.a11y .afs-chip,html.a11y .afs-mbtn,html.a11y .in-sub a,html.a11y .kh-nav button.ar,html.a11y .afs-dt{background:transparent!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
@@ -152,3 +151,10 @@ html.a11y.fz1 body *,html.a11y.fz2 body *{overflow-wrap:break-word!important;hyp
 html.a11y.fz1 .sp-pass,html.a11y.fz2 .sp-pass,html.a11y.fz1 .pg-cols,html.a11y.fz2 .pg-cols,html.a11y.fz1 .ar-roles,html.a11y.fz2 .ar-roles,html.a11y.fz1 .afs-dates,html.a11y.fz2 .afs-dates,html.a11y.fz1 .sp-more,html.a11y.fz2 .sp-more,html.a11y.fz1 .sp-gal,html.a11y.fz2 .sp-gal,html.a11y.fz1 .tr-grid,html.a11y.fz2 .tr-grid,html.a11y.fz1 .ftr-top,html.a11y.fz2 .ftr-top{grid-template-columns:1fr!important;display:grid}
 html.a11y.fz1 .sp-pass li,html.a11y.fz2 .sp-pass li{border-left:0!important;border-top:1px solid var(--ink)!important;padding:10px 0}
 html.a11y.fz1 .in-tbl tbody,html.a11y.fz2 .in-tbl tbody{display:block;width:100%}html.a11y.fz1 .in-tbl td,html.a11y.fz2 .in-tbl td{width:auto!important;max-width:100%}html.a11y :is(.in-tbl,.in-box) a{overflow-wrap:anywhere!important}
+
+/* ссылки в версии для слабовидящих не подчёркиваем совсем (Владимир, 04.12): подчёркивание мешает читать; у карточек-ссылок (вся карточка — одна ссылка) текст не подчёркиваем,
+   иначе подчёркнута каждая строка и читать трудно (замечание Владимира 04.12). Карточку видно по рамке */
+html.a11y a,html.a11y a *{text-decoration:none!important}
+html.a11y :is(.in-card,.in-tile,.pc,.gift a,.news a,.aud a,.ny .card,.gold,.afs-card,.ar-roles a){border:2px solid var(--ink)!important;border-radius:6px}
+
+/* обычная версия тоже не подчёркивает ссылки — правило из style.css (html.a11y a) перебито выше */
