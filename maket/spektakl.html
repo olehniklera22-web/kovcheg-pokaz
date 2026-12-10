@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=29">
-<link rel="stylesheet" href="assets/pages.css?v=18">
+<link rel="stylesheet" href="assets/pages.css?v=101">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=11">
-<link rel="stylesheet" href="assets/inner.css?v=12">
+<link rel="stylesheet" href="assets/concept.css?v=101">
+<link rel="stylesheet" href="assets/inner.css?v=101">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="show">
@@ -27,6 +27,7 @@
       <nav class="in-crumbs" aria-label="Навигация" style="margin-bottom:22px"><a class="js-back" href="main-1.html#afisha">Афиша</a><span aria-hidden="true">/</span><span class="js-t" aria-current="page"></span></nav>
       <span class="eyebrow js-k"></span>
       <h1 class="h-xl js-t"></h1>
+      <p class="sv-sub serif js-sub" hidden></p>
       <p class="when js-when"></p>
       <div class="acts"><button class="btn btn-buy js-buy" type="button">Купить билет</button><a class="link-arrow" href="#dates">Все даты</a></div>
     </div>
@@ -141,11 +142,11 @@
 <dialog class="lb" id="lb" aria-label="Фото со сцены"><button class="x" type="button" aria-label="Закрыть">×</button><button class="nv p" type="button" aria-label="Предыдущее фото">←</button><img id="lb-img" alt=""><button class="nv n" type="button" aria-label="Следующее фото">→</button></dialog>
 <div id="site-footer"></div>
 <script src="assets/data.js"></script>
-<script src="assets/shows-info.js?v=2"></script>
+<script src="assets/shows-info.js?v=101"></script>
 <script src="assets/teatr-data.js?v=3"></script>
-<script src="assets/rep-data.js?v=6"></script>
+<script src="assets/rep-data.js?v=101"></script>
 <script src="assets/video-data.js?v=2"></script>
-<script src="assets/app.js?v=16"></script>
+<script src="assets/app.js?v=101"></script>
 <script src="assets/collage.js?v=4" data-root=""></script>
 <script>
 /* на странице два варианта первого экрана; показан один — у скрытого убираем h1, чтобы заголовок первого уровня был один */
@@ -186,6 +187,7 @@
   each('js-back', function (x) { x.href = home + '#afisha'; });
   each('js-k', function (x) { x.textContent = (prem ? 'Премьера · ' : '') + s.genre; });
   each('js-t', function (x) { x.textContent = s.title; });
+  each('js-sub', function (x) { if (s.sub) { x.textContent = s.sub; x.hidden = false; } });
   each('js-tag', function (x) { x.textContent = inf.tag && inf.tag.length < 40 ? inf.tag : (s.author || ''); });
   each('js-when', function (x) { x.textContent = [range(), s.age].filter(Boolean).join(' · '); });
   var heroImg = inf.hd ? 'photos/hd/' + id + '/' + (inf.hero || '01') + '.jpg' : (inf.gal || 0) > 1 ? 'photos/shows/' + id + '/01.jpg' : (s.photo ? 'photos/' + s.photo : '');
@@ -355,7 +357,7 @@
   }).join('');
 })();
 </script>
-<script src="assets/showbar.js?v=4"></script>
+<script src="assets/showbar.js?v=101"></script>
 <script src="review-notes.js" defer></script>
 </body>
 </html>

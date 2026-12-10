@@ -200,7 +200,7 @@ body:not(.pal-sage) .hv2,.pal-sage .hv1{display:none}
 
 /* бордо театра и логотип цвета заголовков */
 body[data-page="show"]:not(.pal-sage){--bordo:#690F1D;--bordo-2:#7e1626}
-body[data-page="show"] .hdr .logo img{filter:sepia(.35) saturate(1.4) brightness(.94)}
+body[data-page="show"] .hdr .logo img{filter:none}
 
 /* разделение блоков — сменой тона фона, без линий */
 body[data-page="show"]:not(.pal-sage) .sp-facts-sec,

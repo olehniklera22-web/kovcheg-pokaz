@@ -200,3 +200,20 @@
 .in-errs p{font-weight:700;margin-bottom:6px}.in-errs ul{margin:0;padding-left:20px}.in-errs a{color:var(--ink)}
 @media (max-width:640px){.in-form fieldset{grid-template-columns:1fr}}
 .in-acc .bd ul{list-style:disc;padding-left:22px;margin:.6em 0}.in-acc .bd li+li{margin-top:.3em}
+.sv-sub{font-size:clamp(1.25rem,2.2vw,1.875rem);font-style:italic;line-height:1.2;margin:-.2em 0 .6em;color:var(--ink-soft)}
+.in-shemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,1.8vw,26px);margin-top:22px}
+.in-shema{margin:0}.in-shema a{display:block;background:#fff;padding:10px;border-radius:2px}.in-shema img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}
+.in-shema figcaption{margin-top:10px;font-size:.9375rem;color:var(--ink-soft)}
+.fa-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.fa-gal figure{margin:0}.fa-gal a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);background:#050605}
+.fa-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}.fa-gal a:hover img{transform:scale(1.04)}
+.fa-gal figcaption{margin-top:6px;font-size:.8125rem;line-height:1.35;color:var(--ink-soft)}
+.fest-logo{display:block;width:clamp(150px,16vw,220px);height:auto;margin-top:22px;border-radius:var(--r);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.fl-row{grid-template-columns:180px 120px minmax(0,1fr) auto}
+.fl-ph{width:180px;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);display:block}
+@media (max-width:900px){.fl-row{grid-template-columns:140px 110px minmax(0,1fr)}.fl-row .buy{grid-column:2/-1}.fl-ph{width:140px}}
+@media (max-width:700px){.fl-row{grid-template-columns:1fr}.fl-row .buy{grid-column:auto}.fl-ph{width:100%}}
+/* замечание 08.12: портрет артиста целиком, без обрезки; фото ролей — по верхней части кадра */
+.ar-hero .pic img.is-photo{width:auto;max-width:100%;height:clamp(380px,52vw,620px);aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+@media (max-width:760px){.ar-hero .pic img.is-photo{width:100%;height:auto}}
+#ar-scenes .ph img{object-position:50% 18%}

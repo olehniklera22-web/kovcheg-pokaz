@@ -7,7 +7,7 @@
     ['Основное', [['main-1.html', 'Главная'], ['afisha.html', 'Афиша']]],
     ['Репертуар', [['repertuar.html', 'Спектакли'], ['spektakl.html?id=vishnevy', 'Страница спектакля'], ['filarmoniya.html', 'Филармония']]],
     ['Лица театра', [['truppa.html', 'Лица театра'], ['artist.html', 'Страница артиста']]],
-    ['Театр', [['teatr.html', 'Раздел «Театр»'], ['istoriya.html', 'История и основатель'], ['dokumenty.html', 'Официальные документы'], ['proekty.html', 'Проекты театра'], ['ploshchadki.html', 'Техника площадок'], ['park.html', 'Парк «Дубрава»'], ['nagrady.html', 'Награды и достижения'], ['gastroli.html', 'Гастроли'], ['arhiv.html', 'Архив спектаклей'], ['vakansii.html', 'Вакансии']]],
+    ['Театр', [['teatr.html', 'Раздел «Театр»'], ['istoriya.html', 'О театре'], ['dokumenty.html', 'Официальные документы'], ['proekty.html', 'Проекты театра'], ['ploshchadki.html', 'Техника площадок'], ['park.html', 'Парк «Дубрава»'], ['nagrady.html', 'Награды и достижения'], ['gastroli.html', 'Гастроли'], ['arhiv.html', 'Архив спектаклей'], ['vakansii.html', 'Вакансии']]],
     ['Фестивали', [['festivali.html', 'Раздел «Фестивали»'], ['u-troitsy.html', '«У Троицы»'], ['dubrava-muzyka.html', '«Дубрава. Музыка»'], ['vne-formata.html', '«Вне формата»']]],
     ['Зрителям', [['zritelyam.html', 'Зрителям']]],
     ['Контакты', [['kontakty.html', 'Контакты']]]

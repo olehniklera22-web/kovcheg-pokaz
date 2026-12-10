@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=29">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=11">
-<link rel="stylesheet" href="assets/inner.css?v=12">
+<link rel="stylesheet" href="assets/concept.css?v=101">
+<link rel="stylesheet" href="assets/inner.css?v=101">
 <link rel="stylesheet" href="assets/troupe.css?v=10">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
@@ -21,7 +21,7 @@
 <div id="site-header"></div>
 <main id="main">
   <section class="in-hero has-ph">
-    <div class="in-ph"><img src="photos/pages/fil-trio.jpg" alt="Музыканты филармонии на сцене" id="fil-hero" style="--pos:60% 40%"></div>
+    <div class="in-ph"><img src="photos/pages/fil-jazz2.jpg" alt="Трио Александра Миронова на сцене" id="fil-hero" style="--pos:60% 40%"></div>
     <div class="wrap">
       <nav class="in-crumbs" aria-label="Навигация"><a href="repertuar.html">Репертуар</a><span aria-hidden="true">/</span><span>Филармония</span></nav>
       <h1 class="h-xl">Филармония</h1>
@@ -51,7 +51,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px" id="ch-dates"></div>
         <div class="in-acc" style="margin-top:28px"><details class="st" style="background:transparent"><summary style="padding:16px 0"><span class="st-t"><b>Дмитрий Четвергов</b><small>Гитарист, композитор, аранжировщик, саунд-продюсер, заслуженный артист России</small></span></summary><div class="st-bio" id="ch-bio" style="padding-left:0"></div></details></div>
       </div>
-      <figure><img src="photos/pages/fil-chetvergov.jpg" alt="Дмитрий Четвергов" loading="lazy"></figure>
+      <figure><img src="photos/pages/fil-posidelki.jpg" alt="«Четверговые посиделки»: Дмитрий Четвергов со зрителями" loading="lazy"></figure>
     </div>
   </section>
 
@@ -64,9 +64,9 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="assets/data.js?v=6"></script>
-<script src="assets/rep-data.js?v=6"></script>
-<script src="assets/app.js?v=16"></script>
+<script src="assets/data.js?v=101"></script>
+<script src="assets/rep-data.js?v=101"></script>
+<script src="assets/app.js?v=101"></script>
 <script src="assets/collage.js?v=4" data-root=""></script>
 <script src="assets/fil-data.js?v=2"></script>
 <script>
@@ -78,7 +78,7 @@
   var seen = {};
   function row(e) {
     var s = S[e.show], d = H.pd(e.date), id = seen[e.show] ? "" : " id=\"" + e.show + "\""; seen[e.show] = 1;
-    return "<article class=\"in-row\"" + id + "><div class=\"dt\"><b>" + d.getDate() + "</b><span>" + H.MG[d.getMonth()] + "</span><small>" + H.WD[d.getDay()] + ", " + e.time + "</small></div>" +
+    return "<article class=\"in-row fl-row\"" + id + ">" + (s.photo ? "<img class=\"fl-ph\" src=\"photos/" + s.photo + "\" alt=\"\" loading=\"lazy\">" : "") + "<div class=\"dt\"><b>" + d.getDate() + "</b><span>" + H.MG[d.getMonth()] + "</span><small>" + H.WD[d.getDay()] + ", " + e.time + "</small></div>" +
       "<div><h3>" + H.esc(s.title) + "</h3><p>" + H.esc(s.desc || "") + "</p><div class=\"who\">" + H.esc(s.author) + (s.age ? " · " + s.age : "") + " · " + KV.scenes[e.scene] + "</div></div>" +
       "<div class=\"buy\"><span>от 300 ₽</span><button class=\"btn btn-buy btn-sm\" type=\"button\" data-buy=\"" + e.id + "\">Купить билет</button></div></article>";
   }
@@ -95,6 +95,6 @@
   }).join("");
 })();
 </script>
-<script src="assets/showbar.js?v=4"></script>
+<script src="assets/showbar.js?v=101"></script>
 <script src="review-notes.js" defer></script></body>
 </html>

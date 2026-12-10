@@ -1,7 +1,7 @@
 /* Итоговая концепция (27.11.2026) — общие правила для главной, спектакля и труппы.
    Бордо театра #690F1D (как на текущем сайте, по просьбе театра 01.12), логотип цвета заголовков, однородный зелёный фон, разделение блоков тоном, без рваных краёв. */
 body:not(.pal-sage){--bordo:#690F1D;--bordo-2:#7e1626}
-.hdr .logo img{filter:sepia(.35) saturate(1.4) brightness(.94)}
+.hdr .logo img{filter:none}
 .rip,.edge,.tear{display:none!important}
 
 /* ---------- первый экран: сценическое фото во всю ширину, затемнение под текст слева ---------- */
@@ -65,8 +65,8 @@ body:not(.pal-sage){--bordo:#690F1D;--bordo-2:#7e1626}
 @media (max-width:760px){#afs-t{flex-wrap:wrap;overflow:visible}.afs-row .afs-cert{margin-left:0}}
 
 /* логотип в векторе (SVG театра, 02.12): дерево выше, чем на прежнем PNG, — делаем логотип крупнее, чтобы надпись читалась */
-.hdr .logo img{height:84px;margin:-8px 0}
-@media (max-width:520px){.hdr .logo img{height:56px;margin:-4px 0}}
+.hdr .logo img{height:96px;margin:-12px 0}
+@media (max-width:520px){.hdr .logo img{height:62px;margin:-6px 0}}
 
 /* афиша на телефоне: листок с датой чуть шире, чтобы «воскресенье» не упиралось в рваные края (правка 04.12) */
 @media (max-width:620px){.afs-ev{grid-template-columns:74px minmax(0,1fr)}.afs-d{width:74px}.afs-d small{font-size:0.6562rem;letter-spacing:-.01em}}

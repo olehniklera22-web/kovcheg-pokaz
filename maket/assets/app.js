@@ -9,7 +9,8 @@
     window.KV_REP.forEach(function (r) {
       var n = nt(r.t), k = byT[n] || Object.keys(byT).filter(function (t) { return n.indexOf(t) === 0 || t.indexOf(n) === 0; }).map(function (t) { return byT[t]; })[0];
       if (!k) { k = r.id; S[k] = { title: r.t, author: r.a, genre: r.g || 'Спектакль', age: r.age, type: parseInt(r.age, 10) <= 7 ? 'kids' : 'drama', photo: r.ph || '', desc: r.d[0] || '' }; }
-      else if (r.ph) S[k].photo = r.ph; /* фото из папки театра (1600 px) вместо фото со старого сайта (500 px) и афиш с надписями */
+      else if (r.ph) S[k].photo = r.ph;
+      if (r.sub) S[k].sub = r.sub; /* подзаголовок спектакля (замечание 08.12: «Бабы» — «История одной раковины») */ /* фото из папки театра (1600 px) вместо фото со старого сайта (500 px) и афиш с надписями */
       r.key = k; KV.rep[k] = r;
     });
     /* сцена спектакля — из файла театра (03.12): показы в афише берут её оттуда */
@@ -109,7 +110,7 @@
       '<div class="grp"><button data-reset="1">Сбросить настройки</button><button data-off="1" class="a11y-off2">Обычная версия сайта</button></div>' +
     '</div></div></div>' +
     '<header class="hdr"><div class="wrap">' +
-      '<a class="logo" href="main-1.html"><img src="assets/logo.svg" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
+      '<a class="logo" href="main-1.html"><img src="assets/logo.svg?v=2" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
         NAV.map(function (n) { return '<a href="' + n[2] + '"' + (page === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
         '<div class="nav-x"><a class="a11y-link" href="#a11y">Версия для слабовидящих</a><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср–пт 12:00–19:00, сб–вс 13:00–19:00</span>' +
@@ -140,7 +141,7 @@
       '<div class="ftr-gov">' +
         '<a class="gov a11y-link" href="#a11y">Версия для слабовидящих</a><a class="gov" href="dokumenty.html"><i></i>Документы</a><a class="gov" href="dokumenty.html#svedeniya"><i></i>Сведения об организации</a><a class="gov" href="#"><i></i>Независимая оценка качества</a><a class="gov" href="#"><i></i>Решаем вместе — Госуслуги</a><a class="gov" href="#"><i></i>PRO.Культура.РФ</a>' +
       '</div>' +
-      '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» имени протоиерея Александра Меня · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="karta-sayta.html">Карта сайта</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
+      '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="karta-sayta.html">Карта сайта</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
     '</div></footer>' +
     '<dialog id="buy" aria-labelledby="buy-t"><div class="dlg"><button class="x" type="button" aria-label="Закрыть">×</button>' +
       '<span class="eyebrow" id="buy-k">Покупка билета</span><h2 class="h-m" id="buy-t"></h2><p class="soft" id="buy-m"></p>' +

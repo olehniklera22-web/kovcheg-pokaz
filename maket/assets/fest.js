@@ -8,6 +8,7 @@
     return '<details' + (i === 0 ? ' open' : '') + '><summary>' + y[0] + (y[1] ? ' · ' + y[1] : '') + '</summary><div class="bd">' +
       (y[2] ? '<p>' + y[2] + '</p>' : '') +
       (aw.length ? '<p><b style="color:var(--ink)">Спектакли «Театрального ковчега»:</b></p>' + aw.map(function (a) { return '<p>«' + H.esc(a[1]) + '» — ' + H.esc(a[3]) + '</p>'; }).join('') : '') +
-      '<p class="in-note">Программа, участники и фото года — перенесём из архива театра.</p></div></details>';
+      (y[3] && y[3].length ? '<div class="fa-gal">' + y[3].map(function (ph) { return '<figure><a href="' + ph[0] + '"><img src="' + ph[0] + '" alt="' + H.esc(ph[1] || ('Фестиваль ' + y[0] + ' года')) + '" loading="lazy"></a>' + (ph[1] ? '<figcaption>' + H.esc(ph[1]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>' : '') +
+      (y[3] && y[3].length ? '' : '<p class="in-note">Программа, участники и фото года — перенесём из архива театра.</p>') + '</div></details>';
   }).join('');
 })();
