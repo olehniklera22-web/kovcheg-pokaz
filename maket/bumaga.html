@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бумага — три способа (пример) — Театральный ковчег в Дубраве</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=103">
+<link rel="stylesheet" href="assets/main.css?v=103">
+<style>
+/* Пример для обсуждения: три способа использовать рваную бумагу. Общее во всех трёх — по замечаниям театра:
+   витрина во всю ширину с затемнением под текст, бордо театра #950A11, без полос-разделителей и края под фото. */
+:root{--bordo:#950A11;--bordo-2:#ad1a22;--paper:#ece4d3;--paper-ink:#1d1914}
+body{background:var(--bg)}
+.vbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px var(--gut);background:#070b09;border-bottom:1px solid var(--line);font-size:0.875rem}
+.vbar b{font-family:var(--fh);letter-spacing:.12em;text-transform:uppercase;font-size:0.8125rem;color:var(--bronze-2);margin-right:6px}
+.vbar button{padding:7px 14px;border:1px solid var(--line-2);border-radius:40px;color:var(--ink-soft)}
+.vbar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vbar p{flex-basis:100%;margin:2px 0 0;color:var(--ink-soft);max-width:110ch}
+
+/* общее: витрина во всю ширину, текст слева на затемнении */
+.vit{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden}
+.vit img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.vit::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,19,15,.96) 0%,rgba(12,19,15,.86) 30%,rgba(12,19,15,.35) 58%,rgba(12,19,15,0) 80%),linear-gradient(0deg,rgba(12,19,15,.7),transparent 35%)}
+.vit .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,6vw,88px);width:100%}
+.vit .h-xl{margin:12px 0 10px;max-width:9ch}
+.vit .when{font-family:var(--fh);font-weight:600;font-size:clamp(1.25rem,1.7vw,1.625rem);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px}
+.vit .tag-prem{display:inline-block}
+
+/* общее: секции */
+.sec2{padding:clamp(56px,7vw,104px) 0;position:relative}
+.sh2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.modes{display:flex;gap:6px}
+.modes span{padding:8px 14px;border:1px solid var(--line-2);border-radius:40px;font-family:var(--fh);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:0.875rem;color:var(--ink-soft)}
+.modes span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips span{padding:6px 12px;border:1px solid var(--line-2);border-radius:40px;font-size:0.8125rem;color:var(--ink-soft)}
+.chips span.on{border-color:var(--ink);color:var(--ink)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:84px 70px minmax(0,1fr) auto auto;align-items:center;gap:22px;padding:12px 18px 12px 12px;background:var(--panel);border:1px solid var(--line)}
+.row .tm{font-family:var(--fh);font-weight:700;font-size:1.375rem}
+.row .ti b{display:block;font-family:var(--fh);font-weight:700;font-size:1.375rem;text-transform:uppercase;line-height:1.05}
+.row .ti small{font-size:0.8125rem;color:var(--ink-mute)}
+.row .pr{font-family:var(--fh);font-weight:600;color:var(--ink-soft)}
+.btn-buy,.afs-btn:not(.ghost){background:var(--bordo)}
+.btn-buy:hover,.afs-btn:not(.ghost):hover{background:var(--bordo-2)}
+.mark{display:inline-block;margin-left:8px;vertical-align:3px;font-family:var(--fh);font-weight:700;font-size:0.6875rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:var(--bronze);color:#15100a}
+
+/* сертификат и программка — общая разметка */
+.cert2{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;border:1px solid var(--line-2)}
+.cert2 h3{font-family:var(--fh);font-weight:800;font-size:clamp(1.625rem,2.6vw,2.375rem);text-transform:uppercase;line-height:1}
+.cert2 p{color:var(--ink-soft);margin-top:6px;max-width:52ch}
+.prog2 .pg-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.prog2 h3{font-family:var(--fh);font-weight:700;font-size:0.875rem;letter-spacing:.18em;text-transform:uppercase;color:#7d2433;margin-bottom:12px}
+.prog2 li{display:flex;align-items:baseline;gap:8px;padding:5px 0;list-style:none}
+.prog2 i{font-family:var(--fs);font-style:italic;font-size:1.1875rem}
+.prog2 .dots{flex:1;border-bottom:1.5px dotted currentColor;opacity:.35;transform:translateY(-4px)}
+.prog2 b{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:1rem}
+
+/* бумага: фактура и рваные края */
+.paperbg{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--paper-ink)}
+.edge-t,.edge-b{position:absolute;left:0;right:0;height:30px;z-index:2;pointer-events:none}
+.edge-t{top:-28px}.edge-b{bottom:-28px;transform:scaleY(-1)}
+.edge-t svg,.edge-b svg{display:block;width:100%;height:100%}
+.edge-t .pap,.edge-t .fib,.edge-b .pap,.edge-b .fib{fill:var(--paper)}
+
+/* ===== А: бумага — материал для информации ===== */
+body[data-v="a"] .afisha-sec{background:var(--bg-2)}
+body[data-v="a"] .cert2{border:0;position:relative;padding-right:150px}
+body[data-v="a"] .cert2.paperbg::after{content:"";position:absolute;right:120px;top:12px;bottom:12px;border-left:2px dashed rgba(29,25,20,.35)}
+body[data-v="a"] .cert2 .stub{position:absolute;right:28px;top:50%;transform:translateY(-50%) rotate(-90deg);font-family:var(--fh);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:0.8125rem;color:#7d2433}
+body[data-v="a"] .cert2 p{color:#5b4e3d}
+body[data-v="a"] .prog-sec .prog2{padding:clamp(32px,4vw,56px) clamp(22px,5vw,72px)}
+body[data-v="a"] .mark{clip-path:var(--torn);background:var(--paper);color:var(--paper-ink)}
+
+/* ===== Б: бумага — край светлых разделов ===== */
+body[data-v="b"] .afisha-sec{margin:28px 0}
+body[data-v="b"] .afisha-sec .row{background:rgba(255,255,255,.35);border-color:rgba(29,25,20,.14)}
+body[data-v="b"] .afisha-sec .row .ti small,body[data-v="b"] .afisha-sec .row .pr{color:#5b4e3d}
+body[data-v="b"] .afisha-sec .modes span,body[data-v="b"] .afisha-sec .chips span{border-color:rgba(29,25,20,.3);color:#3d342a}
+body[data-v="b"] .afisha-sec .modes span.on{background:var(--paper-ink);color:var(--paper);border-color:var(--paper-ink)}
+body[data-v="b"] .afisha-sec .chips span.on{border-color:var(--paper-ink);color:var(--paper-ink)}
+body[data-v="b"] .afisha-sec .eyebrow{color:#7d2433}
+body[data-v="b"] .afisha-sec .afs-d{filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+body[data-v="b"] .afisha-sec .afs-d .pp{background-color:#fff;background-image:none}
+body[data-v="b"] .prog-sec{margin:28px 0}
+body[data-v="b"] .cert2{border-color:var(--line-2)}
+
+/* ===== В: бумага — заголовки разделов ===== */
+body[data-v="c"] .lbl{display:inline-block;padding:14px 22px 12px;clip-path:var(--torn);transform:rotate(-1.2deg);margin-bottom:6px}
+body[data-v="c"] .lbl .h-l{color:var(--paper-ink);margin:0}
+body[data-v="c"] .lbl .eyebrow{color:#7d2433}
+body[data-v="c"] .sec2+.sec2{padding-top:clamp(40px,5vw,72px)}
+body[data-v="c"] .prog-sec .prog2{border-top:1px solid var(--line);padding-top:32px}
+
+/* что видно в каком варианте */
+.only-a,.only-b,.only-c{display:none}
+body[data-v="a"] .only-a,body[data-v="b"] .only-b,body[data-v="c"] .only-c{display:block}
+@media (max-width:760px){.row{grid-template-columns:64px minmax(0,1fr) auto}.row .tm,.row .pr{display:none}.prog2 .pg-cols{grid-template-columns:1fr}body[data-v="a"] .cert2{padding-right:32px}body[data-v="a"] .cert2::after,body[data-v="a"] .cert2 .stub{display:none}}
+</style>
+<link rel="stylesheet" href="assets/color.css?v=2">
+</head>
+<body data-page="home" data-v="a">
+<div class="vbar" role="group" aria-label="Способ использовать бумагу">
+  <b>Пример</b>
+  <button type="button" data-v="a" aria-pressed="true">А · Бумага — материал</button>
+  <button type="button" data-v="b" aria-pressed="false">Б · Светлые листы</button>
+  <button type="button" data-v="c" aria-pressed="false">В · Заголовки-этикетки</button>
+  <p id="vnote"></p>
+</div>
+<div id="site-header"></div>
+<main id="main">
+  <!-- витрина: одинаковая во всех вариантах -->
+  <section class="vit" aria-label="Премьера">
+    <img src="photos/shows/zoykina/05.jpg" alt="Сцена из спектакля «Зойкина квартира»">
+    <div class="wrap">
+      <span class="eyebrow">Премьера · Основная сцена</span>
+      <h1 class="h-xl">Зойкина квартира</h1>
+      <p class="when">28 ноября · 16+</p>
+      <button class="btn btn-buy" type="button">Купить билет</button>
+    </div>
+  </section>
+
+  <!-- афиша -->
+  <section class="sec2 afisha-sec" id="af">
+    <div class="edge-t only-b" data-strip="201" data-h="30"></div>
+    <div class="wrap">
+      <div class="sh2">
+        <div class="lbl"><span class="eyebrow">Билеты онлайн</span><h2 class="h-l">Афиша</h2></div>
+        <div class="modes"><span class="on">По датам</span><span>По спектаклям</span></div>
+      </div>
+      <div class="chips"><span class="on">Все площадки</span><span>Основная сцена</span><span>Малая сцена</span><span>Музыкальная гостиная</span></div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="edge-b only-b" data-strip="203" data-h="30"></div>
+  </section>
+
+  <!-- сертификат -->
+  <section class="sec2">
+    <div class="wrap">
+      <div class="lbl"><span class="eyebrow">Подарок</span><h2 class="h-l">Сертификат</h2></div>
+      <div class="cert2" id="cert">
+        <div><h3>Подарочный сертификат в театр</h3><p>Получатель сам выберет спектакль и дату. Электронный — сразу на почту, бумажный — в кассе театра.</p></div>
+        <button class="btn btn-buy" type="button">Купить сертификат</button>
+        <span class="stub only-a">Ковчег</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- программка спектакля -->
+  <section class="sec2 prog-sec" id="prog">
+    <div class="edge-t only-b" data-strip="205" data-h="30"></div>
+    <div class="wrap">
+      <div class="lbl"><span class="eyebrow">Страница спектакля</span><h2 class="h-l">Программка</h2></div>
+      <div class="prog2" id="prog2">
+        <div class="pg-cols">
+          <div><h3>Действующие лица и исполнители</h3><ul>
+            <li><i>Зойка</i><span class="dots"></span><b>Ирина Дегтяренко</b></li>
+            <li><i>Обольянинов</i><span class="dots"></span><b>Константин Житинев</b></li>
+            <li><i>Аметистов</i><span class="dots"></span><b>Сергей Недугов</b></li>
+            <li><i>Манюшка</i><span class="dots"></span><b>Дарья Блинова</b></li></ul></div>
+          <div><h3>Над спектаклем работали</h3><ul>
+            <li><i>Режиссёр-постановщик</i><span class="dots"></span><b>Вячеслав Смирнов</b></li>
+            <li><i>Художник-постановщик</i><span class="dots"></span><b>Любовь Подгорбунская</b></li>
+            <li><i>Хореограф</i><span class="dots"></span><b>Елена Старова</b></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="edge-b only-b" data-strip="207" data-h="30"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js?v=103"></script>
+<script src="assets/collage.js?v=101" data-root=""></script>
+<script>
+(function () {
+  var H = window.KVH, S = KV.shows, SC = KV.scenes;
+  function rnd(seed) { var x = 0, i = 0; for (; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) % 2147483647; return function () { x = (x * 16807) % 2147483647; return x / 2147483647; }; }
+  function torn(k) {
+    var r = rnd('t' + k), top = [], bot = [], x;
+    for (x = 0; x < 100; x += 7 + r() * 6) top.push(x.toFixed(1) + '% ' + (r() * 7).toFixed(1) + '%');
+    top.push('100% ' + (r() * 6).toFixed(1) + '%');
+    for (x = 100; x > 0; x -= 7 + r() * 6) bot.push(x.toFixed(1) + '% ' + (93 + r() * 7).toFixed(1) + '%');
+    bot.push('0% ' + (94 + r() * 6).toFixed(1) + '%');
+    return 'polygon(' + top.concat(bot).join(',') + ')';
+  }
+  document.documentElement.style.setProperty('--torn', torn('label'));
+  var ev = H.upcoming.filter(function (e) { return S[e.show].type !== 'fest'; }).slice(0, 4);
+  document.getElementById('rows').innerHTML = ev.map(function (e) {
+    var s = S[e.show], d = H.pd(e.date), we = d.getDay() === 0 || d.getDay() === 6;
+    return '<div class="row"><span class="afs-d' + (we ? ' we' : '') + '" style="--r:' + ((rnd('r' + e.id)() - .5) * 5).toFixed(1) + 'deg"><span class="pp" style="clip-path:' + torn(e.id) + '"><b>' + d.getDate() + '</b> ' + H.MG[d.getMonth()].slice(0, 3) + '<small>' + H.WD[d.getDay()] + '</small></span></span>' +
+      '<span class="tm">' + e.time + '</span><span class="ti"><b>' + H.esc(s.title) + (e.prem ? '<span class="mark">Премьера</span>' : '') + '</b><small>' + H.esc(s.genre) + ' · ' + (s.age || '') + ' · ' + SC[e.scene] + '</small></span>' +
+      '<span class="pr">от 1000 ₽</span><button class="afs-btn" type="button">Купить</button></div>';
+  }).join('');
+
+  var NOTE = {
+    a: 'А · Бумага — материал для информации. Бумага только у того, что в театре и правда бумажное: даты-обрывки, метка «Премьера», сертификат как отрывной билет, программка как лист. Разделы отделяются сменой тона фона, без линий.',
+    b: 'Б · Светлые листы. Некоторые разделы целиком — светлый лист бумаги во всю ширину, рваный край — это край самого листа, а не полоска. Тёмный раздел сменяется светлым листом — это и есть разделение блоков. Даты на листе — белые, как понравилось театру.',
+    c: 'В · Заголовки-этикетки. Названия разделов наклеены на обрывки бумаги; разделы отделяются заголовком и отступом. Остальное — без бумаги, кроме дат.'
+  };
+  function set(v) {
+    document.body.setAttribute('data-v', v);
+    document.querySelectorAll('.vbar [data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    document.getElementById('vnote').textContent = NOTE[v];
+    var paper = { a: ['#cert', '#prog2'], b: ['#af', '#prog'], c: ['.lbl'] }[v];
+    document.querySelectorAll('.paperbg').forEach(function (x) { x.classList.remove('paperbg'); });
+    paper.forEach(function (sel) { document.querySelectorAll(sel).forEach(function (x) { x.classList.add('paperbg'); }); });
+    try { history.replaceState(null, '', '?v=' + v); } catch (e) {}
+  }
+  document.querySelector('.vbar').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) set(b.dataset.v); });
+  var q = new URLSearchParams(location.search).get('v');
+  set(q === 'b' || q === 'c' ? q : 'a');
+})();
+</script>
+<script src="review-notes.js" defer></script></body>
+</html>
