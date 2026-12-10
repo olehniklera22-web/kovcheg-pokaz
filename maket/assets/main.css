@@ -178,3 +178,7 @@ body.pal-sage{--bg:#16211b;--bg-2:transparent;--panel:rgba(36,54,43,.62);--panel
 /* плашка показа поднимается над липкой плашкой покупки на странице спектакля */
 .sp-bar.on ~ .mbar{bottom:86px}
 .mbar{transition:bottom .3s ease}
+/* статус «Скоро в продаже» (замечание 08.12) */
+.afs-no.soon{color:var(--bronze-2)}
+.afs-dt.soon{cursor:default;opacity:.75}
+.afs-dt.soon i{display:block;font-style:normal;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze-2);margin-top:2px}

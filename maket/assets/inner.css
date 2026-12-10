@@ -217,3 +217,12 @@
 .ar-hero .pic img.is-photo{width:auto;max-width:100%;height:clamp(380px,52vw,620px);aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
 @media (max-width:760px){.ar-hero .pic img.is-photo{width:100%;height:auto}}
 #ar-scenes .ph img{object-position:50% 18%}
+.fl-more summary{cursor:pointer;color:var(--bronze-2);font-family:var(--fh);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.875rem;margin:6px 0 4px;list-style:none}.fl-more summary::-webkit-details-marker{display:none}.fl-more summary::after{content:" ↓"}.fl-more[open] summary::after{content:" ↑"}
+/* архив фестиваля: афиша и итоги года */
+.fa-docs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.fa-sub{flex:1 1 320px;border:1px solid var(--line);border-radius:var(--r);padding:0 16px}
+.fa-sub>summary{cursor:pointer;padding:14px 0;font-family:var(--fh);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.875rem;color:var(--bronze-2)}
+.fa-txt{padding:0 0 16px;max-height:520px;overflow:auto;font-size:.9375rem}
+.fa-txt p{margin:0 0 6px}
+.fa-txt h4{font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.875rem;margin:14px 0 6px;color:var(--ink)}
+.fa-txt .fa-day{margin-top:12px;font-weight:600;color:var(--ink)}

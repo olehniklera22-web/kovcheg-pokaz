@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
-<link rel="stylesheet" href="assets/main.css?v=29">
+<link rel="stylesheet" href="assets/main.css?v=103">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=101">
-<link rel="stylesheet" href="assets/inner.css?v=101">
+<link rel="stylesheet" href="assets/concept.css?v=104">
+<link rel="stylesheet" href="assets/inner.css?v=103">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="zritelyam">
@@ -27,7 +27,7 @@
     </div>
   </section>
   <nav class="in-sub" aria-label="Разделы страницы"><div class="wrap">
-    <a href="#kassa">Касса</a><a href="#lgoty">Льготы</a><a href="#vozvrat">Правила возврата билетов</a><a href="#pravila">Правила посещения театра</a><a href="#sertifikat">Подарочный сертификат</a><a href="#abonement">Фестивальные абонементы</a><a href="#ekskursiya">Арт-экскурсия</a>
+    <a href="#kassa">Касса</a><a href="#lgoty">Льготы</a><a href="#vozvrat">Правила возврата билетов</a><a href="#pravila">Правила посещения театра</a><a href="#sertifikat">Подарочный сертификат</a><a href="#abonement">Фестивальные абонементы</a><a href="#ekskursiya">Арт-экскурсия</a><a href="#kollektivnye">Коллективные заявки</a>
   </div></nav>
 
   <section class="in-sec" id="kassa">
@@ -144,7 +144,7 @@
         <div id="ek" data-st="nodate">
           <div class="ek-sw" id="ek-sw" role="group" aria-label="Состояние блока (только для макета)"><span>Для макета:</span><button type="button" data-st="nodate" aria-pressed="true">Даты нет</button><button type="button" data-st="date" aria-pressed="false">Дата есть</button></div>
           <div class="ek-date in-box">
-            <h3>Ближайшая экскурсия</h3><p>Суббота, 24 января, 12:00 · 500 ₽</p><p class="in-note">Дата и цена — пример для макета</p>
+            <h3>Ближайшая экскурсия</h3><p>Суббота, 23 января, 12:00 · 500 ₽</p><p class="in-note">Дата и цена — пример для макета</p>
             <a class="btn btn-buy" href="#" style="margin-top:16px">Купить билет</a>
           </div>
           <div class="ek-nodate">
@@ -168,8 +168,47 @@
               <div class="fld full"><label class="chk" for="ek-ok-pd"><input id="ek-ok-pd" type="checkbox" required aria-required="true"> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a> (обязательно)</span></label><span class="err" id="ek-ok-pd-err" aria-live="polite"></span></div>
               <div class="full act"><button class="btn btn-buy" type="submit">Отправить заявку</button><span class="ok" id="ek-ok" role="status" aria-live="polite" hidden>Заявка отправлена — перезвоним в течение рабочего дня. (В макете письмо не уходит.)</span></div>
             </form>
-            <p class="in-note">Заявка придёт на nashkovchegsp@yandex.ru.</p>
+            <p class="in-note">Заявки принимает Дарья Белоножкина, заведующая билетным столом. Почту, на которую будут приходить заявки, уточняем у театра.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- замечание 08.12 (п. 8): коллективная заявка — отдельно от экскурсии -->
+  <section class="in-sec tone" id="kollektivnye">
+    <div class="wrap">
+      <div class="in-split">
+        <div>
+          <span class="eyebrow">Школам, вузам и организациям</span><h2 class="h-l" style="margin-top:10px">Коллективная заявка на спектакль</h2>
+          <div class="in-prose" style="margin-top:20px">
+            <p>Приходите классом, группой или коллективом: подберём спектакль и дату, забронируем места для всей группы.</p>
+            <p>Можно выбрать спектакль из афиши или попросить отдельный показ для группы. Можно оплатить Пушкинской картой.</p>
+            <p>Заявки принимает Дарья Белоножкина, заведующая билетным столом. Телефон кассы: <a href="tel:+74965457575" style="color:var(--bronze-2)">+7 496 545-75-75</a>.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="h-m" style="font-size:1.75rem">Оставить заявку</h3>
+          <p class="soft" style="margin:8px 0 18px">Мы перезвоним, уточним детали и забронируем места.</p>
+          <p class="in-note" id="kz-help">Поля «Имя» и «Телефон» обязательны, остальные — по желанию. Телефон — 10 цифр после +7, например +7 916 123-45-67.</p>
+          <div class="in-errs" id="kz-errs" role="alert" hidden></div>
+          <form class="in-form" id="kz-f" novalidate aria-describedby="kz-help">
+            <fieldset>
+              <legend>Контакты</legend>
+              <div class="fld"><label for="kz-name">Имя (обязательно)</label><input id="kz-name" name="name" required aria-required="true" autocomplete="name"><span class="err" id="kz-name-err" aria-live="polite"></span></div>
+              <div class="fld"><label for="kz-tel">Телефон (обязательно)</label><input id="kz-tel" name="tel" type="tel" required aria-required="true" autocomplete="tel" placeholder="+7" aria-describedby="kz-tel-hint"><span class="hint" id="kz-tel-hint">Например, +7 916 123-45-67</span><span class="err" id="kz-tel-err" aria-live="polite"></span></div>
+              <div class="fld full"><label for="kz-org">Организация</label><input id="kz-org" name="org" placeholder="Например, школа № 5, 7 «А» класс"></div>
+            </fieldset>
+            <fieldset>
+              <legend>О показе</legend>
+              <div class="fld full"><label for="kz-show">Спектакль</label><select id="kz-show" name="show"><option>Поможете выбрать</option></select></div>
+              <div class="fld"><label for="kz-n">Сколько человек и возраст</label><input id="kz-n" name="n" placeholder="Например, 30 человек, 12–13 лет"></div>
+              <div class="fld"><label for="kz-dates">Удобные даты</label><input id="kz-dates" name="dates" placeholder="Например, 15 или 22 января"></div>
+              <div class="fld full"><label for="kz-msg">Комментарий</label><textarea id="kz-msg" name="msg"></textarea></div>
+            </fieldset>
+            <div class="fld full"><label class="chk" for="kz-ok-pd"><input id="kz-ok-pd" type="checkbox" required aria-required="true"> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a> (обязательно)</span></label><span class="err" id="kz-ok-pd-err" aria-live="polite"></span></div>
+            <div class="full act"><button class="btn btn-buy" type="submit">Отправить заявку</button><span class="ok" id="kz-ok" role="status" aria-live="polite" hidden>Заявка отправлена — перезвоним в течение рабочего дня. (В макете письмо не уходит.)</span></div>
+          </form>
         </div>
       </div>
     </div>
@@ -177,28 +216,29 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/data.js?v=101"></script>
+<script src="assets/data.js?v=103"></script>
 <script src="assets/rep-data.js?v=101"></script>
-<script src="assets/app.js?v=101"></script>
-<script src="assets/collage.js?v=4" data-root=""></script>
+<script src="assets/app.js?v=103"></script>
+<script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 (function () {
   /* арт-экскурсия: два состояния (просьба театра 02.12). На сайте переключает сотрудник — меняет кнопку и ссылку.
      В макете — переключатель, чтобы показать оба вида */
   var box = document.getElementById("ek"), sw = document.getElementById("ek-sw");
   sw.addEventListener("click", function (e) { var b = e.target.closest("[data-st]"); if (!b) return; box.dataset.st = b.dataset.st; [].forEach.call(sw.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); }); });
-  var f = document.getElementById("ek-f");
+  ["ek", "kz"].forEach(function (P) {
+  var f = document.getElementById(P + "-f");
   /* проверка формы по методичке «Со-единения»: список ошибок с role="alert" над формой, текст ошибки после поля (aria-describedby), фокус на первое поле с ошибкой */
-  var errs = document.getElementById("ek-errs"), CHECK = [
-    ["ek-name", function (v) { return v.trim() ? "" : "Впишите имя."; }],
-    ["ek-tel", function (v) { var d = v.replace(/\D/g, ""); return !d ? "Впишите телефон." : (d.length === 11 && /^[78]/.test(d)) || d.length === 10 ? "" : "Телефон — 10 цифр после +7, например +7 916 123-45-67."; }],
-    ["ek-ok-pd", function (v, el) { return el.checked ? "" : "Отметьте согласие на обработку персональных данных."; }]
+  var errs = document.getElementById(P + "-errs"), CHECK = [
+    [P + "-name", function (v) { return v.trim() ? "" : "Впишите имя."; }],
+    [P + "-tel", function (v) { var d = v.replace(/\D/g, ""); return !d ? "Впишите телефон." : (d.length === 11 && /^[78]/.test(d)) || d.length === 10 ? "" : "Телефон — 10 цифр после +7, например +7 916 123-45-67."; }],
+    [P + "-ok-pd", function (v, el) { return el.checked ? "" : "Отметьте согласие на обработку персональных данных."; }]
   ];
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var bad = [];
     CHECK.forEach(function (c) {
-      var el = document.getElementById(c[0]), msg = c[1](el.value, el), out = document.getElementById(c[0] + "-err"), hint = el.id === "ek-tel" ? "ek-tel-hint " : "";
+      var el = document.getElementById(c[0]), msg = c[1](el.value, el), out = document.getElementById(c[0] + "-err"), hint = el.id === P + "-tel" ? P + "-tel-hint " : "";
       out.textContent = msg; el.setAttribute("aria-invalid", msg ? "true" : "false");
       el.setAttribute("aria-describedby", (hint + (msg ? c[0] + "-err" : "")).trim() || el.getAttribute("aria-describedby") || "");
       if (!el.getAttribute("aria-describedby")) el.removeAttribute("aria-describedby");
@@ -209,9 +249,13 @@
       errs.hidden = false; bad[0][0].focus(); return;
     }
     errs.hidden = true; errs.innerHTML = "";
-    document.getElementById("ek-ok").hidden = false; f.querySelector("[type=submit]").disabled = true;
+    document.getElementById(P + "-ok").hidden = false; f.querySelector("[type=submit]").disabled = true;
   });
   errs.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a) { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1)).focus(); } });
+  });
+  /* список спектаклей для коллективной заявки — из репертуара */
+  var sel = document.getElementById("kz-show");
+  (window.KV_REP || []).forEach(function (r) { var o = document.createElement("option"); o.textContent = r.t; sel.appendChild(o); });
 })();
 </script>
 <style>

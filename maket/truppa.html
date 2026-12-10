@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
-<link rel="stylesheet" href="assets/main.css?v=29">
-<link rel="stylesheet" href="assets/pages.css?v=101">
-<link rel="stylesheet" href="assets/troupe.css?v=10">
+<link rel="stylesheet" href="assets/main.css?v=103">
+<link rel="stylesheet" href="assets/pages.css?v=102">
+<link rel="stylesheet" href="assets/troupe.css?v=101">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=101">
+<link rel="stylesheet" href="assets/concept.css?v=104">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="troupe">
@@ -41,13 +41,14 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="assets/data.js?v=101"></script>
+<script src="assets/data.js?v=103"></script>
 <script src="assets/shows-info.js?v=101"></script>
-<script src="assets/people-data.js?v=3"></script>
+<script src="assets/people-data.js?v=102"></script>
+<script src="assets/fil-data.js?v=3"></script>
 <script src="assets/faces.js?v=3"></script>
 <script src="assets/rep-data.js?v=101"></script>
-<script src="assets/app.js?v=101"></script>
-<script src="assets/collage.js?v=4" data-root=""></script>
+<script src="assets/app.js?v=103"></script>
+<script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 (function () {
   var H = window.KVH, I = window.KV_INFO || {}, P = (window.KV_PEOPLE || []).slice();
@@ -87,12 +88,24 @@
   }
   function group(g, title, q) {
     var L = P.filter(function (p) { return p.g === g && (!q || p[1].toLowerCase().indexOf(q) >= 0); });
+    /* замечание 08.12 (п. 29): режиссёры — Локтионов, Недугова, затем приглашённые Зимин и Валиков */
+    var ORD = { dir: ['01', '21', '30', '29'] }[g];
+    if (ORD) L.sort(function (a, b) { return ORD.indexOf(a[0]) - ORD.indexOf(b[0]); });
     if (!L.length) return '';
     return '<div class="tr-g">' + (title ? '<h2 class="h-m">' + title + '</h2>' : '') + '<div class="tr-grid">' + L.map(card).join('') + '</div></div>';
   }
-  function phil(title) {
-    var M = P.filter(function (p) { return p[0] === '02'; });
-    return '<div class="tr-g" id="filarmoniya">' + (title ? '<h2 class="h-m">' + title + '</h2>' : '') + (M.length ? '<div class="tr-grid">' + M.map(card).join('') + '</div>' : '') + '<p class="tr-wait soft">Остальные артисты Филармонии появятся здесь, когда театр пришлёт список и фото.</p></div>';
+  function phil(title, q) {
+    /* замечание 08.12 (п. 26): артисты филармонии — здесь, вместе с Дмитрием Четверговым, без разделения */
+    var PH = { 'Александр Миронов': 'fil-mironov.jpg', 'Диана Владимирова': 'fil-vladimirova.jpg', 'Дмитрий Власенко': 'fil-vlasenko.jpg', 'Дмитрий Четвергов': 'fil-chetvergov-portret.jpg' };
+    var C = window.KV_CHETV || {};
+    var J = (window.KV_JAZZ || []).concat(C.n ? [C] : []).filter(function (a) { return !q || a.n.toLowerCase().indexOf(q) >= 0; });
+    if (!J.length) return '';
+    return '<div class="tr-g" id="filarmoniya">' + (title ? '<h2 class="h-m">' + title + '</h2>' : '') + '<div class="st-grid fil-art">' + J.map(function (a) {
+      var ph = PH[a.n] ? '<img src="photos/pages/' + PH[a.n] + '" alt="" loading="lazy">' : '<span>' + a.n.split(' ').map(function (w) { return w[0]; }).join('') + '</span>';
+      var aw = a.n === C.n && C.aw ? '<h4>Почётные звания и награды</h4>' + C.aw.map(function (p) { return '<p>' + H.esc(p) + '</p>'; }).join('') : '';
+      var link = a.n === 'Александр Миронов' ? '<a class="link-arrow" href="' + H.artistUrl('02') + '">Страница артиста</a>' : '';
+      return '<details class="st"><summary><span class="st-ph">' + ph + '</span><span class="st-t"><b>' + H.esc(a.n) + '</b><small>' + H.esc(a.role) + '</small></span></summary><div class="st-bio">' + a.bio.map(function (p) { return '<p>' + H.esc(p) + '</p>'; }).join('') + aw + link + '</div></details>';
+    }).join('') + '</div></div>';
   }
   function staffCard(r) {
     var art = byName[r.n], ph = r.ph ? '<img src="photos/people/' + r.ph + '" alt="" loading="lazy">' : art ? H.face(art, r.n) : '<span>' + H.esc(r.n.split(' ').map(function (w) { return w[0]; }).join('')) + '</span>';
@@ -115,7 +128,7 @@
     if (all || st.g === 'lead') h += group('lead', all && 'Руководители', q);
     if (all || st.g === 'dir') h += group('dir', all && 'Режиссёры', q);
     if (all || st.g === 'stage') h += group('stage', all && 'Артисты', q);
-    if ((all && !q) || st.g === 'phil') h += phil(all && 'Артисты Филармонии');
+    if (all || st.g === 'phil') h += phil(all && 'Артисты Филармонии', q);
     if (all || st.g === 'people') h += people(all && 'Люди театра', q);
     $('tr-out').innerHTML = h;
     $('tr-none').hidden = !!h;

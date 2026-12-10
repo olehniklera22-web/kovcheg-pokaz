@@ -35,8 +35,8 @@ window.KVPop = function (box, rowSel, minR) {
   var host = document.getElementById('afs');
   if (!host) return;
   var H = window.KVH, S = KV.shows, SC = KV.scenes, MODE = host.dataset.mode;
-  var PRICE = { drama: 600, kids: 500, concert: 300 };
-  var TYPES = [['all', 'Всё'], ['drama', 'Спектакли'], ['kids', 'Детям'], ['concert', 'Концерты']];
+  var PRICE = { drama: 1000, kids: 700, concert: 400, excursion: 500 }; /* цены театра 08.12 */
+  var TYPES = [['all', 'Всё'], ['drama', 'Спектакли'], ['kids', 'Детям'], ['concert', 'Концерты'], ['excursion', 'Экскурсия']];
   var months = []; H.upcoming.forEach(function (e) { var m = e.date.slice(0, 7); if (months.indexOf(m) < 0) months.push(m); });
   var st = { m: 'all', t: 'all', s: 'all', n: MODE === 'date' ? 10 : 6, open: {} };
   /* итоговая концепция: data-switch — переключатель «По датам / По спектаклям», data-scenes — фильтр по площадкам, месяц списком */
@@ -55,7 +55,9 @@ window.KVPop = function (box, rowSel, minR) {
   function plural(n, a, b, c) { var x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 10 || y >= 20) ? b : c; }
   function ok(e) { var s = S[e.show]; if (s.type === 'fest') return false; if (st.m !== 'all' && e.date.slice(0, 7) !== st.m) return false; if (st.t !== 'all' && s.type !== st.t) return false; if (st.s !== 'all' && e.scene !== st.s) return false; return true; }
   function act(e, small) {
-    if (e.status === 'sold') return '<span class="afs-no">Аншлаг</span>';
+    /* статусы (замечание 08.12, п. 9): «Скоро в продаже», «Все билеты проданы», «Осталось мало билетов» */
+    if (e.status === 'sold') return '<span class="afs-no">Все билеты проданы</span>';
+    if (e.status === 'soon') return '<span class="afs-no soon">Скоро в продаже</span>';
     if (e.status === 'group') return '<button class="afs-btn ghost" type="button" data-buy="' + e.id + '">Заявка</button>';
     return '<button class="afs-btn" type="button" data-buy="' + e.id + '">' + (small ? 'Купить' : 'Купить билет') + '</button>';
   }
@@ -86,7 +88,7 @@ window.KVPop = function (box, rowSel, minR) {
         '<span class="afs-th">' + (s.photo ? '<img src="photos/' + s.photo + '" alt="" loading="lazy">' : '') + '</span>' +
         '<span class="afs-ti"><a href="' + H.showUrl(e.show) + '">' + H.esc(s.title) + '</a>' + (e.prem ? '<em>премьера</em>' : '') +
         '<small>' + H.esc(s.genre) + (s.age ? ' · ' + s.age : '') + ' · ' + SC[e.scene] + (s.pk ? ' · Пушкинская карта' : '') + '</small></span>' +
-        '<span class="afs-pr">' + (PRICE[s.type] ? 'от ' + PRICE[s.type] + ' ₽' : '') + (e.status === 'few' ? '<small>мало мест</small>' : '') + '</span>' +
+        '<span class="afs-pr">' + (PRICE[s.type] ? 'от ' + PRICE[s.type] + ' ₽' : '') + (e.status === 'few' ? '<small>осталось мало билетов</small>' : '') + '</span>' +
         '<span class="afs-ac">' + act(e) + '</span></div>';
     });
     return h;
@@ -100,7 +102,7 @@ window.KVPop = function (box, rowSel, minR) {
         '<div class="afs-cb"><h3><a href="' + H.showUrl(k) + '">' + H.esc(s.title) + '</a></h3><p>' + H.esc(s.genre) + (s.age ? ' · ' + s.age : '') + (PRICE[s.type] ? ' · от ' + PRICE[s.type] + ' ₽' : '') + '</p>' +
         '<div class="afs-dates">' + ev.slice(0, lim).map(function (e) {
           var d = H.pd(e.date), l = '<b>' + d.getDate() + ' ' + H.MG[d.getMonth()].slice(0, 3) + '</b><span>' + H.WS[d.getDay()] + ', ' + e.time + '</span>';
-          return e.status === 'sold' ? '<span class="afs-dt sold" title="Аншлаг">' + l + '</span>' : '<button type="button" class="afs-dt' + (e.status === 'few' ? ' few' : '') + '" data-buy="' + e.id + '">' + l + '</button>';
+          return e.status === 'sold' ? '<span class="afs-dt sold" title="Все билеты проданы">' + l + '</span>' : e.status === 'soon' ? '<span class="afs-dt soon" title="Скоро в продаже">' + l + '<i>скоро в продаже</i></span>' : '<button type="button" class="afs-dt' + (e.status === 'few' ? ' few' : '') + '" data-buy="' + e.id + '">' + l + '</button>';
         }).join('') + (ev.length > lim ? '<button type="button" class="afs-dt more" data-open="' + k + '"><b>ещё ' + (ev.length - lim) + '</b><span>' + plural(ev.length - lim, 'дата', 'даты', 'дат') + '</span></button>' : '') + '</div></div></article>';
     }).join('') + '</div>' };
   }

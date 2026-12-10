@@ -211,18 +211,10 @@ body[data-page="show"]:not(.pal-sage) #about{background:var(--bg)}
 body[data-page="show"]:not(.pal-sage) #awards-w{background:var(--bg)}
 body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 
-/* программка — светлый лист во всю ширину: без рваных краёв, без шапки и без повтора названия, автора, жанра */
-.sp-prog-sec{padding:0}
-.sp-prog-sec > .wrap{max-width:none;padding:0}
-.prog{max-width:none;margin:0;filter:none}
-.pg-top,.pg-t,.pg-src{display:none}
-/* программка — лист с совсем лёгкими рваными краями сверху и снизу */
-.prog .tear{display:block;height:12px;margin:0}
-.prog .tear.t{margin-bottom:-1px}.prog .tear.b{margin-top:-1px}
-.prog .sheet{padding:clamp(48px,6vw,96px) var(--gut)}
-.prog .sheet > *{max-width:1360px;margin-left:auto;margin-right:auto}
-.pg-cols{margin-top:0;padding-top:0;border-top:0}
-.pg-foot{border-top-color:rgba(29,25,20,.18)}
+/* программка — первый вариант (замечание 08.12, п. 19): цельный вырванный лист по центру, рваные края, шапка программки и название */
+.sp-prog-sec{padding:clamp(56px,7vw,104px) 0}
+.prog .tear{display:block!important}
+@media (max-width:760px){.prog .tear{height:18px}}
 
 /* награды */
 .sp-awards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -257,7 +249,7 @@ body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 
 /* паспорт спектакля, вариант 2 (27.11): одна приглушённая полоса вместо шести листков — бумага остаётся, но не спорит с фото и датами */
 .sp-pass-w{filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-.sp-pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;padding:22px 6px 20px;
+.sp-pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;padding:28px 6px 26px;
   background-color:#cfc6b2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(170deg,#d6cdb9 0%,#c6bca6 100%)}
 .sp-pass > li{filter:none;display:flex;flex-direction:column;gap:4px;padding:2px 20px;border-left:1px solid rgba(23,19,14,.16)}
 .sp-pass > li:first-child{border-left:0}

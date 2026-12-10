@@ -81,3 +81,10 @@ html.hc .btn-buy,html.hc .afs-btn,html.hc .afs-row .afs-cert{color:#000;backgrou
 html.light body:not(.pal-sage){--bordo:#000;--bordo-2:#333}
 html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff;background:#000;border-color:#000}
 .kh-nav .kh-pause{font-size:0.8125rem;letter-spacing:-1px}
+/* замечание 08.12 (п. 2): подсказка прокрутки на главной */
+.kh-down{position:absolute;right:max(24px,calc((100vw - var(--wrap,1280px))/2 + 24px));bottom:28px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--fh);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--ink-soft);text-decoration:none}
+.kh-down i{font-style:normal;font-size:1.25rem;animation:khd 1.8s ease-in-out infinite}
+.kh-down:hover{color:var(--ink)}
+@keyframes khd{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.kh-down i{animation:none}}
+@media (max-width:760px){.kh-down{display:none}}

@@ -45,13 +45,15 @@
     if (e.prem) t.push('<span class="tag tag-prem">Премьера</span>');
     if (s.age) t.push('<span class="tag tag-age">' + s.age + '</span>');
     if (s.pk && e.status !== 'group' && e.status !== 'info') t.push('<span class="tag tag-pk">Пушкинская карта</span>');
-    if (e.status === 'few') t.push('<span class="tag tag-few">Мало мест</span>');
-    if (e.status === 'sold') t.push('<span class="tag tag-sold">Аншлаг</span>');
+    if (e.status === 'few') t.push('<span class="tag tag-few">Осталось мало билетов</span>');
+    if (e.status === 'sold') t.push('<span class="tag tag-sold">Все билеты проданы</span>');
+    if (e.status === 'soon') t.push('<span class="tag tag-few">Скоро в продаже</span>');
     if (e.status === 'group') t.push('<span class="tag tag-group">Только по заявке</span>');
     return t.join('');
   }
   function action(e) {
-    if (e.status === 'sold') return '<button class="btn btn-sm is-off" disabled>Билетов нет</button><span class="st">Следите за возвратами</span>';
+    if (e.status === 'sold') return '<button class="btn btn-sm is-off" disabled>Все билеты проданы</button><span class="st">Следите за возвратами</span>';
+    if (e.status === 'soon') return '<button class="btn btn-sm is-off" disabled>Скоро в продаже</button>';
     if (e.status === 'group') return '<button class="btn btn-sm btn-line" data-buy="' + e.id + '">Оставить заявку</button><span class="st">Для школ и групп</span>';
     if (e.status === 'info') return '<a class="btn btn-sm btn-line" href="#">Программа</a><span class="st">Под открытым небом</span>';
     return '<button class="btn btn-sm btn-buy" data-buy="' + e.id + '">Купить</button>';
@@ -75,7 +77,7 @@
   if (V2) document.body.classList.add('pal-sage');
   function withV(u) { return V2 ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=2' : u; }
   /* концерты филармонии — без своей страницы: ведём к строке концерта на странице «Филармония» (решение 01.12) */
-  function showUrl(k) { return S[k] && S[k].type === 'concert' ? withV('filarmoniya.html') + '#' + k : withV('spektakl.html?id=' + k); }
+  function showUrl(k) { return S[k] && S[k].type === 'excursion' ? withV('zritelyam.html') + '#ekskursiya' : S[k] && S[k].type === 'concert' ? withV('filarmoniya.html') + '#' + k : withV('spektakl.html?id=' + k); }
   function artistUrl(id) { return withV('artist.html?id=' + id); }
   /* фото человека: портрет театра (без вырезания фона — просьба театра 26.11), иначе прежнее фото, иначе инициалы */
   function face(id, name) {
@@ -84,6 +86,16 @@
     if (/^\d+$/.test(id) && +id < 28) return '<img src="photos/artists/' + id + '.png" alt="" loading="lazy">';
     return '<span class="ini">' + esc((name || '').split(' ').map(function (w) { return w[0]; }).join('')) + '</span>';
   }
+
+  /* замечание 08.12 (п. 2): кнопка «Наверх» на длинных страницах */
+  (function () {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Наверх');
+    b.innerHTML = '<i aria-hidden="true">↑</i><span>Наверх</span>';
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    document.body.appendChild(b);
+    var f = function () { b.classList.toggle('on', window.scrollY > window.innerHeight * 1.2); };
+    window.addEventListener('scroll', f, { passive: true }); f();
+  })();
   window.KVH = { pd: pd, iso: iso, esc: esc, MG: MG, MN: MN, WD: WD, WS: WS, TODAY: TODAY, upcoming: upcoming, evRow: evRow, ageNum: ageNum, title: title, photo: photo, V2: V2, withV: withV, showUrl: showUrl, artistUrl: artistUrl, face: face };
 
   /* ---------- header & footer ---------- */
@@ -134,7 +146,7 @@
           '<div class="btns"><a class="btn btn-sm btn-line" href="kontakty.html#doroga">Как добраться</a><a class="btn btn-sm btn-line" href="zritelyam.html#kassa">Покупка и возврат билетов</a></div>' +
         '</div>' +
         '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения театра</a></li></ul></div>' +
-        '<div><h2>Театр</h2><ul><li><a href="istoriya.html">История театра</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
+        '<div><h2>Театр</h2><ul><li><a href="istoriya.html">О театре</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
         '<div><h2>Связь</h2><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="https://t.me/teatralnykovcheg">Telegram</a></li><li><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a></li><li><a href="' + MAX + '">MAX</a></li><li><a href="mailto:nashkovchegsp@yandex.ru">nashkovchegsp@yandex.ru</a></li></ul></div>' +
       '</div>' +
       /* Минкульт: документы — в два клика с любой страницы */

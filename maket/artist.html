@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Fira+Sans+Extra+Condensed:wght@500;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
-<link rel="stylesheet" href="assets/main.css?v=29">
-<link rel="stylesheet" href="assets/pages.css?v=101">
+<link rel="stylesheet" href="assets/main.css?v=103">
+<link rel="stylesheet" href="assets/pages.css?v=102">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=101">
-<link rel="stylesheet" href="assets/inner.css?v=101">
+<link rel="stylesheet" href="assets/concept.css?v=104">
+<link rel="stylesheet" href="assets/inner.css?v=103">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="troupe">
@@ -43,9 +43,9 @@
 
   <section class="sp-sec" id="roles-w">
     <div class="wrap">
-      <div class="sp-h"><h2 class="h-m">Роли в спектаклях</h2></div>
+      <div class="sp-h"><h2 class="h-m" id="roles-h">Роли в спектаклях</h2></div>
       <ul class="ar-roles" id="ar-roles"></ul>
-      <div class="in-acc" id="ar-past-w" hidden style="margin-top:28px"><details><summary>Роли в спектаклях прошлых лет</summary><div class="bd"><ul class="ar-past" id="ar-past"></ul></div></details></div>
+      <div class="in-acc" id="ar-past-w" hidden style="margin-top:28px"><details><summary id="past-h">Роли в спектаклях прошлых лет</summary><div class="bd"><ul class="ar-past" id="ar-past"></ul></div></details></div>
       <div class="in-acc" id="ar-other-w" hidden style="margin-top:0"><details><summary>Работы в других театрах и лабораториях</summary><div class="bd"><ul class="ar-past" id="ar-other"></ul></div></details></div>
     </div>
   </section>
@@ -75,11 +75,11 @@
 <script src="assets/data.js"></script>
 <script src="assets/shows-info.js?v=101"></script>
 <script src="assets/rep-data.js?v=101"></script>
-<script src="assets/artists-data.js?v=2"></script>
+<script src="assets/artists-data.js?v=102"></script>
 <script src="assets/faces.js?v=3"></script>
 <script src="assets/archive-data.js?v=101"></script>
-<script src="assets/app.js?v=101"></script>
-<script src="assets/collage.js?v=4" data-root=""></script>
+<script src="assets/app.js?v=103"></script>
+<script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 (function () {
   var H = window.KVH, S = KV.shows, SC = KV.scenes, I = window.KV_INFO || {}, P = window.KV_PEOPLE || [];
@@ -94,7 +94,8 @@
   else if (+p[0] < 28) $('ar-img').src = 'photos/artists/' + p[0] + '.png';
   else $('ar-img').closest('.pic').style.display = 'none';
   $('ar-img').alt = name;
-  $('ar-k').textContent = p[3] === 'team' ? 'Руководство и режиссёры' : 'Труппа';
+  /* замечание 08.12 (п. 33): у руководителей и режиссёров строку «Руководство и режиссёры» не показываем */
+  if (p[3] === 'team') $('ar-k').hidden = true; else $('ar-k').textContent = 'Труппа';
   $('ar-t').textContent = name;
   $('ar-role').textContent = p[2];
 
@@ -131,6 +132,11 @@
     if (past.length) { $('ar-past-w').hidden = false; $('ar-past').innerHTML = past.join(''); }
     if (A.other.length) { $('ar-other-w').hidden = false; $('ar-other').innerHTML = A.other.map(function (r) { return '<li>«' + H.esc(r[0]) + '»' + (r[1] ? ', ' + H.esc(r[1]) : '') + '</li>'; }).join(''); }
   }
+  /* замечание 08.12 (п. 35): у худрука и режиссёров — «Постановки» */
+  if (crew.length) {
+    $('roles-h').textContent = roles.length ? 'Постановки и роли' : 'Постановки';
+    $('past-h').textContent = A && A.past.length ? 'Постановки и роли прошлых лет' : 'Постановки прошлых лет';
+  }
   if (all.length) {
     $('ar-roles').innerHTML = all.map(function (r) {
       var s = S[r[0]];
@@ -144,7 +150,7 @@
   if (soon.length) {
     $('ar-soon').innerHTML = soon.map(function (e) {
       var d = H.pd(e.date), l = '<b>' + d.getDate() + ' ' + H.MG[d.getMonth()].slice(0, 3) + '</b><span>' + H.esc(S[e.show].short || S[e.show].title) + '</span><span>' + H.WS[d.getDay()] + ', ' + e.time + '</span>';
-      return e.status === 'sold' ? '<span class="afs-dt sold">' + l + '</span>' : '<button type="button" class="afs-dt" data-buy="' + e.id + '">' + l + '</button>';
+      return e.status === 'sold' || e.status === 'soon' ? '<span class="afs-dt sold">' + l + '</span>' : '<button type="button" class="afs-dt" data-buy="' + e.id + '">' + l + '</button>';
     }).join('');
   } else $('soon-w').style.display = 'none';
 

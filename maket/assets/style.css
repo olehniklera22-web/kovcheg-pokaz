@@ -448,3 +448,8 @@ html:not(.js) .rv{opacity:1;transform:none}
 :root{--lc-bg:#33493a;--lc-ui:var(--ft);--lc-name:700 1.3125rem/1.05 var(--fh);--lc-r:40px;--lc-ink:var(--ink);--lc-on-ink:var(--bg);--lc-soft:var(--ink-soft);--lc-line:var(--line-2);--lc-accent:var(--bronze-2);--lc-paper:#e9e3d6;--lc-fiber:#faf7f0}
 .lc-card b{text-transform:uppercase}
 #faces-sec .lc-col{margin:0 calc(-1 * var(--gut))}
+/* замечание 08.12 (п. 2): кнопка «Наверх» */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--fh);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--ink-soft)}
+@media (max-width:760px){.to-top{right:12px;bottom:72px;padding:10px 12px}.to-top span{display:none}}
