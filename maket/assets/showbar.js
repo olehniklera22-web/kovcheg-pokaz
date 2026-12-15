@@ -24,7 +24,7 @@
   var bar = document.createElement('nav');
   bar.className = 'mbar';
   bar.setAttribute('aria-label', 'Страницы макета');
-  bar.innerHTML = '<span>Макет 04.12</span><button type="button" aria-expanded="false" aria-controls="mb-l">Все страницы макета</button>';
+  bar.innerHTML = '<span>Макет 15.12</span><button type="button" aria-expanded="false" aria-controls="mb-l">Все страницы макета</button>';
   document.body.appendChild(list);
   document.body.appendChild(bar);
   var btn = bar.querySelector('button');
