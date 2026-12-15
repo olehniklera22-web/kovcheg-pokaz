@@ -263,3 +263,5 @@ body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 .sp-pass-w{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 .sp-pass{padding-left:calc(var(--gut) - 20px);padding-right:calc(var(--gut) - 20px)}
 @media (max-width:560px){.sp-pass{padding-left:calc(var(--gut) - 14px);padding-right:calc(var(--gut) - 14px)}}
+.sp-tiles .tile[hidden]{display:none}
+.sp-dmore{display:flex;justify-content:center;margin-top:20px}

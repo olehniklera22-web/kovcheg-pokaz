@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=103">
-<link rel="stylesheet" href="assets/pages.css?v=105">
+<link rel="stylesheet" href="assets/pages.css?v=106">
 <link rel="stylesheet" href="assets/color.css?v=2">
 <link rel="stylesheet" href="assets/concept.css?v=108">
 <link rel="stylesheet" href="assets/inner.css?v=104">
@@ -265,6 +265,17 @@
     return '<div class="tile' + (e.status === 'sold' ? ' sold' : '') + '"><span class="afs-d' + (we ? ' we' : '') + '" style="--r:' + tilt + 'deg"><span class="pp" style="clip-path:' + torn(e.id) + '"><b>' + d.getDate() + '</b> ' + H.MG[d.getMonth()].slice(0, 3) + '<small>' + H.WD[d.getDay()] + '</small></span></span>' +
       '<span class="i"><b>' + e.time + '</b><small>' + SC[e.scene] + (e.status === 'few' ? ' · <em>осталось мало билетов</em>' : '') + '</small></span>' + act + '</div>';
   }).join('') : '<p class="soft">Новых показов пока нет — следите за афишей.</p>';
+  /* 15.12: сначала 8 ближайших дат, остальные — по кнопке */
+  (function () {
+    var box = $('sp-dates'), tiles = box.querySelectorAll('.tile'), LIM = 8;
+    if (tiles.length <= LIM) return;
+    for (var i = LIM; i < tiles.length; i++) tiles[i].hidden = true;
+    var w = document.createElement('div'); w.className = 'sp-dmore';
+    var rest = tiles.length - LIM;
+    w.innerHTML = '<button type="button" class="afs-btn ghost">Показать все даты — ещё ' + rest + '</button>';
+    box.parentNode.insertBefore(w, box.nextSibling);
+    w.firstChild.addEventListener('click', function () { for (var i = LIM; i < tiles.length; i++) tiles[i].hidden = false; w.remove(); });
+  })();
 
   /* вырезанный герой выходит из афиши — там, где есть вырезка */
   var CUT = { zoykina: 'zoykina-man.png', vishnevy: 'vishnevy-couple.png', volsh: 'volshebnik-heroes.png', magiya: 'magiya-trio.png' };
