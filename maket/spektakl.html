@@ -110,15 +110,14 @@
     <div class="wrap">
       <div class="sp-h"><h2 class="h-m">Пресса о спектакле</h2></div>
       <ul class="in-docs" id="sp-press" style="max-width:860px"><li><a href="#"><i>СМИ</i>Название публикации — издание, дата</a></li><li><a href="#"><i>СМИ</i>Название публикации — издание, дата</a></li></ul>
-      <span class="in-wait">1–2 ссылки на спектакль пришлёт театр</span>
     </div>
   </section>
 
-  <section class="sp-sec" id="rev-w">
+  <!-- отзывы зрителей: включить (убрать hidden), когда театр пришлёт тексты -->
+  <section class="sp-sec" id="rev-w" hidden>
     <div class="wrap">
       <div class="sp-h"><h2 class="h-m">Отзывы зрителей</h2></div>
       <div class="in-boxes" id="sp-rev"><div class="in-box"><p>Здесь будут 2–3 отзыва зрителей о спектакле — текстом, с именем и датой.</p></div><div class="in-box"><p>Отзывы о театре в целом — виджетом Яндекс Карт на главной и в разделе «Зрителям».</p></div></div>
-      <span class="in-wait">Тексты отзывов пришлёт театр</span>
     </div>
   </section>
 
@@ -314,7 +313,6 @@
   if (!(rp && rp.press.length)) $('press-w').hidden = true; /* пресса — только у спектаклей, где театр прислал публикации */
   if (rp && rp.press.length) {
     $('sp-press').innerHTML = rp.press.map(function (x) { return '<li><a href="#" onclick="return false"><i>СМИ</i>' + H.esc(x) + '</a></li>'; }).join('');
-    var w = $('press-w').querySelector('.in-wait'); if (w) w.textContent = 'Ссылки на публикации добавим, когда театр пришлёт адреса';
   }
   if (inf.awards && inf.awards.length) {
     $('awards-w').hidden = false;
