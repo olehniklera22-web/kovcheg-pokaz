@@ -323,12 +323,19 @@
       if ((x1 - x0) * dw <= W * .96) cx = (x0 + x1) / 2; else cx = m[0] + m[2] / 2;
       if ((y1 - y0) * dh <= H * .9) cy = (y0 + y1) / 2; else cy = m[1] + m[3] / 2;
       var px = ox > .5 ? cl((cx * dw - W / 2) / ox) : .5;
-      var py = oy > .5 ? cl((cy * dh - H * .42) / oy) : .5;
+      var small = e.p && W <= 340, py = oy > .5 ? cl((cy * dh - H * (small ? .54 : .42)) / oy) : .5;
       /* верх главного лица (с запасом на причёску) не должен уходить за край */
       if (oy > .5) { var top = (m[1] - m[3] * .55) * dh - oy * py; if (top < 0) py = cl(py + top / oy); }
       img.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
       var want = e.p ? (W < 130 ? .42 : W <= 340 ? .26 : 0) : 0;
       var z = want ? Math.min(W < 130 ? 3.2 : 1.6, Math.max(1, want * H / (m[3] * dh))) : 1;
+      if (z > 1) {
+        /* приближение не должно срезать макушку: от центра лица до верха головы ≈ 1,15 высоты лица;
+           в круглой аватарке верх круга уже, поэтому запас больше */
+        var fcy = (m[1] + m[3] / 2) * dh - oy * py, fhp = m[3] * dh, pad = getComputedStyle(img.parentNode).borderRadius.indexOf('50%') > -1 || parseFloat(getComputedStyle(img).borderRadius) >= W / 2.2 ? .1 : .05;
+        var zmax = (fcy - pad * H) / (1.1 * fhp);
+        z = Math.max(1, Math.min(z, zmax));
+      }
       if (z > 1.05) {
         img.style.transformOrigin = ((m[0] + m[2] / 2) * dw - ox * px).toFixed(1) + 'px ' + ((m[1] + m[3] / 2) * dh - oy * py).toFixed(1) + 'px';
         img.style.transform = 'scale(' + z.toFixed(2) + ')';
