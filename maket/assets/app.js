@@ -305,29 +305,39 @@
 })();
 
 /* ---------- кадрирование по лицу (замечание 15.12: «у всех фокус на лицо, лицо не обрезается») ----------
-   KV_FOCUS (assets/face-focus.js): для фото — центр лица и его высота, найдены автоматически.
-   Кадр сдвигается так, чтобы лицо было в центре; в маленьких круглых аватарках дальний снимок приближается к лицу. */
+   KV_FOCUS (assets/face-focus.js): лица на фото, найдены автоматически. Кадр сдвигается так, чтобы в него попали
+   все главные лица; если вся группа не помещается — главное лицо целиком. Портреты в маленьких аватарках приближаются. */
 (function () {
+  function cl(v) { return Math.min(1, Math.max(0, v)); }
   function focus(img) {
     var F = window.KV_FOCUS; if (!F) return;
-    var src = (img.getAttribute('src') || '').split('?')[0].replace(/^\.\//, ''), f = F[src];
-    if (!f) return;
+    var src = (img.getAttribute('src') || '').split('?')[0].replace(/^\.\//, ''), e = F[src];
+    if (!e) return;
     var go = function () {
       var W = img.clientWidth, H = img.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
       if (!W || !H || !iw || getComputedStyle(img).objectFit !== 'cover') return;
-      var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = dw - W, oy = dh - H;
-      var px = ox > .5 ? Math.min(1, Math.max(0, (f[0] * dw - W / 2) / ox)) : .5;
-      var py = oy > .5 ? Math.min(1, Math.max(0, (f[1] * dh - H * .42) / oy)) : .5;
+      var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = dw - W, oy = dh - H, fs = e.f, m = fs[0];
+      var x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+      fs.forEach(function (f) { x0 = Math.min(x0, f[0]); y0 = Math.min(y0, f[1]); x1 = Math.max(x1, f[0] + f[2]); y1 = Math.max(y1, f[1] + f[3]); });
+      var cx, cy;
+      if ((x1 - x0) * dw <= W * .96) cx = (x0 + x1) / 2; else cx = m[0] + m[2] / 2;
+      if ((y1 - y0) * dh <= H * .9) cy = (y0 + y1) / 2; else cy = m[1] + m[3] / 2;
+      var px = ox > .5 ? cl((cx * dw - W / 2) / ox) : .5;
+      var py = oy > .5 ? cl((cy * dh - H * .42) / oy) : .5;
+      /* верх главного лица (с запасом на причёску) не должен уходить за край */
+      if (oy > .5) { var top = (m[1] - m[3] * .55) * dh - oy * py; if (top < 0) py = cl(py + top / oy); }
       img.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
-      var want = W < 130 ? .42 : W <= 340 ? .26 : 0, z = want ? Math.min(W < 130 ? 3.2 : 1.6, Math.max(1, want * H / (f[2] * dh))) : 1;
+      var want = e.p ? (W < 130 ? .42 : W <= 340 ? .26 : 0) : 0;
+      var z = want ? Math.min(W < 130 ? 3.2 : 1.6, Math.max(1, want * H / (m[3] * dh))) : 1;
       if (z > 1.05) {
-        img.style.transformOrigin = (f[0] * dw - ox * px).toFixed(1) + 'px ' + (f[1] * dh - oy * py).toFixed(1) + 'px';
+        img.style.transformOrigin = ((m[0] + m[2] / 2) * dw - ox * px).toFixed(1) + 'px ' + ((m[1] + m[3] / 2) * dh - oy * py).toFixed(1) + 'px';
         img.style.transform = 'scale(' + z.toFixed(2) + ')';
-      } else { img.style.transform = ''; }
+      } else if (img.style.transform) { img.style.transform = ''; }
     };
     if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   }
-  function all() { document.querySelectorAll('img').forEach(focus); }
+  window.KVFocus = function (root) { (root || document).querySelectorAll('img').forEach(focus); };
+  function all() { window.KVFocus(); }
   var t; function later() { clearTimeout(t); t = setTimeout(all, 60); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
   new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
