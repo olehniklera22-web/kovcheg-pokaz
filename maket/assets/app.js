@@ -145,7 +145,7 @@
           '<p>Сергиев Посад, мкр. Семхоз, Парковая ул., 16</p>' +
           '<div class="btns"><a class="btn btn-sm btn-line" href="kontakty.html#doroga">Как добраться</a><a class="btn btn-sm btn-line" href="zritelyam.html#kassa">Покупка и возврат билетов</a></div>' +
         '</div>' +
-        '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения театра</a></li></ul></div>' +
+        '<div><h2>Зрителям</h2><ul><li><a href="afisha.html">Афиша</a></li><li><a href="repertuar.html">Репертуар</a></li><li><a href="filarmoniya.html">Филармония</a></li><li><a href="zritelyam.html#kassa">Касса</a></li><li><a href="zritelyam.html#lgoty">Льготы</a></li><li><a href="zritelyam.html#pushkin">Пушкинская карта</a></li><li><a href="zritelyam.html#sertifikat">Подарочный сертификат</a></li><li><a href="zritelyam.html#pravila">Правила посещения театра</a></li></ul></div>' +
         '<div><h2>Театр</h2><ul><li><a href="istoriya.html">О театре</a></li><li><a href="truppa.html">Лица театра</a></li><li><a href="proekty.html">Проекты</a></li><li><a href="ploshchadki.html">Площадки</a></li><li><a href="park.html">Парк «Дубрава»</a></li><li><a href="festivali.html">Фестивали</a></li><li><a href="vakansii.html">Вакансии</a></li></ul></div>' +
         '<div><h2>Связь</h2><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="https://t.me/teatralnykovcheg">Telegram</a></li><li><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a></li><li><a href="' + MAX + '">MAX</a></li><li><a href="mailto:nashkovchegsp@yandex.ru">nashkovchegsp@yandex.ru</a></li></ul></div>' +
       '</div>' +
@@ -302,4 +302,60 @@
   }
   var abT; function abRun() { clearTimeout(abT); abT = setTimeout(function () { abrObs.disconnect(); abbrify(document.body); langify(document.body); abrObs.observe(document.body, { childList: true, subtree: true }); }, 250); }
   var abrObs = new MutationObserver(abRun); abRun();
+})();
+
+/* ---------- кадрирование по лицу (замечание 15.12: «у всех фокус на лицо, лицо не обрезается») ----------
+   KV_FOCUS (assets/face-focus.js): для фото — центр лица и его высота, найдены автоматически.
+   Кадр сдвигается так, чтобы лицо было в центре; в маленьких круглых аватарках дальний снимок приближается к лицу. */
+(function () {
+  function focus(img) {
+    var F = window.KV_FOCUS; if (!F) return;
+    var src = (img.getAttribute('src') || '').split('?')[0].replace(/^\.\//, ''), f = F[src];
+    if (!f) return;
+    var go = function () {
+      var W = img.clientWidth, H = img.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!W || !H || !iw || getComputedStyle(img).objectFit !== 'cover') return;
+      var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = dw - W, oy = dh - H;
+      var px = ox > .5 ? Math.min(1, Math.max(0, (f[0] * dw - W / 2) / ox)) : .5;
+      var py = oy > .5 ? Math.min(1, Math.max(0, (f[1] * dh - H * .42) / oy)) : .5;
+      img.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+      var want = W < 130 ? .42 : W <= 340 ? .26 : 0, z = want ? Math.min(W < 130 ? 3.2 : 1.6, Math.max(1, want * H / (f[2] * dh))) : 1;
+      if (z > 1.05) {
+        img.style.transformOrigin = (f[0] * dw - ox * px).toFixed(1) + 'px ' + (f[1] * dh - oy * py).toFixed(1) + 'px';
+        img.style.transform = 'scale(' + z.toFixed(2) + ')';
+      } else { img.style.transform = ''; }
+    };
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+  }
+  function all() { document.querySelectorAll('img').forEach(focus); }
+  var t; function later() { clearTimeout(t); t = setTimeout(all, 60); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', later);
+  addEventListener('load', all);
+})();
+
+/* ---------- описание сотрудника — во всплывающем окне (замечание 15.12) ---------- */
+(function () {
+  if (!window.HTMLDialogElement) return;
+  var dlg;
+  function open(st) {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'st-pop';
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    var head = st.querySelector('summary').cloneNode(true), name = (head.querySelector('b') || head).textContent;
+    var body = [].slice.call(st.children).filter(function (x) { return x.tagName !== 'SUMMARY'; }).map(function (x) { return x.outerHTML; }).join('');
+    dlg.setAttribute('aria-label', name);
+    dlg.innerHTML = '<button type="button" class="pop-x" aria-label="Закрыть">×</button><div class="pop-h">' + head.innerHTML + '</div>' + body;
+    dlg.querySelector('.pop-x').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelectorAll('img').forEach(function (i) { i.style.transform = ''; i.style.objectPosition = ''; });
+    dlg.showModal(); dlg.scrollTop = 0;
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('details.st > summary');
+    if (!s) return;
+    e.preventDefault(); open(s.parentNode);
+  });
 })();

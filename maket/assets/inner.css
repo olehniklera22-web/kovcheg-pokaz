@@ -226,3 +226,11 @@
 .fa-txt p{margin:0 0 6px}
 .fa-txt h4{font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.875rem;margin:14px 0 6px;color:var(--ink)}
 .fa-txt .fa-day{margin-top:12px;font-weight:600;color:var(--ink)}
+/* замечание 15.12: на странице артиста цифры «Спектаклей в афише» и «Ролей» крупнее */
+#ar-facts{gap:18px 56px}
+#ar-facts dd{margin-top:6px;font-family:var(--fh);font-weight:800;font-size:clamp(2.75rem,4.4vw,4rem);line-height:1;color:var(--ink)}
+.rp-sub{font-family:var(--fs);font-style:italic;font-size:1.0625rem;line-height:1.2;color:var(--bronze-2);margin:2px 0 4px}
+/* замечание 15.12: переключатель RU / EN закреплён — всегда в левом нижнем углу, на плотной подложке, виден при прокрутке */
+.in-lang{position:fixed;z-index:40;bottom:24px;left:var(--gut,24px);background:rgba(12,15,12,.92);border-color:var(--line-2);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.in-lang a:not([aria-current]):hover,.in-lang a:not([aria-current]):focus-visible{color:var(--ink)}
+@media (max-width:760px){.in-lang{bottom:76px;left:16px}}

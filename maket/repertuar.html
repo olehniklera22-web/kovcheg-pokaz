@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=103">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=105">
-<link rel="stylesheet" href="assets/inner.css?v=103">
+<link rel="stylesheet" href="assets/concept.css?v=107">
+<link rel="stylesheet" href="assets/inner.css?v=104">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="repertuar">
@@ -23,7 +23,6 @@
     <div class="wrap">
       <span class="eyebrow">Все спектакли театра</span>
       <h1 class="h-xl">Репертуар</h1>
-      <p class="lead">Всё, что идёт в «Театральном ковчеге». У каждого спектакля — ближайшие даты; площадка указана на странице спектакля.</p>
     </div>
   </section>
   <nav class="in-sub" aria-label="Репертуар"><div class="wrap"><a href="repertuar.html" aria-current="page" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">Спектакли</a><a href="filarmoniya.html">Филармония</a></div></nav>
@@ -37,7 +36,7 @@
 <div id="site-footer"></div>
 <script src="assets/data.js?v=103"></script>
 <script src="assets/rep-data.js?v=102"></script>
-<script src="assets/app.js?v=103"></script>
+<script src="assets/app.js?v=104"></script>
 <script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 (function () {
@@ -56,7 +55,7 @@
       : "<em>Ближайших показов пока нет</em>";
     var img = s.photo ? "<img src=\"photos/" + s.photo + "\" alt=\"\" loading=\"lazy\">" : "";
     return "<a class=\"in-card\" href=\"" + H.showUrl(k) + "\"><div class=\"ph\">" + img + (s.type === "kids" || (r && parseInt(r.age, 10) <= 7) ? "<span class=\"tag\">Детям</span>" : "") + "</div>" +
-      "<div class=\"bd\"><h3>" + H.esc(s.title) + "</h3><div class=\"meta\">" + H.esc((r && r.g) || s.genre) + ((r && r.age) || s.age ? " · " + ((r && r.age) || s.age) : "") + "</div>" +
+      "<div class=\"bd\"><h3>" + H.esc(s.title) + "</h3>" + (s.sub ? "<p class=\"rp-sub\">" + H.esc(s.sub) + "</p>" : "") + "<div class=\"meta\">" + H.esc((r && r.g) || s.genre) + ((r && r.age) || s.age ? " · " + ((r && r.age) || s.age) : "") + "</div>" +
       "<p>" + H.esc((r && r.a) || s.author) + (s.dir ? ", реж. " + H.esc(s.dir) : "") + "</p><div class=\"dates\">" + dates + "</div></div></a>";
   }).join("");
 })();

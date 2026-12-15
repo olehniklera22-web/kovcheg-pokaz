@@ -213,7 +213,7 @@ body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 
 /* программка — первый вариант (замечание 08.12, п. 19): цельный вырванный лист по центру, рваные края, шапка программки и название */
 .sp-prog-sec{padding:clamp(56px,7vw,104px) 0}
-.prog .tear{display:block!important}
+.prog .sheet{padding-top:calc(clamp(28px,4vw,56px) + 22px);padding-bottom:calc(clamp(32px,4vw,56px) + 24px)}
 @media (max-width:760px){.prog .tear{height:18px}}
 
 /* награды */
@@ -249,14 +249,14 @@ body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 
 /* паспорт спектакля, вариант 2 (27.11): одна приглушённая полоса вместо шести листков — бумага остаётся, но не спорит с фото и датами */
 .sp-pass-w{filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-.sp-pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;padding:28px 6px 26px;
-  background-color:#cfc6b2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(170deg,#d6cdb9 0%,#c6bca6 100%)}
+.sp-pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;padding:40px 6px 38px;
+  background-color:#ddd4bf;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 140% at 20% 0%,rgba(255,250,236,.55),rgba(255,250,236,0) 60%),radial-gradient(90% 120% at 85% 100%,rgba(120,100,70,.22),rgba(120,100,70,0) 65%),linear-gradient(172deg,#e2d9c5 0%,#cfc4ac 100%)}
 .sp-pass > li{filter:none;display:flex;flex-direction:column;gap:4px;padding:2px 20px;border-left:1px solid rgba(23,19,14,.16)}
 .sp-pass > li:first-child{border-left:0}
 .sp-pass .k{font-size:0.6875rem;letter-spacing:.16em;color:#6e2a22}
 .sp-pass b{display:block;font-family:var(--fh);font-weight:700;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.1;text-transform:uppercase;letter-spacing:.02em;color:#1d1a15}
 .sp-pass small{display:block;font-size:0.8125rem;color:#5b5346;margin:0}
-@media (max-width:560px){.sp-pass{grid-template-columns:1fr 1fr;row-gap:16px;padding:20px 4px}.sp-pass > li{padding:2px 14px}.sp-pass > li:nth-child(odd){border-left:0}}
+@media (max-width:560px){.sp-pass{grid-template-columns:1fr 1fr;row-gap:16px;padding:32px 4px}.sp-pass > li{padding:2px 14px}.sp-pass > li:nth-child(odd){border-left:0}}
 /* полоса паспорта — во всю ширину экрана, без полей по бокам; текст выровнен по сетке страницы */
 .sp-pass-w{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 .sp-pass{padding-left:calc(var(--gut) - 20px);padding-right:calc(var(--gut) - 20px)}

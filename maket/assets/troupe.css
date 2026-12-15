@@ -107,3 +107,15 @@ details.st .link-arrow{display:inline-block;margin:0 16px 16px}
 .pc .ph .ini,.ar-hero .ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--fh);font-weight:800;font-size:3.5rem;color:rgba(236,226,206,.25)}
 .ar-hero .pic img.is-photo{object-fit:cover;object-position:50% 25%;filter:none!important}
 .fil-art .st-ph img{object-position:50% 22%}
+
+/* замечание 15.12: описание сотрудника открывается во всплывающем окне, карточки в сетке не растягиваются */
+.st-pop{width:min(640px,calc(100vw - 32px));max-height:min(86vh,880px);padding:0;border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
+.st-pop::backdrop{background:rgba(5,6,5,.72)}
+.st-pop .pop-h{display:flex;gap:18px;align-items:center;padding:22px 56px 14px 22px}
+.st-pop .st-ph{width:112px;height:112px}
+.st-pop .st-t b{font-size:1.625rem}
+.st-pop .st-t b::after{content:none}
+.st-pop .st-bio{padding:4px 22px 22px;font-size:1rem}
+.st-pop .link-arrow{display:inline-block;margin:0 22px 22px}
+.st-pop .pop-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.st-pop .pop-x:hover,.st-pop .pop-x:focus-visible{border-color:var(--bronze-2);color:var(--bronze-2)}
