@@ -63,7 +63,7 @@
     var date = mode === 'day'
       ? '<div class="date"><b>' + e.time + '</b></div>'
       : '<div class="date"><b>' + d.getDate() + '</b><span>' + MG[d.getMonth()].slice(0, 3) + '<br>' + WS[d.getDay()] + '</span></div>';
-    var meta = (mode === 'day' ? '' : '<span class="time">' + e.time + (e.end ? '–' + e.end : '') + '</span> · ') +
+    var meta = (mode === 'day' ? '' : '<span class="time">' + e.time + (e.end ? '-' + e.end : '') + '</span> · ') +
       KV.scenes[e.scene] + ' · ' + esc(s.author) + (s.dir ? ', реж. ' + esc(s.dir) : '');
     return '<article class="ev">' + date +
       '<a class="thumb" href="#" tabindex="-1" aria-hidden="true">' + photo(s) + '</a>' +
@@ -125,7 +125,7 @@
       '<a class="logo" href="main-1.html"><img src="assets/logo.svg?v=2" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
         NAV.map(function (n) { return '<a href="' + n[2] + '"' + (page === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
-        '<div class="nav-x"><a class="a11y-link" href="#a11y">Версия для слабовидящих</a><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср–пт 12:00–19:00, сб–вс 13:00–19:00</span>' +
+        '<div class="nav-x"><a class="a11y-link" href="#a11y">Версия для слабовидящих</a><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср-пт 12:00-19:00, сб-вс 13:00-19:00</span>' +
           '<div class="soc"><a href="https://t.me/teatralnykovcheg">Telegram</a><a href="https://vk.ru/teatralnykovcheg">ВКонтакте</a><a href="' + MAX + '">MAX</a></div></div>' +
       '</nav>' +
       '<div class="hdr-r">' +
@@ -141,7 +141,7 @@
       '<div class="ftr-top">' +
         '<div class="help"><span class="eyebrow">Касса театра — поможем</span>' +
           '<a class="tel" href="tel:+74965457575">+7 496 545-75-75</a>' +
-          '<p>Касса: ср–пт 12:00–19:00, сб–вс 13:00–19:00, пн и вт — выходные. Онлайн — круглосуточно.</p>' +
+          '<p>Касса: ср-пт 12:00-19:00, сб-вс 13:00-19:00, пн и вт — выходные. Онлайн — круглосуточно.</p>' +
           '<p>Сергиев Посад, мкр. Семхоз, Парковая ул., 16</p>' +
           '<div class="btns"><a class="btn btn-sm btn-line" href="kontakty.html#doroga">Как добраться</a><a class="btn btn-sm btn-line" href="zritelyam.html#kassa">Покупка и возврат билетов</a></div>' +
         '</div>' +
@@ -153,7 +153,7 @@
       '<div class="ftr-gov">' +
         '<a class="gov a11y-link" href="#a11y">Версия для слабовидящих</a><a class="gov" href="dokumenty.html"><i></i>Документы</a><a class="gov" href="dokumenty.html#svedeniya"><i></i>Сведения об организации</a><a class="gov" href="#"><i></i>Независимая оценка качества</a><a class="gov" href="#"><i></i>Решаем вместе — Госуслуги</a><a class="gov" href="#"><i></i>PRO.Культура.РФ</a>' +
       '</div>' +
-      '<div class="ftr-bot"><span>© 2004–2027 МБУК Драматический театр «Театральный ковчег в Дубраве» · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="karta-sayta.html">Карта сайта</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
+      '<div class="ftr-bot"><span>© 2004-2027 МБУК Драматический театр «Театральный ковчег в Дубраве» · ИНН 5042075504 · ОГРН 1045008350276</span><span><a href="kontakty.html#rekvizity">Реквизиты</a> · <a href="karta-sayta.html">Карта сайта</a> · <a href="#">Политика конфиденциальности</a></span></div>' +
     '</div></footer>' +
     '<dialog id="buy" aria-labelledby="buy-t"><div class="dlg"><button class="x" type="button" aria-label="Закрыть">×</button>' +
       '<span class="eyebrow" id="buy-k">Покупка билета</span><h2 class="h-m" id="buy-t"></h2><p class="soft" id="buy-m"></p>' +

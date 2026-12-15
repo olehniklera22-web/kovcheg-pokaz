@@ -117,7 +117,7 @@
   <section class="sp-sec" id="rev-w" hidden>
     <div class="wrap">
       <div class="sp-h"><h2 class="h-m">Отзывы зрителей</h2></div>
-      <div class="in-boxes" id="sp-rev"><div class="in-box"><p>Здесь будут 2–3 отзыва зрителей о спектакле — текстом, с именем и датой.</p></div><div class="in-box"><p>Отзывы о театре в целом — виджетом Яндекс Карт на главной и в разделе «Зрителям».</p></div></div>
+      <div class="in-boxes" id="sp-rev"><div class="in-box"><p>Здесь будут 2-3 отзыва зрителей о спектакле — текстом, с именем и датой.</p></div><div class="in-box"><p>Отзывы о театре в целом — виджетом Яндекс Карт на главной и в разделе «Зрителям».</p></div></div>
     </div>
   </section>
 
@@ -144,7 +144,7 @@
 <script src="assets/rep-data.js?v=104"></script>
 <script src="assets/video-data.js?v=2x"></script>
 <script src="assets/face-focus.js?v=3"></script>
-<script src="assets/app.js?v=109"></script>
+<script src="assets/app.js?v=111"></script>
 <script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 /* на странице два варианта первого экрана; показан один — у скрытого убираем h1, чтобы заголовок первого уровня был один */
@@ -179,7 +179,7 @@
     if (!ev.length) return '';
     var a = H.pd(ev[0].date), b = H.pd(ev[ev.length - 1].date);
     if (ev.length === 1 || ev[0].date === ev[ev.length - 1].date) return a.getDate() + ' ' + H.MG[a.getMonth()];
-    if (a.getMonth() === b.getMonth()) return a.getDate() + '–' + b.getDate() + ' ' + H.MG[a.getMonth()];
+    if (a.getMonth() === b.getMonth()) return a.getDate() + '-' + b.getDate() + ' ' + H.MG[a.getMonth()];
     return a.getDate() + ' ' + H.MG[a.getMonth()] + ' — ' + b.getDate() + ' ' + H.MG[b.getMonth()];
   }
   each('js-back', function (x) { x.href = home + '#afisha'; });

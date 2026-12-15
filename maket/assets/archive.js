@@ -5,7 +5,7 @@
   var grid = document.getElementById('ar-grid'), one = document.getElementById('ar-one'), list = document.getElementById('ar-list'), flt = document.getElementById('ar-flt');
   var cur = 'all';
   function img(a) { return a.ph ? '<img src="photos/archive/' + a.ph + '" alt="" loading="lazy">' : '<span class="ar-noph">' + H.esc(a.t) + '</span>'; }
-  function years(a) { return (a.y || '') + (a.off ? '–' + a.off : ''); }
+  function years(a) { return (a.y || '') + (a.off ? '-' + a.off : ''); }
   function drawList() {
     flt.innerHTML = [['all', 'Все'], ['adult', 'Для взрослых'], ['kids', 'Детские и семейные']].map(function (f) { return '<button type="button" class="afs-chip" data-f="' + f[0] + '" aria-pressed="' + (f[0] === cur) + '">' + f[1] + '</button>'; }).join('');
     var L = A.filter(function (a) { return cur === 'all' || a.sec === cur; });

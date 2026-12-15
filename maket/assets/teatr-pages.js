@@ -12,7 +12,7 @@
     if (!k) return label;
     return '<a href="' + (k.indexOf('arh:') === 0 ? 'arhiv.html#' + k.slice(4) : H.showUrl(k)) + '">' + label + '</a>';
   }
-  var P = [['all', 'Все годы'], ['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['2016-2022', '2016–2022'], ['2006-2015', '2006–2015']];
+  var P = [['all', 'Все годы'], ['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['2016-2022', '2016-2022'], ['2006-2015', '2006-2015']];
   function inP(y, p) { if (p === 'all') return true; var a = p.split('-'); return a.length === 1 ? y === +a[0] : y >= +a[0] && y <= +a[1]; }
 
   function table(host, rows, head, cells) {
