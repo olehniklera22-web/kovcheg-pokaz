@@ -234,3 +234,11 @@
 .in-lang{position:fixed;z-index:40;bottom:24px;left:var(--gut,24px);background:rgba(12,15,12,.92);border-color:var(--line-2);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .in-lang a:not([aria-current]):hover,.in-lang a:not([aria-current]):focus-visible{color:var(--ink)}
 @media (max-width:760px){.in-lang{bottom:76px;left:16px}}
+/* Проекты (15.12): вытянутые фото — во всю ширину, текст под ними в две колонки */
+.in-wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px) clamp(28px,4vw,64px);align-items:start}
+.in-wide>figure{grid-column:1/-1;margin:0}
+.in-wide>figure img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:var(--r)}
+.in-wide .in-prose{padding-top:6px}
+.in-wide-h .tag{white-space:normal;max-width:100%}
+.in-wide-h .h-l{font-size:clamp(2rem,3.4vw,3.25rem)}
+@media (max-width:860px){.in-wide{grid-template-columns:1fr}.in-wide>figure img{aspect-ratio:2/1}}
