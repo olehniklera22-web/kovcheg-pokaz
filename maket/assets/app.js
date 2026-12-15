@@ -310,7 +310,7 @@
 (function () {
   function cl(v) { return Math.min(1, Math.max(0, v)); }
   function focus(img) {
-    var F = window.KV_FOCUS; if (!F) return;
+    var F = window.KV_FOCUS; if (!F || img.hasAttribute('data-nofocus')) return; /* кадр выставлен вручную */
     var src = (img.getAttribute('src') || '').split('?')[0].replace(/^\.\//, ''), e = F[src];
     if (!e) return;
     var go = function () {
