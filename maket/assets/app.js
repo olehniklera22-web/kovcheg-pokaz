@@ -122,7 +122,7 @@
       '<div class="grp"><button data-reset="1">Сбросить настройки</button><button data-off="1" class="a11y-off2">Обычная версия сайта</button></div>' +
     '</div></div></div>' +
     '<header class="hdr"><div class="wrap">' +
-      '<a class="logo" href="main-1.html"><img src="assets/logo.svg?v=2" alt="Театральный ковчег в Дубраве — на главную" width="353" height="206"></a>' +
+      '<a class="logo" href="main-1.html"><img src="assets/logo.png?v=3" alt="Театральный ковчег в Дубраве — на главную" width="703" height="300"></a>' +
       '<nav class="nav" id="nav" aria-label="Основное меню">' +
         NAV.map(function (n) { return '<a href="' + n[2] + '"' + (page === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
         '<div class="nav-x"><a class="a11y-link" href="#a11y">Версия для слабовидящих</a><a class="tel" href="tel:+74965457575">+7 496 545-75-75</a><span>Касса: ср-пт 12:00-19:00, сб-вс 13:00-19:00</span>' +
