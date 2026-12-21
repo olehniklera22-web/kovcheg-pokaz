@@ -148,22 +148,13 @@
           </div>
           <div class="ek-nodate">
             <h3 class="h-m" style="font-size:1.75rem">Заказать экскурсию</h3>
-            <p class="soft" style="margin:8px 0 18px">Оставьте заявку — мы перезвоним и подберём дату. Или позвоните в кассу: <a href="tel:+74965457575" style="color:var(--bronze-2)">+7 496 545-75-75</a>.</p>
-            <p class="in-note" id="ek-help">Поля «Имя» и «Телефон» обязательны, остальные — по желанию. Телефон — 10 цифр после +7, например +7 916 123-45-67.</p>
+            <p class="soft" style="margin:8px 0 18px">Позвоните в кассу <a href="tel:+74965457575" style="color:var(--bronze-2)">+7 496 545-75-75</a> или напишите на <a href="mailto:nashkovchegsp@yandex.ru" style="color:var(--bronze-2)">nashkovchegsp@yandex.ru</a>. Или оставьте заявку — перезвоним и подберём дату.</p>
+            <p class="in-note" id="ek-help">Достаточно имени и телефона — подробности уточним по звонку.</p>
             <div class="in-errs" id="ek-errs" role="alert" hidden></div>
             <form class="in-form" id="ek-f" novalidate aria-describedby="ek-help">
-              <fieldset>
-                <legend>Контакты</legend>
-                <div class="fld"><label for="ek-name">Имя (обязательно)</label><input id="ek-name" name="name" required aria-required="true" autocomplete="name"><span class="err" id="ek-name-err" aria-live="polite"></span></div>
-                <div class="fld"><label for="ek-tel">Телефон (обязательно)</label><input id="ek-tel" name="tel" type="tel" required aria-required="true" autocomplete="tel" placeholder="+7" aria-describedby="ek-tel-hint"><span class="hint" id="ek-tel-hint">Например, +7 916 123-45-67</span><span class="err" id="ek-tel-err" aria-live="polite"></span></div>
-              </fieldset>
-              <fieldset>
-                <legend>О группе</legend>
-                <div class="fld"><label for="ek-who">Кто придёт</label><select id="ek-who" name="who"><option>Школьный класс</option><option>Студенческая группа</option><option>Организованная группа взрослых</option><option>Семья или несколько человек</option></select></div>
-                <div class="fld"><label for="ek-n">Сколько человек и возраст</label><input id="ek-n" name="n" placeholder="Например, 25 человек, 7 класс"></div>
-                <div class="fld full"><label for="ek-dates">Удобные даты</label><input id="ek-dates" name="dates" placeholder="Например, будни в январе, после 12:00"></div>
-                <div class="fld full"><label for="ek-msg">Комментарий</label><textarea id="ek-msg" name="msg"></textarea></div>
-              </fieldset>
+              <div class="fld"><label for="ek-name">Имя (обязательно)</label><input id="ek-name" name="name" required aria-required="true" autocomplete="name"><span class="err" id="ek-name-err" aria-live="polite"></span></div>
+              <div class="fld"><label for="ek-tel">Телефон (обязательно)</label><input id="ek-tel" name="tel" type="tel" required aria-required="true" autocomplete="tel" placeholder="+7" aria-describedby="ek-tel-hint"><span class="hint" id="ek-tel-hint">Например, +7 916 123-45-67</span><span class="err" id="ek-tel-err" aria-live="polite"></span></div>
+              <div class="fld full"><label for="ek-msg">Комментарий</label><textarea id="ek-msg" name="msg" placeholder="Например: 7 класс, 25 человек, будни в январе"></textarea></div>
               <div class="fld full"><label class="chk" for="ek-ok-pd"><input id="ek-ok-pd" type="checkbox" required aria-required="true"> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a> (обязательно)</span></label><span class="err" id="ek-ok-pd-err" aria-live="polite"></span></div>
               <div class="full act"><button class="btn btn-buy" type="submit">Отправить заявку</button><span class="ok" id="ek-ok" role="status" aria-live="polite" hidden>Заявка отправлена — перезвоним в течение рабочего дня. (В макете письмо не уходит.)</span></div>
             </form>
@@ -188,26 +179,16 @@
         </div>
         <div>
           <h3 class="h-m" style="font-size:1.75rem">Оставить заявку</h3>
-          <p class="soft" style="margin:8px 0 18px">Мы перезвоним, уточним детали и забронируем места.</p>
-          <p class="in-note" id="kz-help">Поля «Имя» и «Телефон» обязательны, остальные — по желанию. Телефон — 10 цифр после +7, например +7 916 123-45-67.</p>
+          <p class="soft" style="margin:8px 0 18px">Позвоните в кассу <a href="tel:+74965457575" style="color:var(--bronze-2)">+7 496 545-75-75</a> или напишите на <a href="mailto:nashkovchegsp@yandex.ru" style="color:var(--bronze-2)">nashkovchegsp@yandex.ru</a>. Или оставьте заявку — перезвоним, уточним детали и забронируем места.</p>
+          <p class="in-note" id="kz-help">Достаточно имени и телефона — подробности уточним по звонку.</p>
           <div class="in-errs" id="kz-errs" role="alert" hidden></div>
           <form class="in-form" id="kz-f" novalidate aria-describedby="kz-help">
-            <fieldset>
-              <legend>Контакты</legend>
               <div class="fld"><label for="kz-name">Имя (обязательно)</label><input id="kz-name" name="name" required aria-required="true" autocomplete="name"><span class="err" id="kz-name-err" aria-live="polite"></span></div>
               <div class="fld"><label for="kz-tel">Телефон (обязательно)</label><input id="kz-tel" name="tel" type="tel" required aria-required="true" autocomplete="tel" placeholder="+7" aria-describedby="kz-tel-hint"><span class="hint" id="kz-tel-hint">Например, +7 916 123-45-67</span><span class="err" id="kz-tel-err" aria-live="polite"></span></div>
-              <div class="fld full"><label for="kz-org">Организация</label><input id="kz-org" name="org" placeholder="Например, школа № 5, 7 «А» класс"></div>
-            </fieldset>
-            <fieldset>
-              <legend>О показе</legend>
-              <div class="fld full"><label for="kz-show">Спектакль</label><select id="kz-show" name="show"><option>Поможете выбрать</option></select></div>
-              <div class="fld"><label for="kz-n">Сколько человек и возраст</label><input id="kz-n" name="n" placeholder="Например, 30 человек, 12-13 лет"></div>
-              <div class="fld"><label for="kz-dates">Удобные даты</label><input id="kz-dates" name="dates" placeholder="Например, 15 или 22 января"></div>
-              <div class="fld full"><label for="kz-msg">Комментарий</label><textarea id="kz-msg" name="msg"></textarea></div>
-            </fieldset>
-            <div class="fld full"><label class="chk" for="kz-ok-pd"><input id="kz-ok-pd" type="checkbox" required aria-required="true"> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a> (обязательно)</span></label><span class="err" id="kz-ok-pd-err" aria-live="polite"></span></div>
-            <div class="full act"><button class="btn btn-buy" type="submit">Отправить заявку</button><span class="ok" id="kz-ok" role="status" aria-live="polite" hidden>Заявка отправлена — перезвоним в течение рабочего дня. (В макете письмо не уходит.)</span></div>
-          </form>
+              <div class="fld full"><label for="kz-msg">Комментарий</label><textarea id="kz-msg" name="msg" placeholder="Например: школа № 5, 30 человек, «Морозко», 15 или 22 января"></textarea></div>
+              <div class="fld full"><label class="chk" for="kz-ok-pd"><input id="kz-ok-pd" type="checkbox" required aria-required="true"> <span>Согласен на обработку персональных данных по <a href="#">политике конфиденциальности</a> (обязательно)</span></label><span class="err" id="kz-ok-pd-err" aria-live="polite"></span></div>
+              <div class="full act"><button class="btn btn-buy" type="submit">Отправить заявку</button><span class="ok" id="kz-ok" role="status" aria-live="polite" hidden>Заявка отправлена — перезвоним в течение рабочего дня. (В макете письмо не уходит.)</span></div>
+            </form>
         </div>
       </div>
     </div>
@@ -253,9 +234,6 @@
   });
   errs.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a) { e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1)).focus(); } });
   });
-  /* список спектаклей для коллективной заявки — из репертуара */
-  var sel = document.getElementById("kz-show");
-  (window.KV_REP || []).forEach(function (r) { var o = document.createElement("option"); o.textContent = r.t; sel.appendChild(o); });
 })();
 </script>
 <style>
