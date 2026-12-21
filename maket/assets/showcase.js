@@ -6,14 +6,26 @@
   if (!ph) return;
   var HT = document.querySelector('.kh').dataset.h || 'h1'; /* на «Афише» заголовок страницы — h1 «Афиша», в витрине — h2 */
   var HD = { otets: ['07', '62% 30%'], volsh: ['03', '60% 40%'], zoykina: ['07', '55% 35%'], boris: ['01', '55% 40%'], dury: ['01', '55% 40%'], garnir: ['01', '55% 40%'], iskusstvo: ['01', '55% 40%'], magiya: ['01', '55% 40%'], pokrovsk: ['01', '55% 40%'], promamu: ['01', '55% 40%'], vishnevy: ['01', '55% 40%'], volki: ['01', '55% 40%'] };
+  var MAIN = ['dury-my-dury', 'iudushka-strasti', 'ivanov', 'magiya-novogodney-nochi', 'morozko', 'olesya', 'ostrov-sokrovisch', 'pokrovskie-vorota', 'revizor', 'steklyannyy-zverinets', 'telegramma', 'trevozhnye-lyudi', 'vlastelin-mira', 'volki-i-ovtsy', 'volshebnik-izumrudnogo-goroda'];
+  /* по горизонтали — к лицам (данные face-focus): на телефоне видна треть кадра, на компьютере кадр целиком по ширине */
+  var OV = { 'olesya.jpg': '80% 35%' }; /* где лица дают неудачный кадр — вручную */
+  function fpos(slug) {
+    if (OV[slug]) return OV[slug];
+    var f = (window.KV_FOCUS || {})['photos/rep/' + slug]; if (!f || !f.f || !f.f.length) return '55% 35%';
+    var c = f.f.reduce(function (a, r) { return a + r[0] + r[2] / 2; }, 0) / f.f.length, v = .34;
+    return Math.round(Math.max(0, Math.min(1, (c - v / 2) / (1 - v))) * 100) + '% 35%';
+  }
   var SL = [], seen = {};
   H.upcoming.forEach(function (e) {
-    var s = S[e.show]; if (SL.length >= 3 || seen[e.show] || !HD[e.show] || e.status === 'sold') return; seen[e.show] = 1;
+    var s = S[e.show], rep = /^rep\//.test(s.photo || ''); if (SL.length >= 3 || seen[e.show] || !(rep || HD[e.show]) || e.status === 'sold') return; seen[e.show] = 1;
+    /* правка 21.12: в витрине главное фото спектакля (то же, что в репертуаре), большие версии — photos/hd/main */
+    var slug = rep ? s.photo.replace(/^rep\/|\?.*$/g, '') : '';
+    var src = rep ? (MAIN.indexOf(slug.replace('.jpg', '')) > -1 ? 'hd/main/' : 'rep/') + slug : 'hd/' + e.show + '/' + HD[e.show][0] + '.jpg';
     var d = H.pd(e.date);
     SL.push({ k: (e.prem ? 'Премьера' : s.type === 'kids' ? 'Для всей семьи' : 'Ближайший показ') + ' · ' + window.KV.scenes[e.scene], t: s.title,
-      w: d.getDate() + ' ' + H.MG[d.getMonth()] + ', ' + H.WS[d.getDay()] + ', ' + e.time + (s.age ? ' · ' + s.age : ''), ph: e.show + '/' + HD[e.show][0], pos: HD[e.show][1], buy: e.id, id: e.show });
+      w: d.getDate() + ' ' + H.MG[d.getMonth()] + ', ' + H.WS[d.getDay()] + ', ' + e.time + (s.age ? ' · ' + s.age : ''), ph: src, pos: rep ? fpos(slug) : HD[e.show][1], buy: e.id, id: e.show });
   });
-  ph.innerHTML = SL.map(function (s, i) { return '<img src="photos/hd/' + s.ph + '.jpg" alt="Сцена из спектакля «' + s.t + '»""" style="--pos:' + s.pos + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
+  ph.innerHTML = SL.map(function (s, i) { return '<img src="photos/' + s.ph + '" alt="Сцена из спектакля «' + s.t + '»" data-nofocus style="--pos:' + s.pos + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
   document.getElementById('kh-dots').innerHTML = SL.map(function (s, i) { return '<button type="button" data-g="' + i + '" aria-label="' + s.t + '"></button>'; }).join('');
   function show(i) {
     cur = (i + SL.length) % SL.length; var s = SL[cur];
