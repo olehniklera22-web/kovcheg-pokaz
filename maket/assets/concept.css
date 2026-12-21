@@ -105,13 +105,10 @@ html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff
   .afs-tm{grid-column:2;grid-row:2}.afs-ti{grid-column:2;grid-row:3}.afs-ac{grid-column:2;grid-row:4}
   .afs-tm,.afs-ti,.afs-ac{padding-right:12px}
 }
-/* Отбивка между блоками (замечание театра 21.12): чередующийся фон заметнее, между блоками — бронзовая линия с ромбом */
+/* Отбивка между блоками (замечание театра 21.12): чередующийся фон заметнее, между блоками — бронзовая линия (ромб убран 21.12) */
 body:not(.pal-sage){--bg-2:#19251d}
 body:not(.pal-sage) :is(.tone,.bg2){--panel:#1f2d24;--panel-2:#25362b}
 main>section:not(.kh):not(.in-hero)+section{position:relative;border-top:1px solid rgba(181,145,92,.32)}
-main>section:not(.kh):not(.in-hero)+section::after{content:"";position:absolute;inset:auto;left:50%;top:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--bronze,#b5915c);z-index:3;pointer-events:none}
-html.a11y main>section+section::after{display:none}
-main>section.fest{overflow:visible;overflow-x:clip}
 /* Карточки «Сертификат» и «Арт-экскурсия»: фото само растворяется в тень, без шва по краю (замечание театра 21.12) */
 .gift-ph img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .gift-ph--fit img{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%)}
