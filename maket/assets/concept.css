@@ -95,3 +95,13 @@ html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff
 @keyframes khd{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.kh-down i{animation:none}}
 @media (max-width:760px){.kh-down{display:none}}
+/* Афиша на планшете и телефоне: фото спектакля вернули (замечание театра 21.12, «мрачно без картинок») */
+@media (min-width:621px) and (max-width:1000px){.afs-ev{grid-template-columns:84px 56px 120px minmax(0,1fr) 130px}.afs-th{display:block}}
+@media (max-width:620px){
+  .afs-ev{grid-template-columns:88px minmax(0,1fr);gap:4px 12px;padding:0 0 14px;overflow:hidden}
+  .afs-th{display:block;grid-column:1/-1;grid-row:1;width:auto;height:auto;aspect-ratio:2.2/1;margin-bottom:2px}
+  .afs-th img{filter:none}
+  .afs-d{grid-column:1;grid-row:2/5;margin:-30px 0 0 12px;position:relative;z-index:2;align-self:start}
+  .afs-tm{grid-column:2;grid-row:2}.afs-ti{grid-column:2;grid-row:3}.afs-ac{grid-column:2;grid-row:4}
+  .afs-tm,.afs-ti,.afs-ac{padding-right:12px}
+}
