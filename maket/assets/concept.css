@@ -101,9 +101,9 @@ html.light .btn-buy,html.light .afs-btn,html.light .afs-row .afs-cert{color:#fff
   .afs-ev{grid-template-columns:88px minmax(0,1fr);gap:4px 12px;padding:0 0 14px;overflow:hidden}
   .afs-th{display:block;grid-column:1/-1;grid-row:1;width:auto;height:auto;aspect-ratio:2.2/1;margin-bottom:2px}
   .afs-th img{filter:none}
-  .afs-d{grid-column:1;grid-row:2/5;margin:-30px 0 0 12px;position:relative;z-index:2;align-self:start}
-  .afs-tm{grid-column:2;grid-row:2}.afs-ti{grid-column:2;grid-row:3}.afs-ac{grid-column:2;grid-row:4}
-  .afs-tm,.afs-ti,.afs-ac{padding-right:12px}
+  .afs-ev .afs-d{grid-column:1;grid-row:2/5;margin:-30px 0 0 12px;position:relative;z-index:2;align-self:start}
+  .afs-ev .afs-tm{grid-column:2;grid-row:2}.afs-ev .afs-ti{grid-column:2;grid-row:3}.afs-ev .afs-ac{grid-column:2;grid-row:4}
+  .afs-ev .afs-tm,.afs-ev .afs-ti,.afs-ev .afs-ac{padding-right:12px}
 }
 /* Отбивка между блоками (замечание театра 21.12): чередующийся фон заметнее, между блоками — бронзовая линия (ромб убран 21.12) */
 body:not(.pal-sage){--bg-2:#19251d}

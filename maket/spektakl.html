@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=103">
-<link rel="stylesheet" href="assets/pages.css?v=109">
+<link rel="stylesheet" href="assets/pages.css?v=110">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=127">
+<link rel="stylesheet" href="assets/concept.css?v=128">
 <link rel="stylesheet" href="assets/inner.css?v=108">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
@@ -241,11 +241,10 @@
   }
   if (s.pk) pass.push(['Оплата', ['Пушкинская карта', 'можно оплатить'], 'txt']);
   /* паспорт — одна приглушённая полоса бумаги с рваными краями, факты внутри разделены тонкими линиями */
-  /* замечание 15.12: полоса паспорта рванее и больше похожа на бумагу */
-  $('sp-facts').style.clipPath = tornPx('f' + id, 14, 1.6, .14);
+  /* 22.12: у полосы паспорта тот же край рваной бумаги, что у программки */
   /* программка (замечание 08.12, п. 19): цельный лист, рваные сами края сверху и снизу, без вставных полос */
   /* 22.12: край как у настоящей рваной бумаги (референс заказчика) — плавные большие изгибы, мелкая бахрома и светлый ворс вдоль разрыва. Считается в пикселях по ширине листа */
-  document.querySelectorAll('.prog .sheet').forEach(function (el) {
+  function paperTear(el, key, o) {
     var lastW = 0;
     function noise(r, step, w) { /* плавный случайный профиль от -1 до 1 с шагом step пикселей */
       var v = [], i; for (i = 0; i <= w / step + 2; i++) v.push(r() * 2 - 1);
@@ -253,13 +252,13 @@
     }
     function tear() {
       var w = el.offsetWidth; if (!w || w === lastW) return; lastW = w;
-      var sm = w < 600, base = sm ? 16 : 24;
+      var sm = w < 600, q = o[sm ? 1 : 0], base = q[0];
       function edge(seed) {
-        var r = rnd(seed + id), big = noise(r, sm ? 120 : 230, w), mid = noise(r, sm ? 36 : 70, w), small = noise(r, 14, w), fib = noise(r, 3.5, w), band = noise(r, 30, w), hair = noise(r, 3, w);
-        var tilt = (r() < .5 ? -1 : 1) * (sm ? 8 + r() * 5 : 14 + r() * 12), out = [], inn = [], x, X, y;
+        var r = rnd(seed + key + id), big = noise(r, sm ? 120 : 230, w), mid = noise(r, sm ? 36 : 70, w), small = noise(r, 14, w), fib = noise(r, 3.5, w), band = noise(r, 30, w), hair = noise(r, 3, w);
+        var tilt = (r() < .5 ? -1 : 1) * q[2] * (.55 + r() * .45), out = [], inn = [], x, X, y;
         for (x = 0; ; x += 2.5) {
           X = Math.min(x, w);
-          y = Math.max(1, base + tilt * (X / w - .5) + big(X) * (sm ? 7 : 12) + mid(X) * (sm ? 2.6 : 3.8) + small(X) * 1.7 + fib(X) * 1.1);
+          y = Math.max(1, base + tilt * (X / w - .5) + big(X) * q[1] + mid(X) * (sm ? 2.6 : 3.8) + small(X) * 1.7 + fib(X) * 1.1);
           out.push([X, y]); inn.push([X, y + Math.max(1.5, 4.5 + band(X) * 4 + hair(X) * 1.6)]);
           if (X === w) break;
         }
@@ -273,7 +272,10 @@
       el.style.setProperty('--fib-b', 'polygon(' + B.out.map(dn).concat(B.inn.slice().reverse().map(dn)).join(',') + ')');
     }
     if (window.ResizeObserver) new ResizeObserver(tear).observe(el); else tear();
-  });
+  }
+  /* [глубина, крупные изгибы, перекос] для компьютера и телефона, в пикселях */
+  document.querySelectorAll('.prog .sheet').forEach(function (el) { paperTear(el, 'g', [[24, 12, 26], [16, 7, 13]]); });
+  paperTear($('sp-facts'), 'f', [[14, 7, 10], [11, 4, 6]]);
   $('sp-facts').innerHTML = pass.map(function (f) {
     return '<li><span class="k">' + f[0] + '</span><b>' + H.esc(f[1][0]) + '</b>' + (f[1][1] ? '<small>' + H.esc(f[1][1]) + '</small>' : '') + '</li>';
   }).join('');
