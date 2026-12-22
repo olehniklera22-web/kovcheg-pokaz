@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/main.css?v=103">
 <link rel="stylesheet" href="assets/pages.css?v=107">
 <link rel="stylesheet" href="assets/color.css?v=2">
-<link rel="stylesheet" href="assets/concept.css?v=122">
+<link rel="stylesheet" href="assets/concept.css?v=123">
 <link rel="stylesheet" href="assets/inner.css?v=108">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
@@ -144,7 +144,7 @@
 <script src="assets/rep-data.js?v=104"></script>
 <script src="assets/video-data.js?v=2x"></script>
 <script src="assets/face-focus.js?v=3"></script>
-<script src="assets/app.js?v=113"></script>
+<script src="assets/app.js?v=114"></script>
 <script src="assets/collage.js?v=101" data-root=""></script>
 <script>
 /* на странице два варианта первого экрана; показан один — у скрытого убираем h1, чтобы заголовок первого уровня был один */
@@ -189,6 +189,9 @@
   each('js-tag', function (x) { x.textContent = inf.tag && inf.tag.length < 40 ? inf.tag : (s.author || ''); });
   each('js-when', function (x) { x.textContent = [range(), s.age].filter(Boolean).join(' · '); });
   var heroImg = inf.hd ? 'photos/hd/' + id + '/' + (inf.hero || '01') + '.jpg' : (inf.gal || 0) > 1 ? 'photos/shows/' + id + '/01.jpg' : (s.photo ? 'photos/' + s.photo : '');
+  /* у 15 спектаклей есть большая версия главного фото (photos/hd/main) */
+  var BIG = /^rep\/(dury-my-dury|iudushka-strasti|ivanov|magiya-novogodney-nochi|morozko|olesya|ostrov-sokrovisch|pokrovskie-vorota|revizor|steklyannyy-zverinets|telegramma|trevozhnye-lyudi|vlastelin-mira|volki-i-ovtsy|volshebnik-izumrudnogo-goroda)\.jpg/;
+  if (!inf.hd && BIG.test(s.photo || '')) heroImg = 'photos/hd/main/' + s.photo.slice(4).split('?')[0];
   each('js-img', function (x) { if (heroImg) { x.src = heroImg; x.alt = 'Сцена из спектакля «' + s.title + '»'; } });
   each('js-buy', function (x) { if (next) x.setAttribute('data-buy', next.id); else x.style.display = 'none'; });
 
