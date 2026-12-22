@@ -81,7 +81,8 @@
   function meta(p) {
     var i = info[p[0]], t = [];
     if (i.roles) t.push(i.roles + ' ' + plural(i.roles, 'роль', 'роли', 'ролей'));
-    if (i.shows) t.push(i.shows + ' ' + plural(i.shows, 'спектакль', 'спектакля', 'спектаклей'));
+    var dir = /режисс|художественный руководитель/i.test(p[2].replace(/помощник режисс[а-яё]*/i, ''));
+    if (i.shows) t.push(i.shows + ' ' + (dir ? plural(i.shows, 'постановка', 'постановки', 'постановок') : plural(i.shows, 'спектакль', 'спектакля', 'спектаклей')));
     return t.join(' · ');
   }
   function card(p) {
