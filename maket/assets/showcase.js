@@ -7,12 +7,12 @@
   var HT = document.querySelector('.kh').dataset.h || 'h1'; /* на «Афише» заголовок страницы — h1 «Афиша», в витрине — h2 */
   var HD = { otets: ['07', '62% 30%'], volsh: ['03', '60% 40%'], zoykina: ['07', '55% 35%'], boris: ['01', '55% 40%'], dury: ['01', '55% 40%'], garnir: ['01', '55% 40%'], iskusstvo: ['01', '55% 40%'], magiya: ['01', '55% 40%'], pokrovsk: ['01', '55% 40%'], promamu: ['01', '55% 40%'], vishnevy: ['01', '55% 40%'], volki: ['01', '55% 40%'] };
   var MAIN = ['dury-my-dury', 'iudushka-strasti', 'ivanov', 'magiya-novogodney-nochi', 'morozko', 'olesya', 'ostrov-sokrovisch', 'pokrovskie-vorota', 'revizor', 'steklyannyy-zverinets', 'telegramma', 'trevozhnye-lyudi', 'vlastelin-mira', 'volki-i-ovtsy', 'volshebnik-izumrudnogo-goroda'];
-  /* по горизонтали — к лицам (данные face-focus): на телефоне видна треть кадра, на компьютере кадр целиком по ширине */
-  var OV = { 'olesya.jpg': '80% 35%' }; /* где лица дают неудачный кадр — вручную */
+  /* по горизонтали — к лицам (данные face-focus): на телефоне видно около двух третей кадра, на компьютере кадр целиком по ширине */
+  var OV = {}; /* где лица дают неудачный кадр — вручную */
   function fpos(slug) {
     if (OV[slug]) return OV[slug];
     var f = (window.KV_FOCUS || {})['photos/rep/' + slug]; if (!f || !f.f || !f.f.length) return '55% 35%';
-    var c = f.f.reduce(function (a, r) { return a + r[0] + r[2] / 2; }, 0) / f.f.length, v = .34;
+    var c = f.f.reduce(function (a, r) { return a + r[0] + r[2] / 2; }, 0) / f.f.length, v = .63;
     return Math.round(Math.max(0, Math.min(1, (c - v / 2) / (1 - v))) * 100) + '% 35%';
   }
   var SL = [], seen = {};

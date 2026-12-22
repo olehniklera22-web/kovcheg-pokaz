@@ -119,3 +119,10 @@ main>section:not(.kh):not(.in-hero)+section{position:relative;border-top:1px sol
 .gold .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .gold .cap{position:relative;left:auto;right:auto;bottom:auto;background:none;padding:20px 0 0}
 .nums b span[aria-hidden]{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin:0}
+/* Витрина на телефоне (пример театра 22.12): фото сверху целиком по высоте, лица открыты, название и кнопки ниже */
+@media (max-width:760px){
+  html:not(.a11y) .kh{min-height:calc(84vw + 422px)}
+  html:not(.a11y) .kh .wrap{padding-top:84vw}
+  .kh-ph{bottom:auto;height:118vw}
+  html:not(.a11y) .kh::before{background:linear-gradient(180deg,rgba(12,19,15,0) 58vw,rgba(12,19,15,.62) 84vw,rgba(12,19,15,.9) 102vw,var(--bg) 117vw)}
+}
