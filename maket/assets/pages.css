@@ -280,3 +280,7 @@ html.a11y .prog .sheet::before,html.a11y .prog .sheet::after{display:none}
 .sp-pass::before{clip-path:var(--fib-t,inset(0 0 100% 0))}
 .sp-pass::after{clip-path:var(--fib-b,inset(100% 0 0 0))}
 html.a11y .sp-pass::before,html.a11y .sp-pass::after{display:none}
+/* 22.12: роли артиста с фото в образе — одним блоком */
+.ar-cards .in-card .ph{aspect-ratio:3/2}
+.ar-cards .in-card .ph img{object-position:50% 22%}
+@media (max-width:560px){.in-cards.ar-cards{grid-template-columns:1fr 1fr;gap:10px}.ar-cards .in-card .bd{padding:10px 10px 12px}.ar-cards .in-card h3{font-size:1rem;overflow-wrap:anywhere}}

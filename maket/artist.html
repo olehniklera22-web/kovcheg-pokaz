@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="assets/style.css?v=103">
 <link rel="stylesheet" href="assets/collage.css?v=3">
 <link rel="stylesheet" href="assets/main.css?v=103">
-<link rel="stylesheet" href="assets/pages.css?v=110">
+<link rel="stylesheet" href="assets/pages.css?v=112">
 <link rel="stylesheet" href="assets/color.css?v=2">
 <link rel="stylesheet" href="assets/concept.css?v=130">
-<link rel="stylesheet" href="assets/inner.css?v=119">
+<link rel="stylesheet" href="assets/inner.css?v=120">
 <link rel="stylesheet" href="assets/a11y.css?v=21">
 </head>
 <body data-page="troupe">
@@ -44,19 +44,12 @@
   <section class="sp-sec" id="roles-w">
     <div class="wrap">
       <div class="sp-h"><h2 class="h-m" id="roles-h">Постановки</h2></div>
-      <ul class="ar-roles" id="ar-roles"></ul>
+      <div class="in-cards ar-cards" id="ar-roles"></div>
       <div class="in-acc" id="ar-past-w" hidden style="margin-top:28px"><details><summary id="past-h">Постановки прошлых лет</summary><div class="bd"><ul class="ar-past" id="ar-past"></ul></div></details></div>
       <div class="in-acc" id="ar-other-w" hidden style="margin-top:0"><details><summary>Работы в других театрах и лабораториях</summary><div class="bd"><ul class="ar-past" id="ar-other"></ul></div></details></div>
     </div>
   </section>
 
-  <!-- просьба театра (пожелания 26.11): в описании артиста — его фото из спектаклей -->
-  <section class="sp-sec" id="scenes-w" hidden>
-    <div class="wrap">
-      <div class="sp-h"><h2 class="h-m">На сцене</h2></div>
-      <div class="in-cards" id="ar-scenes"></div>
-    </div>
-  </section>
 
   <section class="sp-sec" id="soon-w">
     <div class="wrap">
@@ -76,8 +69,9 @@
 <script src="assets/shows-info.js?v=102"></script>
 <script src="assets/rep-data.js?v=104"></script>
 <script src="assets/artists-data.js?v=102x"></script>
+<script src="assets/artist-scenes.js?v=6"></script>
 <script src="assets/faces.js?v=3"></script>
-<script src="assets/face-focus.js?v=3"></script>
+<script src="assets/face-focus.js?v=4"></script>
 <script src="assets/archive-data.js?v=101x"></script>
 <script src="assets/app.js?v=115"></script>
 <script src="assets/collage.js?v=101" data-root=""></script>
@@ -137,12 +131,28 @@
   var isDir = /режисс|художественный руководитель/i.test(p[2].replace(/помощник режисс[а-яё]*/i, ''));
   $('roles-h').textContent = isDir ? 'Постановки' : 'Роли в текущем репертуаре';
   $('past-h').textContent = isDir ? 'Постановки прошлых лет' : 'Роли прошлых лет';
-  if (all.length) {
-    $('ar-roles').innerHTML = all.map(function (r) {
-      var s = S[r[0]];
-      return '<li><a href="' + H.showUrl(r[0]) + '"><span class="ph">' + (s.photo ? '<img src="photos/' + s.photo + '" alt="" loading="lazy">' : '') + '</span><span><b>' + H.esc(s.title) + '</b><small>' + (r[2] ? '' : 'Роль: ') + H.esc(r[1]) + '</small></span></a></li>';
-    }).join('');
-  } else $('roles-w').style.display = 'none';
+  /* 22.12, замечание театра: роли и фото в образе — одним блоком: фото, роль, спектакль, переход на его страницу */
+  var scenes = ((window.KV_ART_SCENES || {})[p[0]] || []).map(function (x) { return { f: x[0], role: x[1], show: x[2], k: x[2] ? findShow(x[2]) : null }; });
+  var take = function (k, role) {
+    var n = nn(role), L = scenes.filter(function (x) { return !x.used && x.k === k; });
+    var x = L.filter(function (x) { var m = nn(x.role); return m && (m.indexOf(n) >= 0 || n.indexOf(m) >= 0); })[0] || L[0];
+    if (x) x.used = true;
+    return x;
+  };
+  var card = function (href, img, alt, title, meta) {
+    var tag = href ? 'a' : 'div';
+    return '<' + tag + ' class="in-card"' + (href ? ' href="' + href + '"' : '') + '>' + (img ? '<div class="ph"><img src="' + img + '" alt="' + H.esc(alt) + '" loading="lazy"></div>' : '') +
+      (title ? '<div class="bd"><h3>' + H.esc(title) + '</h3>' + (meta ? '<div class="meta">' + H.esc(meta) + '</div>' : '') + '</div>' : '') + '</' + tag + '>';
+  };
+  var html = all.map(function (r) {
+    var s = S[r[0]], x = r[2] ? null : take(r[0], r[1]);
+    var img = x ? 'photos/artist-scenes/' + x.f : (s.photo ? 'photos/' + s.photo : '');
+    return r[2] ? card(H.showUrl(r[0]), img, s.title, s.title, r[1]) : card(H.showUrl(r[0]), img, r[1] + ' — ' + s.title, r[1], '«' + s.title + '»');
+  }).concat(scenes.filter(function (x) { return !x.used; }).map(function (x) {
+    return card(x.k ? H.showUrl(x.k) : '', 'photos/artist-scenes/' + x.f, x.role || x.show, x.role || x.show, x.role && x.show ? '«' + x.show + '»' : '');
+  }));
+  if (html.length) $('ar-roles').innerHTML = html.join('');
+  else $('roles-w').style.display = 'none';
   $('ar-facts').innerHTML = all.length ? '<div><dt>' + (isDir ? 'Постановок' : 'Спектаклей') + ' в афише</dt><dd>' + shows.length + '</dd></div>' + (roles.length ? '<div><dt>Ролей</dt><dd>' + roles.length + '</dd></div>' : '') : '';
 
   /* ближайшие показы этих спектаклей */
@@ -158,18 +168,6 @@
   var a = P[(idx - 1 + P.length) % P.length], b = P[(idx + 1) % P.length];
   $('ar-prev').href = H.artistUrl(a[0]); $('ar-prev').innerHTML = '<small>← Предыдущий</small>' + H.esc(a[1]);
   $('ar-next').href = H.artistUrl(b[0]); $('ar-next').innerHTML = '<small>Следующий →</small>' + H.esc(b[1]);
-})();
-</script>
-<script src="assets/artist-scenes.js?v=3"></script>
-<script>
-(function () {
-  var id = new URLSearchParams(location.search).get('id') || '00', L = (window.KV_ART_SCENES || {})[id], H = window.KVH;
-  if (!L || !L.length) return;
-  document.getElementById('scenes-w').hidden = false;
-  document.getElementById('ar-scenes').innerHTML = L.map(function (x) {
-    return '<figure class="in-card"><div class="ph" style="aspect-ratio:3/2"><img src="photos/artist-scenes/' + x[0] + '" alt="' + H.esc(x[1]) + '" loading="lazy"></div>' +
-      (x[1] ? '<div class="bd"><h3 style="font-size:1.25rem">' + H.esc(x[1]) + '</h3>' + (x[2] ? '<div class="meta">«' + H.esc(x[2]) + '»</div>' : '') + '</div>' : '') + '</figure>';
-  }).join('');
 })();
 </script>
 <script src="assets/showbar.js?v=102"></script>
