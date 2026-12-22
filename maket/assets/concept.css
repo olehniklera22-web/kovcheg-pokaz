@@ -139,3 +139,13 @@ main>section:not(.kh):not(.in-hero)+section{position:relative;border-top:1px sol
   html:not(.a11y) .sv .sv-img{left:auto;right:0;width:auto;height:100%;max-width:80%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
   html:not(.a11y) .sv::before{background:linear-gradient(90deg,rgba(12,19,15,.7) 0%,rgba(12,19,15,.35) 30%,rgba(12,19,15,0) 48%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,0) 16%)}
 }
+/* Витрина на компьютере (театр 22.12: «тень под названием затемняет афишу»): фото во всю ширину, тень лёгкая и только под текстом */
+@media (min-width:761px){
+  html:not(.a11y) .kh::before{background:radial-gradient(ellipse 46% 66% at 8% 60%,rgba(12,19,15,.86) 0%,rgba(12,19,15,.66) 55%,rgba(12,19,15,0) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,0) 16%)}
+  html:not(.a11y) .kh .eyebrow,html:not(.a11y) .kh .h-xl,html:not(.a11y) .kh .when,html:not(.a11y) .kh .link-arrow{text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.6)}
+  html:not(.a11y) .kh .when{color:var(--ink)}
+}
+@media (min-width:761px){
+  html:not(.a11y) .kh-nav button.ar{background:rgba(12,19,15,.6);border-color:rgba(236,228,210,.45)}
+  html:not(.a11y) .kh-dots button{box-shadow:0 1px 4px rgba(0,0,0,.8)}
+}

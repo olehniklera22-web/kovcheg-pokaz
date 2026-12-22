@@ -13,7 +13,7 @@
     if (OV[slug]) return OV[slug];
     var f = (window.KV_FOCUS || {})['photos/rep/' + slug]; if (!f || !f.f || !f.f.length) return '55% 35%';
     var c = f.f.reduce(function (a, r) { return a + r[0] + r[2] / 2; }, 0) / f.f.length, v = .63;
-    return Math.round(Math.max(0, Math.min(1, (c - v / 2) / (1 - v))) * 100) + '% 35%';
+    return Math.round(Math.max(0, Math.min(1, (c - v / 2) / (1 - v))) * 100) + '% 24%';
   }
   var SL = [], seen = {};
   H.upcoming.forEach(function (e) {
