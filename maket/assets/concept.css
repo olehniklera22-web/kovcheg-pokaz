@@ -134,10 +134,12 @@ main>section:not(.kh):not(.in-hero)+section{position:relative;border-top:1px sol
   html:not(.a11y) .sv::before{background:linear-gradient(180deg,rgba(12,19,15,0) 58vw,rgba(12,19,15,.62) 84vw,rgba(12,19,15,.9) 102vw,var(--bg) 117vw)}
   .afs-th{aspect-ratio:1.85/1}
 }
-/* Страница спектакля на компьютере (замечание театра 22.12): фото не растягиваем на всю ширину — стоит справа целиком, слева название */
+/* Страница спектакля на компьютере (22.12): как в витрине — фото во всю ширину, лёгкая тень только под названием */
 @media (min-width:761px){
-  html:not(.a11y) .sv .sv-img{left:auto;right:0;width:auto;height:100%;max-width:80%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
-  html:not(.a11y) .sv::before{background:linear-gradient(90deg,rgba(12,19,15,.7) 0%,rgba(12,19,15,.35) 30%,rgba(12,19,15,0) 48%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,0) 16%)}
+  html:not(.a11y) .sv::before{background:radial-gradient(ellipse 46% 66% at 8% 60%,rgba(12,19,15,.86) 0%,rgba(12,19,15,.66) 55%,rgba(12,19,15,0) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(12,19,15,0) 16%)}
+  html:not(.a11y) .sv .eyebrow,html:not(.a11y) .sv .h-xl,html:not(.a11y) .sv .when,html:not(.a11y) .sv .link-arrow,html:not(.a11y) .sv .in-crumbs{text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.6)}
+  html:not(.a11y) .sv .when{color:var(--ink)}
+  .sv{min-height:min(90vh,980px)}
 }
 /* Витрина на компьютере (театр 22.12: «тень под названием затемняет афишу»): фото во всю ширину, тень лёгкая и только под текстом */
 @media (min-width:761px){

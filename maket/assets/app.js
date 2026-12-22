@@ -335,6 +335,8 @@
       var small = e.p && W <= 340, py = oy > .5 ? cl((cy * dh - H * (small ? .54 : .42)) / oy) : .5;
       /* верх главного лица (с запасом на причёску) не должен уходить за край */
       if (oy > .5) { var top = (m[1] - m[3] * .55) * dh - oy * py; if (top < 0) py = cl(py + top / oy); }
+      /* широкое фото на странице спектакля: сверху и снизу режется, поэтому держим верх, чтобы не срезать головы (22.12) */
+      if (img.classList.contains('sv-img') && window.innerWidth > 760) py = Math.min(py, .22);
       img.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
       var want = e.p ? (W < 130 ? .42 : W <= 340 ? .26 : 0) : 0;
       var z = want ? Math.min(W < 130 ? 3.2 : 1.6, Math.max(1, want * H / (m[3] * dh))) : 1;
