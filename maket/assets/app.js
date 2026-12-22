@@ -320,7 +320,16 @@
       var x0 = 1, y0 = 1, x1 = 0, y1 = 0;
       fs.forEach(function (f) { x0 = Math.min(x0, f[0]); y0 = Math.min(y0, f[1]); x1 = Math.max(x1, f[0] + f[2]); y1 = Math.max(y1, f[1] + f[3]); });
       var cx, cy;
-      if ((x1 - x0) * dw <= W * .96) cx = (x0 + x1) / 2; else cx = m[0] + m[2] / 2;
+      if ((x1 - x0) * dw <= W * .96) cx = (x0 + x1) / 2; else if (e.p) cx = m[0] + m[2] / 2; else {
+        /* группа шире кадра (22.12): выбираем окно, где поместилось больше всего лиц целиком, крупные важнее */
+        var win = W * .98 / dw, best = -1;
+        fs.forEach(function (a) {
+          var L = a[0], R = 0, sum = 0, l = 1;
+          fs.forEach(function (f) { if (f[0] >= L && f[0] + f[2] <= L + win) { sum += f[2] + .05; l = Math.min(l, f[0]); R = Math.max(R, f[0] + f[2]); } });
+          if (sum > best) { best = sum; cx = (l + R) / 2; }
+        });
+        if (best <= 0) cx = m[0] + m[2] / 2;
+      }
       if ((y1 - y0) * dh <= H * .9) cy = (y0 + y1) / 2; else cy = m[1] + m[3] / 2;
       var px = ox > .5 ? cl((cx * dw - W / 2) / ox) : .5;
       var small = e.p && W <= 340, py = oy > .5 ? cl((cy * dh - H * (small ? .54 : .42)) / oy) : .5;

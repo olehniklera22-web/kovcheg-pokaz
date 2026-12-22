@@ -126,3 +126,11 @@ main>section:not(.kh):not(.in-hero)+section{position:relative;border-top:1px sol
   .kh-ph{bottom:auto;height:118vw}
   html:not(.a11y) .kh::before{background:linear-gradient(180deg,rgba(12,19,15,0) 58vw,rgba(12,19,15,.62) 84vw,rgba(12,19,15,.9) 102vw,var(--bg) 117vw)}
 }
+/* Страница спектакля на телефоне (22.12): как в витрине — фото сверху целиком по высоте, название ниже, чтобы лица не обрезались */
+@media (max-width:760px){
+  html:not(.a11y) .sv{min-height:0}
+  html:not(.a11y) .sv .wrap{padding-top:84vw}
+  html:not(.a11y) .sv .sv-img{bottom:auto;height:118vw}
+  html:not(.a11y) .sv::before{background:linear-gradient(180deg,rgba(12,19,15,0) 58vw,rgba(12,19,15,.62) 84vw,rgba(12,19,15,.9) 102vw,var(--bg) 117vw)}
+  .afs-th{aspect-ratio:1.85/1}
+}
