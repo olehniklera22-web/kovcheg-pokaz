@@ -265,3 +265,12 @@ body[data-page="show"]:not(.pal-sage) #gal-w{background:var(--bg-2)}
 @media (max-width:560px){.sp-pass{padding-left:calc(var(--gut) - 14px);padding-right:calc(var(--gut) - 14px)}}
 .sp-tiles .tile[hidden]{display:none}
 .sp-dmore{display:flex;justify-content:center;margin-top:20px}
+/* 22.12: ворс вдоль разрыва и лист крупнее */
+.prog{max-width:1240px;padding:0 clamp(0px,2vw,28px)}
+.prog .sheet{position:relative}
+.prog .sheet::before,.prog .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:#f6f2e9;opacity:.88}
+.prog .sheet::before{clip-path:var(--fib-t,inset(0 0 100% 0))}
+.prog .sheet::after{clip-path:var(--fib-b,inset(100% 0 0 0))}
+html.a11y .prog .sheet::before,html.a11y .prog .sheet::after{display:none}
+@media (max-width:760px){.prog{padding:0;margin:0 -14px}}
+@media (max-width:760px){.pg-list b{flex-shrink:0}.pg-list li.w b{flex-shrink:1}}
