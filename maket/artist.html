@@ -133,18 +133,17 @@
     if (past.length) { $('ar-past-w').hidden = false; $('ar-past').innerHTML = past.join(''); }
     if (A.other.length) { $('ar-other-w').hidden = false; $('ar-other').innerHTML = A.other.map(function (r) { return '<li>«' + H.esc(r[0]) + '»' + (r[1] ? ', ' + H.esc(r[1]) : '') + '</li>'; }).join(''); }
   }
-  /* замечание 08.12 (п. 35): у худрука и режиссёров — «Постановки» */
-  if (crew.length) {
-    $('roles-h').textContent = 'Постановки';
-    $('past-h').textContent = 'Постановки прошлых лет';
-  }
+  /* замечание театра 22.12: «Постановки» — только у тех, кто по должности режиссёр; у артистов — «Роли» */
+  var isDir = /режисс|художественный руководитель/i.test(p[2].replace(/помощник режисс[а-яё]*/i, ''));
+  $('roles-h').textContent = isDir ? 'Постановки' : 'Роли в текущем репертуаре';
+  $('past-h').textContent = isDir ? 'Постановки прошлых лет' : 'Роли прошлых лет';
   if (all.length) {
     $('ar-roles').innerHTML = all.map(function (r) {
       var s = S[r[0]];
       return '<li><a href="' + H.showUrl(r[0]) + '"><span class="ph">' + (s.photo ? '<img src="photos/' + s.photo + '" alt="" loading="lazy">' : '') + '</span><span><b>' + H.esc(s.title) + '</b><small>' + (r[2] ? '' : 'Роль: ') + H.esc(r[1]) + '</small></span></a></li>';
     }).join('');
   } else $('roles-w').style.display = 'none';
-  $('ar-facts').innerHTML = all.length ? '<div><dt>Спектаклей в афише</dt><dd>' + shows.length + '</dd></div>' + (roles.length ? '<div><dt>Ролей</dt><dd>' + roles.length + '</dd></div>' : '') : '';
+  $('ar-facts').innerHTML = all.length ? '<div><dt>' + (isDir ? 'Постановок' : 'Спектаклей') + ' в афише</dt><dd>' + shows.length + '</dd></div>' + (roles.length ? '<div><dt>Ролей</dt><dd>' + roles.length + '</dd></div>' : '') : '';
 
   /* ближайшие показы этих спектаклей */
   var soon = H.upcoming.filter(function (e) { return shows.indexOf(e.show) >= 0; }).slice(0, 8);
