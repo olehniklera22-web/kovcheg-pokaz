@@ -242,3 +242,11 @@
 .in-wide-h .tag{white-space:normal;max-width:100%}
 .in-wide-h .h-l{font-size:clamp(2rem,3.4vw,3.25rem)}
 @media (max-width:860px){.in-wide{grid-template-columns:1fr}.in-wide-h figure{max-width:none}}
+/* 22.12, замечание театра: фото и документы архива фестиваля — во всю ширину, узкой остаётся только колонка текста */
+#fest-arh .bd{max-width:none}
+#fest-arh .bd>p{max-width:72ch}
+#fest-arh .fa-gal{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+#fest-arh .fa-docs{flex-direction:column}
+#fest-arh .fa-sub{flex:none;width:100%}
+#fest-arh .fa-txt>*{max-width:80ch}
+@media (max-width:760px){#fest-arh .fa-gal{grid-template-columns:1fr 1fr;gap:8px}}
